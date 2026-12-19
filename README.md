@@ -41,6 +41,40 @@ python encoder/dictionary_circle.py data/words.txt
 
 No dependencies beyond standard Python. Output: `encoder/results.txt`.
 
+## Step 2: the sphere
+
+The same 171,476 words on a sphere, on a golden-angle (Fibonacci) spiral from pole to pole. Perfectly equal spacing is impossible on a sphere for this many points; the spiral comes within about 10% of perfect hexagonal packing.
+
+| | Circle | Sphere |
+|---|---|---|
+| Spacing between neighbours | 0.0021° | 0.48° (227× more room) |
+| Neighbours per word | 2 | about 6 |
+| Bits per word | 17.4 ideal, 21.3 in the encoder | 20 (two 10-bit angles) |
+| Words per 64-bit number | 3 | 3 |
+
+**A second dimension doesn't store more.** The cost is set by how many slots you need to tell apart, not by the shape. What changes is the neighbourhood.
+
+**Neighbours are Fibonacci numbers apart.** On the spiral, a word's nearest neighbours sit 233, 377, 610 or 987 words away alphabetically. "life" is surrounded by leverage (−377), linaria (+377), leones (−610), lipids (+610), leeching (−987) and lizard (+987). Alphabetical order on a sphere scatters related words, so drift of more than about 0.1–0.2° lands on an unrelated word.
+
+**Placing words by meaning fixes that.** With 31 royal, family and everyday words on identical evenly spaced spots, an error lands on a word from the same group:
+
+| Layout | Same group | Shared meaning features |
+|---|---|---|
+| Alphabetical | 35% | 0.45 |
+| Random neighbour (chance) | 34% | |
+| By meaning, evenly spaced | **69%** | **0.89** |
+| By meaning, clustered (uneven spacing) | 90% | 1.22 |
+
+Evenly spacing the meaning-based layout keeps the encoder's error margin the same everywhere, at the cost of some meaning. That trade-off is the open question for the full 171,476 words, which need real word embeddings.
+
+```
+pip install numpy scipy
+python sphere/fibonacci_sphere.py     # spacing, bits per angle, neighbours, 2D drift
+python sphere/semantic_sphere.py      # alphabetical vs meaning-based placement
+```
+
+`sphere/globe/index.html` is an interactive globe of all 171,476 words (serve the repo folder, e.g. `python -m http.server`, and open `/sphere/globe/`).
+
 ## Caveats
 
 - ASCII is a character standard built for interoperability, not compression. General compressors (gzip, zstd) and the tokenizers in language models already exploit word structure.
@@ -56,6 +90,9 @@ No dependencies beyond standard Python. Output: `encoder/results.txt`.
 | `encoder/results.txt` | Output of the run above |
 | `viz/index.html`, `viz/words.csv` | Interactive circle. Serve the folder, e.g. `python -m http.server -d viz` |
 | `docs/ascii-vs-dictionary-circle.pdf` | One-page summary with charts |
+| `sphere/fibonacci_sphere.py`, `sphere/fibonacci_results.txt` | Words on a Fibonacci sphere: spacing, encoding, drift |
+| `sphere/semantic_sphere.py`, `sphere/semantic_results.txt` | Alphabetical vs meaning-based placement |
+| `sphere/globe/index.html` | Interactive globe of all words (reads `viz/words.csv`) |
 | `scripts/build_wordlist.py` | Rebuilds the word list |
 | `scripts/build_onepager.py`, `scripts/render_pdf.py` | Rebuild the one-pager |
 

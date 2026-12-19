@@ -1,0 +1,19 @@
+31 words, both layouts on the same 31 evenly spaced Fibonacci slots
+
+Where an error lands (the nearest other word):
+                            same group   shared meaning features
+  A. alphabetical                 35%                      0.45
+  B. by meaning, snapped          69%                      0.89
+     before snapping              90%                      1.22   (clustered, uneven spacing)
+  random neighbour                34%
+
+Examples (alphabetical -> by meaning, snapped; median seed 0):
+  king      city       -> boy
+  queen     water      -> water
+  prince    throne     -> monarch
+  mother    son        -> son
+  husband   chair      -> bread
+  apple     bread      -> husband
+  car       aunt       -> bus
+  dog       mother     -> car
+  crown     bus        -> monarch

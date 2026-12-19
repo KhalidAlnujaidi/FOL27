@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every English word on one sphere</title>
+<meta name="claude:search" content="An interactive globe that places 171,476 English words on a golden-angle Fibonacci spiral, coloured by first letter. Drag to spin, scroll to zoom until words appear, jump to any word and see its six neighbours, which sit a Fibonacci number of words away alphabetically. Includes results comparing the sphere with the circle encoding and a test of placing words by meaning.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#121d45;--ink:#eef1ff;--mute:#9aa5d6;--a:#f7e463;--line:#2a3878}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+a{color:var(--a)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:26px 0 10px}
+h1{font-size:clamp(30px,5vw,50px)}
+header p{color:var(--mute);margin:8px 0 0;max-width:70ch}
+</style>
+<header class="wrap">
+  <h1>171,476 words on one sphere, each about 0.48° from its neighbours</h1>
+  <p>The same words as the circle, now on a golden-angle spiral from pole to pole, in A&nbsp;→&nbsp;Z order. Each word gets about 227 times more room than on the circle. Zoom in and pick a word: its nearest neighbours sit a Fibonacci number of words away in the alphabet.</p>
+</header>
+
+<style>
+.stage{position:relative;height:min(80vh,780px);min-height:440px;background:radial-gradient(circle at 50% 50%,#16245a,var(--bg) 72%)}
+#globe{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#globe:active{cursor:grabbing}
+.hud{position:absolute;left:12px;top:12px;background:#0b1433e0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;max-width:min(330px,calc(100% - 24px))}
+.hud b{font-family:"Red Hat Display";font-size:22px;display:block;line-height:1.1;color:var(--a);overflow-wrap:anywhere}
+.hud span,.hud li{color:var(--mute)}
+.hud ul{margin:6px 0 0;padding:0;list-style:none;columns:2;column-gap:14px}
+.hud li{font-size:13px;overflow-wrap:anywhere}
+.hud li em{font-style:normal;color:var(--ink)}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0}
+.ctl label{color:var(--mute);font-size:14px}
+input[type=range]{flex:1 1 220px;accent-color:var(--a);height:44px}
+input[type=text]{font:16px "Red Hat Text";background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;height:44px;padding:0 12px;width:170px}
+button{font:600 15px "Red Hat Text";height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--a);color:#0b1433;cursor:pointer}
+button.g{background:var(--bg2);color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible{outline:3px solid #4fc1c6;outline-offset:2px}
+#zv{font-variant-numeric:tabular-nums;min-width:7ch}
+</style>
+<section>
+  <div class="stage">
+    <canvas id="globe" aria-label="Globe of every word, drag to spin, scroll to zoom"></canvas>
+    <div class="hud" id="hud"><span>Loading words…</span></div>
+    <div id="load">Loading word list… <span id="lb"></span></div>
+  </div>
+  <div class="wrap">
+    <div class="ctl">
+      <label for="zoom">Zoom</label>
+      <input type="range" id="zoom" min="0" max="1000" value="0">
+      <span id="zv">1×</span>
+      <button class="g" id="spin">Spin</button>
+      <button class="g" id="out">Whole globe</button>
+    </div>
+    <div class="ctl" style="padding-top:0">
+      <input type="text" id="q" placeholder="Jump to a word" autocomplete="off" spellcheck="false">
+      <button id="go">Go</button>
+      <button class="g" id="rnd">Random word</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.res{padding:34px 0 40px}
+h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+.res p{color:var(--mute);max-width:68ch;margin:0 0 12px}
+.bars div{margin:10px 0}
+.bars p{margin:0 0 4px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--ink);font-size:15px}
+.bars em{font-style:normal;color:var(--mute)}
+.bars i{display:block;height:14px;border-radius:7px;background:#3b4fd8}
+.bars i.hi{background:linear-gradient(90deg,#4fc1c6,#f7e463)}
+.bars i.lo{background:#4a5590}
+</style>
+<section class="res wrap">
+  <div class="cols">
+    <div>
+      <h2>Same storage, more room</h2>
+      <p>A second angle doesn't store more: 171,477 slots still need about 17.4 bits per word. Two 10-bit angles decode every word, so one 64-bit number still holds 3 words.</p>
+      <div class="bars" id="b1"></div>
+    </div>
+    <div>
+      <h2>Placing words by meaning halves the bad errors</h2>
+      <p>31 royal, family and everyday words on identical evenly spaced spots. How often an error past the safety margin lands on a word from the same group:</p>
+      <div class="bars" id="b2"></div>
+    </div>
+  </div>
+  <p style="margin-top:18px">Scripts and full output: <a href="https://github.com/KhalidAlnujaidi/FOL27">github.com/KhalidAlnujaidi/FOL27</a>, folder sphere/.</p>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const cv=$('globe'),ctx=cv.getContext('2d');
+const TAU=Math.PI*2,GA=Math.PI*(3-Math.sqrt(5)),ZMAX=600,LZ=Math.log(ZMAX);
+const stops=[[59,79,216],[79,193,198],[247,228,99],[232,69,44]];
+const rgb=t=>{const s=t*3,i=Math.min(2,Math.floor(s)),f=s-i,a=stops[i],b=stops[i+1];return a.map((v,k)=>Math.round(v+(b[k]-v)*f))};
+const LRGB=Array.from({length:26},(_,i)=>rgb(i/25)),LC=LRGB.map(c=>`rgb(${c})`);
+const FIB=[1,2,3,5,8,13,21,34,55,89,144,233,377,610,987,1597,2584];
+let W=[],N=0,sl,cl,lo,let_,Z=1,lat0=0.12,lon0=0,ready=false,spin=false,anim=null;
+const fmt=n=>n.toLocaleString('en-US');
+
+$('b1').innerHTML=[["Circle, ideal",17.4,""],["Circle encoder (3 words per 64 bits)",21.3,""],["Sphere, two 10-bit angles",20,"hi"],["ASCII, average English word",43.3,"lo"]]
+ .map(([l,v,c])=>`<div><p>${l}<em>${v} bits/word</em></p><i class="${c}" style="width:${v/43.3*100}%"></i></div>`).join('');
+$('b2').innerHTML=[["Alphabetical order",35,"lo"],["Random neighbour (chance)",34,"lo"],["By meaning, evenly spaced",69,"hi"],["By meaning, unevenly clustered",90,""]]
+ .map(([l,v,c])=>`<div><p>${l}<em>${v}%</em></p><i class="${c}" style="width:${v}%"></i></div>`).join('');
+
+function project(i,c){ // returns [X,Y,Zc]
+  const d=lo[i]-lon0,cd=Math.cos(d);
+  return [cl[i]*Math.sin(d), c.cL*sl[i]-c.sL*cl[i]*cd, c.sL*sl[i]+c.cL*cl[i]*cd];
+}
+function geom(){const w=cv.clientWidth,h=cv.clientHeight;return {w,h,R:Math.min(w,h)*0.42*Z,cx:w/2,cy:h/2,cL:Math.cos(lat0),sL:Math.sin(lat0)}}
+function centerIdx(){ // word nearest the view centre
+  const z=Math.sin(lat0);let i=Math.round(((1-z)*N-1)/2);i=Math.max(0,Math.min(N-1,i));
+  const g=geom();let best=i,bd=-2;
+  for(let o=-3000;o<=3000;o++){const j=i+o;if(j<0||j>=N)continue;const p=project(j,g);if(p[2]>bd){bd=p[2];best=j}}
+  return best;
+}
+function neighbours(i){
+  const g={cL:Math.cos(Math.asin(sl[i])),sL:sl[i]};const keep=lon0;lon0=lo[i];
+  const c=[];for(const f of FIB)for(const j of [i-f,i+f])if(j>=0&&j<N){const p=project(j,{cL:Math.cos(Math.asin(sl[i])),sL:sl[i]});c.push([p[2],j])}
+  lon0=keep;c.sort((a,b)=>b[0]-a[0]);return c.slice(0,6).map(x=>x[1]);
+}
+let img=null;
+function draw(){
+  const dpr=window.devicePixelRatio||1,g=geom(),{w,h,R,cx,cy}=g;
+  const W2=Math.round(w*dpr),H2=Math.round(h*dpr);
+  if(cv.width!==W2||cv.height!==H2){cv.width=W2;cv.height=H2;img=null}
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W2,H2);
+  if(!ready)return;
+  // globe disc
+  ctx.fillStyle='#101b48';ctx.beginPath();ctx.arc(cx*dpr,cy*dpr,R*dpr,0,TAU);ctx.fill();
+  const px=R*0.00832; // screen px between neighbours
+  if(px<9){
+    if(!img)img=ctx.createImageData(W2,H2);
+    const buf=new Uint32Array(img.data.buffer);buf.fill(0);
+    const pal=LRGB.map(([r,gg,b])=>(255<<24)|(b<<16)|(gg<<8)|r);
+    const s=Math.max(1,Math.round(Math.min(3,px*0.5)*dpr));
+    for(let i=0;i<N;i++){
+      const p=project(i,g);if(p[2]<=0)continue;
+      const x=Math.round((cx+R*p[0])*dpr),y=Math.round((cy-R*p[1])*dpr);
+      if(x<0||y<0||x>=W2-s||y>=H2-s)continue;
+      const c=pal[let_[i]];
+      for(let a=0;a<s;a++){let o=(y+a)*W2+x;for(let b=0;b<s;b++)buf[o+b]=c}
+    }
+    ctx.putImageData(img,0,0);
+    // re-draw disc edge
+    ctx.strokeStyle='#2a387888';ctx.lineWidth=dpr;ctx.beginPath();ctx.arc(cx*dpr,cy*dpr,R*dpr,0,TAU);ctx.stroke();
+  }else{
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.textAlign='center';ctx.textBaseline='top';
+    const fs=Math.min(15,Math.max(9,px*0.28));ctx.font=`500 ${fs}px "Red Hat Display"`;
+    // only scan the latitude band that is on screen
+    const span=Math.min(Math.PI,(Math.max(w,h)/R)*0.75);
+    const zHi=Math.sin(Math.min(Math.PI/2,lat0+span)),zLo=Math.sin(Math.max(-Math.PI/2,lat0-span));
+    const i0=Math.max(0,Math.floor(((1-zHi)*N-1)/2)-2),i1=Math.min(N-1,Math.ceil(((1-zLo)*N-1)/2)+2);
+    const showLabel=px>=34;
+    for(let i=i0;i<=i1;i++){
+      const p=project(i,g);if(p[2]<=0)continue;
+      const x=cx+R*p[0],y=cy-R*p[1];if(x<-80||x>w+80||y<-30||y>h+30)continue;
+      ctx.fillStyle=LC[let_[i]];ctx.beginPath();ctx.arc(x,y,Math.min(5,1.5+px*0.04),0,TAU);ctx.fill();
+      if(showLabel)ctx.fillText(W[i],x,y+6);
+    }
+    // focus word and neighbours
+    const f=centerIdx(),nb=neighbours(f),pf=project(f,g),fx=cx+R*pf[0],fy=cy-R*pf[1];
+    ctx.lineWidth=1.5;
+    for(const j of nb){const p=project(j,g);const x=cx+R*p[0],y=cy-R*p[1];
+      ctx.strokeStyle='#ffffff99';ctx.beginPath();ctx.moveTo(fx,fy);ctx.lineTo(x,y);ctx.stroke();
+      ctx.fillStyle='#fff';ctx.font=`800 ${Math.max(11,fs)}px "Red Hat Display"`;ctx.textBaseline='bottom';
+      ctx.fillText((j-f>0?'+':'')+fmt(j-f),(fx+x)/2,(fy+y)/2-2);ctx.textBaseline='top';
+      ctx.font=`500 ${fs}px "Red Hat Display"`;}
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(fx,fy,6,0,TAU);ctx.fill();
+  }
+  hud(px);
+}
+function hud(px){
+  const f=centerIdx(),nb=neighbours(f);
+  $('hud').innerHTML=`<span>At the centre</span><b></b><span>word ${fmt(f+1)} of ${fmt(N)} · ${(Math.asin(sl[f])*180/Math.PI).toFixed(2)}° lat, ${(lo[f]*180/Math.PI).toFixed(2)}° lon</span><ul>${nb.map(()=>'<li><em></em> <span></span></li>').join('')}</ul>`;
+  $('hud').querySelector('b').textContent=W[f];
+  const li=$('hud').querySelectorAll('li');nb.forEach((j,k)=>{li[k].querySelector('em').textContent=W[j];li[k].querySelector('span').textContent=(j-f>0?'+':'')+fmt(j-f)});
+  $('zv').textContent=(Z<10?Z.toFixed(1):fmt(Math.round(Z)))+'×';
+  $('zoom').value=Math.round(Math.log(Z)/LZ*1000);
+}
+let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+const setZ=z=>{Z=Math.min(ZMAX,Math.max(1,z));req()};
+const clampLat=v=>Math.max(-1.5707,Math.min(1.5707,v));
+
+let drag=null;
+cv.addEventListener('pointerdown',e=>{anim=null;spin=false;drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const {R}=geom();lon0-=(e.clientX-drag.x)/R/Math.max(.2,Math.cos(lat0));lat0=clampLat(lat0+(e.clientY-drag.y)/R);drag={x:e.clientX,y:e.clientY};req()});
+const end=()=>{drag=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+cv.addEventListener('wheel',e=>{e.preventDefault();anim=null;setZ(Z*Math.exp(-e.deltaY*0.0018))},{passive:false});
+$('zoom').addEventListener('input',e=>{anim=null;setZ(Math.exp(e.target.value/1000*LZ))});
+$('out').addEventListener('click',()=>fly(lat0,lon0,1));
+$('spin').addEventListener('click',()=>{spin=!spin;anim=null;if(spin)loop()});
+function loop(){if(!spin)return;lon0+=0.004;draw();requestAnimationFrame(loop)}
+
+function fly(la1,lo1,z1){
+  spin=false;const la0=lat0,l0=lon0,dl=((lo1-l0+Math.PI)%TAU+TAU)%TAU-Math.PI,lz0=Math.log(Z),lz1=Math.log(z1),t0=performance.now();
+  const far=Math.abs(dl)+Math.abs(la1-la0)>0.05,dip=far?Math.max(lz0,lz1)*0.9:0;
+  const dur=matchMedia('(prefers-reduced-motion:reduce)').matches?1:2000,me=anim={};
+  const tick=now=>{if(anim!==me)return;const p=Math.min(1,(now-t0)/dur),e=p<.5?4*p*p*p:1-(-2*p+2)**3/2;
+    lat0=la0+(la1-la0)*e;lon0=l0+dl*e;Z=Math.exp(lz0+(lz1-lz0)*e-dip*Math.sin(Math.PI*e));draw();if(p<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+}
+const jump=i=>fly(Math.asin(sl[i]),lo[i],130/(Math.min(cv.clientWidth,cv.clientHeight)*0.42*0.00832));
+function find(s){let a=0,b=N;while(a<b){const m=(a+b)>>1;if(W[m]<s)a=m+1;else b=m}return Math.min(a,N-1)}
+const go=()=>{const s=$('q').value.toLowerCase().replace(/[^a-z]/g,'');if(s&&ready)jump(find(s))};
+$('go').addEventListener('click',go);$('q').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+$('rnd').addEventListener('click',()=>{if(ready)jump(Math.floor(Math.random()*N))});
+new ResizeObserver(req).observe(cv);
+window.claude?.hot?.snapshot?.(()=>({Z,lat0,lon0}));
+const saved=window.claude?.hot?.data;
+
+async function load(){
+  let res=await fetch('words.csv');if(!res.ok)res=await fetch('../../viz/words.csv');const rd=res.body.getReader();const parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('lb').textContent=(got/1048576).toFixed(1)+' MB'}
+  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+  W=new TextDecoder().decode(buf).split('\n').map(s=>s.trim()).filter(Boolean);W.shift();N=W.length;
+  sl=new Float64Array(N);cl=new Float64Array(N);lo=new Float64Array(N);let_=new Uint8Array(N);
+  for(let i=0;i<N;i++){const z=1-(2*i+1)/N;sl[i]=z;cl[i]=Math.sqrt(1-z*z);lo[i]=(i*GA)%TAU;let_[i]=W[i].charCodeAt(0)-97}
+  ready=true;$('load').remove();
+  if(saved&&saved.Z){Z=saved.Z;lat0=saved.lat0;lon0=saved.lon0}
+  draw();
+}
+load().catch(()=>{$('load').textContent='Could not load the word list.'});
+}
+</script>
+</body>
+</html>

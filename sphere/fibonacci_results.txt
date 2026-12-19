@@ -1,0 +1,33 @@
+Words on the sphere: 171,476
+Circle spacing:  0.00210 deg between neighbours (2 neighbours each)
+Sphere spacing:  nearest neighbour 0.4769 deg on average (min 0.4278, max 0.4903); perfect hexagons would give 0.5271
+                 that is 227x more room than the circle
+Neighbours within 1.2x the nearest distance: 3.9 on average
+On Earth: 2,975 km^2 per word, neighbours about 53 km apart
+
+Fewest bits per angle that decode every word:
+   8 bits/angle = 16 bits/word: 113,234 words decode wrong
+   9 bits/angle = 18 bits/word: 23,647 words decode wrong
+  10 bits/angle = 20 bits/word: 0 words decode wrong
+  11 bits/angle = 22 bits/word: 0 words decode wrong
+  12 bits/angle = 24 bits/word: 0 words decode wrong
+  13 bits/angle = 26 bits/word: 0 words decode wrong
+  14 bits/angle = 28 bits/word: 0 words decode wrong
+  15 bits/angle = 30 bits/word: 0 words decode wrong
+  16 bits/angle = 32 bits/word: 0 words decode wrong
+  -> 20 bits per word on the sphere vs 17.4 on the circle (ideal) and 21.3 in the 64-bit circle encoder (3 words per 64 bits)
+     64-bit number: 3 words on the sphere, 3 on the circle
+
+Sphere neighbours of 'life' (alphabetical distance in words):
+   leones (-610), lipids (+610), linaria (+377), leverage (-377), leeching (-987), lizard (+987)
+Sphere neighbours of 'king' (alphabetical distance in words):
+   kohlrabies (+610), kenosises (-610), khaki (-377), kneepads (+377), kurdish (+987), karel (-987)
+Sphere neighbours of 'queen' (alphabetical distance in words):
+   quizzed (+377), quacking (-377), pyemic (-610), radar (+610), quinces (+233), quaky (-233)
+
+2D drift on 'life' (10-bit angles), 12 random directions per distance:
+  0.10 deg: 12/12 recovered
+  0.20 deg: 10/12 recovered; errors -> leverage
+  0.25 deg:  8/12 recovered; errors -> leones, lipids
+  0.30 deg:  5/12 recovered; errors -> leverage, linaria, lipids
+  0.40 deg:  0/12 recovered; errors -> leones, leverage, libby, linaria, lizard
