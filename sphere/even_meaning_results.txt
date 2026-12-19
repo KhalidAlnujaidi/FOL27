@@ -1,0 +1,26 @@
+171,476 words; scores on the 97,963 with meaning vectors
+
+                             spacing (10%-90%)  nearest word similarity  drift 0.35deg: errors  error similarity
+  A-Z spiral                  0.464-0.488 deg                0.075                100%               0.074
+  By meaning, clustered       0.029-0.181 deg                0.401                 97%               0.383
+  By meaning, even            0.464-0.488 deg                0.368                100%               0.368
+  Random word                                                     0.066
+
+How far words moved to even out: median 45.67 deg, 90% under 82.97 deg
+
+Examples, nearest word (A-Z -> clustered -> even):
+  king      khaki          -> prince         -> cockfighting  
+  queen     quizzed        -> eldest         -> footsteps     
+  life      leones         -> essentially    -> looked        
+  mother    msl            -> companion      -> precocious    
+  car       canonizing     -> lifeguard      -> frisking      
+  apple     aquacade       -> bookmobile     -> hooks         
+  dog       dive           -> dogs           -> dogs          
+  city      cider          -> grouped        -> spots         
+  music     nationally     -> released       -> released      
+  water     wasat          -> radar          -> albatros      
+  doctor    distrust       -> homoeopathic   -> homoeopathic  
+  happy     hawkish        -> grasp          -> reflection    
+  seven     shamim         -> eight          -> midmorning    
+  paris     pascal         -> finland        -> moscow        
+  computer  condors        -> videocassettes -> computing     

@@ -75,7 +75,17 @@ Evenly spacing the meaning-based layout keeps the encoder's error margin the sam
 | Random word | 0.065 | 0.01% |
 | **By meaning** | **0.401** | **12.3%** |
 
-Examples: king → prince, seven → eight, dog → dogs. The cost is uneven spacing: median 0.12°, with 10% of words closer than 0.04° and 10% farther than 0.28°, so the error margin now depends on the word. Spreading the clusters out evenly at full scale is the next open question.
+Examples: king → prince, seven → eight, dog → dogs. The cost is uneven spacing: median 0.12°, with 10% of words closer than 0.04° and 10% farther than 0.28°, so the error margin now depends on the word.
+
+**Evenly spaced by meaning.** `even_meaning.py` moves every word onto the 171,476 evenly spaced spiral spots while keeping neighbours together (recursive balanced bisection on an equal-area disk, then exact assignment in groups of 48). Every word gets the same 0.48° margin again, and the 64-bit encoder works unchanged: a word is stored as its slot number, with the codebook ordered by meaning instead of A–Z.
+
+| Layout | Spacing (10%–90%) | Nearest word, meaning similarity | Errors after 0.35° drift, meaning similarity |
+|---|---|---|---|
+| A–Z spiral | 0.46–0.49° | 0.075 | 0.074 |
+| By meaning, clustered | 0.03–0.18° | 0.401 | 0.383 |
+| **By meaning, even** | **0.46–0.49°** | **0.368** | **0.368** |
+
+Even spacing keeps 90% of the gain in meaning. A 0.35° drift is past every word's margin, so every word decodes wrongly, but in the even meaning layout the wrong word is about 5× closer in meaning than on the A–Z spiral. Around "computer": computing, computerlike, users, virtualism, hardware, networking.
 
 ```
 pip install numpy scipy
@@ -83,9 +93,10 @@ python sphere/fibonacci_sphere.py     # spacing, bits per angle, neighbours, 2D 
 python sphere/semantic_sphere.py      # alphabetical vs meaning-based placement
 # full-scale meaning layout: needs umap-learn scikit-learn and GloVe, see the script's header
 python sphere/meaning_layout.py glove50.gz
+python sphere/even_meaning.py glove50.gz     # spread evenly, score drift
 ```
 
-`sphere/globe/index.html` is an interactive globe of all 171,476 words, switchable between the A–Z spiral and the meaning layout (serve the repo folder, e.g. `python -m http.server`, and open `/sphere/globe/`).
+`sphere/globe/index.html` is an interactive globe of all 171,476 words, switchable between the A–Z spiral and the clustered and even meaning layouts (serve the repo folder, e.g. `python -m http.server`, and open `/sphere/globe/`).
 
 ## Caveats
 
@@ -105,7 +116,8 @@ python sphere/meaning_layout.py glove50.gz
 | `sphere/fibonacci_sphere.py`, `sphere/fibonacci_results.txt` | Words on a Fibonacci sphere: spacing, encoding, drift |
 | `sphere/semantic_sphere.py`, `sphere/semantic_results.txt` | Alphabetical vs meaning-based placement |
 | `sphere/meaning_layout.py`, `sphere/meaning_results.txt` | All 171,476 words placed by meaning, scored |
-| `sphere/globe/index.html` | Interactive globe, A–Z spiral or by meaning (reads `viz/words.csv`, `viz/words_meaning.csv`) |
+| `sphere/even_meaning.py`, `sphere/even_meaning_results.txt` | Meaning layout spread evenly; neighbour and drift scores |
+| `sphere/globe/index.html` | Interactive globe: A–Z spiral, clustered by meaning, or evenly by meaning (reads `viz/words*.csv`) |
 | `scripts/build_wordlist.py` | Rebuilds the word list |
 | `scripts/build_onepager.py`, `scripts/render_pdf.py` | Rebuild the one-pager |
 
