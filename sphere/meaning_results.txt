@@ -1,0 +1,29 @@
+Words with a GloVe vector: 97,963 of 171,476
+  placed by vector 97,963 | beside root word 43,698 | by spelling 29,815
+
+Where an error lands (nearest other word on the sphere), on the 97,963 words with vectors:
+                                meaning similarity    in its 10 closest meanings
+  Alphabetical spiral                        0.075                         0.0%
+  By meaning (clustered)                     0.401                        12.3%
+  Random word                                0.065                       0.010%
+  (meaning similarity = cosine of GloVe vectors, 1 = identical meaning)
+
+Spacing in the meaning layout: median 0.124 deg, 10% of words closer than 0.0420, 10% farther than 0.276
+  (evenly spaced spiral: 0.477 deg for every word)
+
+Examples, nearest word on the sphere (alphabetical -> by meaning):
+  king      khaki           -> prince
+  queen     quizzed         -> eldest
+  life      leones          -> essentially
+  mother    msl             -> companion
+  car       canonizing      -> lifeguard
+  apple     aquacade        -> bookmobile
+  dog       dive            -> dogs
+  city      cider           -> grouped
+  music     nationally      -> released
+  water     wasat           -> radar
+  doctor    distrust        -> homoeopathic
+  happy     hawkish         -> grasp
+  seven     shamim          -> eight
+  paris     pascal          -> finland
+  computer  condors         -> videocassettes

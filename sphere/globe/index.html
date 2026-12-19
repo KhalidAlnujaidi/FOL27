@@ -25,8 +25,8 @@ h1{font-size:clamp(30px,5vw,50px)}
 header p{color:var(--mute);margin:8px 0 0;max-width:70ch}
 </style>
 <header class="wrap">
-  <h1>171,476 words on one sphere, each about 0.48° from its neighbours</h1>
-  <p>The same words as the circle, now on a golden-angle spiral from pole to pole, in A&nbsp;→&nbsp;Z order. Each word gets about 227 times more room than on the circle. Zoom in and pick a word: its nearest neighbours sit a Fibonacci number of words away in the alphabet.</p>
+  <h1 id="ttl">171,476 words on one sphere, each about 0.48° from its neighbours</h1>
+  <p id="lede">The same words as the circle, now on a golden-angle spiral from pole to pole, in A&nbsp;→&nbsp;Z order. Each word gets about 227 times more room than on the circle. Zoom in and pick a word: its nearest neighbours sit a Fibonacci number of words away in the alphabet.</p>
 </header>
 
 <style>
@@ -60,6 +60,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #4fc1c6;outline-offse
       <label for="zoom">Zoom</label>
       <input type="range" id="zoom" min="0" max="1000" value="0">
       <span id="zv">1×</span>
+      <button class="g" id="mode" aria-pressed="false">Layout: A–Z spiral</button>
       <button class="g" id="spin">Spin</button>
       <button class="g" id="out">Whole globe</button>
     </div>
@@ -96,6 +97,12 @@ h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:10px}
       <div class="bars" id="b2"></div>
     </div>
   </div>
+  <div style="margin-top:28px;max-width:640px">
+    <h2>At full scale, errors land on related words</h2>
+    <p>All 171,476 words laid out by meaning. For the 97,963 words with a meaning vector, how similar in meaning a word is to its nearest neighbour on the sphere (GloVe cosine similarity; 1 means identical):</p>
+    <div class="bars" id="b3"></div>
+    <p>12% of the time, the neighbour is one of the word's 10 closest meanings out of 97,963 (alphabetical: 0%). Examples: king → prince, seven → eight, dog → dogs. The cost: spacing ranges from under 0.04° in dense clusters to over 0.28°, so the error margin is no longer the same for every word.</p>
+  </div>
   <p style="margin-top:18px">Scripts and full output: <a href="https://github.com/KhalidAlnujaidi/FOL27">github.com/KhalidAlnujaidi/FOL27</a>, folder sphere/.</p>
 </section>
 
@@ -109,10 +116,13 @@ const rgb=t=>{const s=t*3,i=Math.min(2,Math.floor(s)),f=s-i,a=stops[i],b=stops[i
 const LRGB=Array.from({length:26},(_,i)=>rgb(i/25)),LC=LRGB.map(c=>`rgb(${c})`);
 const FIB=[1,2,3,5,8,13,21,34,55,89,144,233,377,610,987,1597,2584];
 let W=[],N=0,sl,cl,lo,let_,Z=1,lat0=0.12,lon0=0,ready=false,spin=false,anim=null;
+let mode='az',ord,zs,col,AZ={},ME=null,placed=null;
+const CPAL=[[230,85,72],[247,228,99],[79,193,198],[120,140,255],[255,150,60],[150,220,110],[220,110,200],[90,200,150],[255,200,170],[170,120,240],[60,150,230],[240,240,240]];
 const fmt=n=>n.toLocaleString('en-US');
 
 $('b1').innerHTML=[["Circle, ideal",17.4,""],["Circle encoder (3 words per 64 bits)",21.3,""],["Sphere, two 10-bit angles",20,"hi"],["ASCII, average English word",43.3,"lo"]]
  .map(([l,v,c])=>`<div><p>${l}<em>${v} bits/word</em></p><i class="${c}" style="width:${v/43.3*100}%"></i></div>`).join('');
+$('b3').innerHTML=[["Alphabetical spiral",0.075,"lo"],["Random word",0.065,"lo"],["By meaning",0.401,"hi"]].map(([l,v,c])=>`<div><p>${l}<em>${v.toFixed(3)}</em></p><i class="${c}" style="width:${v/0.45*100}%"></i></div>`).join('');
 $('b2').innerHTML=[["Alphabetical order",35,"lo"],["Random neighbour (chance)",34,"lo"],["By meaning, evenly spaced",69,"hi"],["By meaning, unevenly clustered",90,""]]
  .map(([l,v,c])=>`<div><p>${l}<em>${v}%</em></p><i class="${c}" style="width:${v}%"></i></div>`).join('');
 
@@ -121,17 +131,18 @@ function project(i,c){ // returns [X,Y,Zc]
   return [cl[i]*Math.sin(d), c.cL*sl[i]-c.sL*cl[i]*cd, c.sL*sl[i]+c.cL*cl[i]*cd];
 }
 function geom(){const w=cv.clientWidth,h=cv.clientHeight;return {w,h,R:Math.min(w,h)*0.42*Z,cx:w/2,cy:h/2,cL:Math.cos(lat0),sL:Math.sin(lat0)}}
-function centerIdx(){ // word nearest the view centre
-  const z=Math.sin(lat0);let i=Math.round(((1-z)*N-1)/2);i=Math.max(0,Math.min(N-1,i));
-  const g=geom();let best=i,bd=-2;
-  for(let o=-3000;o<=3000;o++){const j=i+o;if(j<0||j>=N)continue;const p=project(j,g);if(p[2]>bd){bd=p[2];best=j}}
-  return best;
+function band(zHi,zLo){ // range in ord of words with zLo<=z<=zHi (zs sorted descending)
+  let a=0,b=N;while(a<b){const m=(a+b)>>1;if(zs[m]>zHi)a=m+1;else b=m}const i0=a;
+  a=i0;b=N;while(a<b){const m=(a+b)>>1;if(zs[m]>=zLo)a=m+1;else b=m}return [i0,a];
 }
-function neighbours(i){
-  const g={cL:Math.cos(Math.asin(sl[i])),sL:sl[i]};const keep=lon0;lon0=lo[i];
-  const c=[];for(const f of FIB)for(const j of [i-f,i+f])if(j>=0&&j<N){const p=project(j,{cL:Math.cos(Math.asin(sl[i])),sL:sl[i]});c.push([p[2],j])}
-  lon0=keep;c.sort((a,b)=>b[0]-a[0]);return c.slice(0,6).map(x=>x[1]);
+function closest(la,lon,dz,skip){ // words nearest a point, sorted
+  const sL=Math.sin(la),cL=Math.cos(la),[a,b]=band(sL+dz,sL-dz),out=[];
+  for(let k=a;k<b;k++){const j=ord[k];if(j===skip)continue;const d=cl[j]*cL*Math.cos(lo[j]-lon)+sl[j]*sL;out.push([d,j])}
+  out.sort((x,y)=>y[0]-x[0]);return out;
 }
+function centerIdx(){let dz=0.004,r;while(!(r=closest(lat0,lon0,dz,-1)).length&&dz<2)dz*=2;return r.length?r[0][1]:0}
+function neighbours(i){let dz=0.004,r;while((r=closest(Math.asin(sl[i]),lo[i],dz,i)).length<6&&dz<2)dz*=2;return r.slice(0,6).map(x=>x[1])}
+const nbLabel=(j,f)=>mode==='az'?(j-f>0?'+':'')+fmt(j-f):(Math.acos(Math.min(1,cl[j]*cl[f]*Math.cos(lo[j]-lo[f])+sl[j]*sl[f]))*180/Math.PI).toFixed(3)+'°';
 let img=null;
 function draw(){
   const dpr=window.devicePixelRatio||1,g=geom(),{w,h,R,cx,cy}=g;
@@ -145,13 +156,13 @@ function draw(){
   if(px<9){
     if(!img)img=ctx.createImageData(W2,H2);
     const buf=new Uint32Array(img.data.buffer);buf.fill(0);
-    const pal=LRGB.map(([r,gg,b])=>(255<<24)|(b<<16)|(gg<<8)|r);
+    const pal=(mode==='az'?LRGB:CPAL).map(([r,gg,b])=>(255<<24)|(b<<16)|(gg<<8)|r);
     const s=Math.max(1,Math.round(Math.min(3,px*0.5)*dpr));
     for(let i=0;i<N;i++){
       const p=project(i,g);if(p[2]<=0)continue;
       const x=Math.round((cx+R*p[0])*dpr),y=Math.round((cy-R*p[1])*dpr);
       if(x<0||y<0||x>=W2-s||y>=H2-s)continue;
-      const c=pal[let_[i]];
+      const c=pal[col[i]];
       for(let a=0;a<s;a++){let o=(y+a)*W2+x;for(let b=0;b<s;b++)buf[o+b]=c}
     }
     ctx.putImageData(img,0,0);
@@ -159,18 +170,17 @@ function draw(){
     ctx.strokeStyle='#2a387888';ctx.lineWidth=dpr;ctx.beginPath();ctx.arc(cx*dpr,cy*dpr,R*dpr,0,TAU);ctx.stroke();
   }else{
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    ctx.textAlign='center';ctx.textBaseline='top';
+    ctx.textAlign='center';ctx.textBaseline='top';const occ=new Set();const CS=mode==='az'?LC:CPAL.map(c=>`rgb(${c})`);
     const fs=Math.min(15,Math.max(9,px*0.28));ctx.font=`500 ${fs}px "Red Hat Display"`;
     // only scan the latitude band that is on screen
     const span=Math.min(Math.PI,(Math.max(w,h)/R)*0.75);
     const zHi=Math.sin(Math.min(Math.PI/2,lat0+span)),zLo=Math.sin(Math.max(-Math.PI/2,lat0-span));
-    const i0=Math.max(0,Math.floor(((1-zHi)*N-1)/2)-2),i1=Math.min(N-1,Math.ceil(((1-zLo)*N-1)/2)+2);
-    const showLabel=px>=34;
-    for(let i=i0;i<=i1;i++){
+    const [k0,k1]=band(zHi,zLo),showLabel=px>=34;
+    for(let k=k0;k<k1;k++){const i=ord[k];
       const p=project(i,g);if(p[2]<=0)continue;
       const x=cx+R*p[0],y=cy-R*p[1];if(x<-80||x>w+80||y<-30||y>h+30)continue;
-      ctx.fillStyle=LC[let_[i]];ctx.beginPath();ctx.arc(x,y,Math.min(5,1.5+px*0.04),0,TAU);ctx.fill();
-      if(showLabel)ctx.fillText(W[i],x,y+6);
+      ctx.fillStyle=CS[col[i]];ctx.beginPath();ctx.arc(x,y,Math.min(5,1.5+px*0.04),0,TAU);ctx.fill();
+      if(showLabel){const key=Math.floor(x/70)+','+Math.floor(y/18);if(!occ.has(key)){occ.add(key);ctx.fillText(W[i],x,y+6)}}
     }
     // focus word and neighbours
     const f=centerIdx(),nb=neighbours(f),pf=project(f,g),fx=cx+R*pf[0],fy=cy-R*pf[1];
@@ -178,17 +188,18 @@ function draw(){
     for(const j of nb){const p=project(j,g);const x=cx+R*p[0],y=cy-R*p[1];
       ctx.strokeStyle='#ffffff99';ctx.beginPath();ctx.moveTo(fx,fy);ctx.lineTo(x,y);ctx.stroke();
       ctx.fillStyle='#fff';ctx.font=`800 ${Math.max(11,fs)}px "Red Hat Display"`;ctx.textBaseline='bottom';
-      ctx.fillText((j-f>0?'+':'')+fmt(j-f),(fx+x)/2,(fy+y)/2-2);ctx.textBaseline='top';
+      if(mode==='az'){ctx.fillText(nbLabel(j,f),(fx+x)/2,(fy+y)/2-2);ctx.fillText(W[j],x,y+16)}ctx.textBaseline='top';
       ctx.font=`500 ${fs}px "Red Hat Display"`;}
-    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(fx,fy,6,0,TAU);ctx.fill();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(fx,fy,6,0,TAU);ctx.fill();ctx.font=`800 15px "Red Hat Display"`;ctx.textBaseline='top';ctx.fillText(W[f],fx,fy+9);
   }
   hud(px);
 }
 function hud(px){
   const f=centerIdx(),nb=neighbours(f);
-  $('hud').innerHTML=`<span>At the centre</span><b></b><span>word ${fmt(f+1)} of ${fmt(N)} · ${(Math.asin(sl[f])*180/Math.PI).toFixed(2)}° lat, ${(lo[f]*180/Math.PI).toFixed(2)}° lon</span><ul>${nb.map(()=>'<li><em></em> <span></span></li>').join('')}</ul>`;
+  const how=mode==='me'?['placed by its meaning vector','placed beside its root word','placed by spelling (no vector)'][placed[f]]:`word ${fmt(f+1)} of ${fmt(N)}`;
+  $('hud').innerHTML=`<span>At the centre</span><b></b><span>${how} · ${(Math.asin(sl[f])*180/Math.PI).toFixed(2)}° lat, ${(lo[f]*180/Math.PI).toFixed(2)}° lon</span><ul>${nb.map(()=>'<li><em></em> <span></span></li>').join('')}</ul>`;
   $('hud').querySelector('b').textContent=W[f];
-  const li=$('hud').querySelectorAll('li');nb.forEach((j,k)=>{li[k].querySelector('em').textContent=W[j];li[k].querySelector('span').textContent=(j-f>0?'+':'')+fmt(j-f)});
+  const li=$('hud').querySelectorAll('li');nb.forEach((j,k)=>{li[k].querySelector('em').textContent=W[j];li[k].querySelector('span').textContent=nbLabel(j,f)});
   $('zv').textContent=(Z<10?Z.toFixed(1):fmt(Math.round(Z)))+'×';
   $('zoom').value=Math.round(Math.log(Z)/LZ*1000);
 }
@@ -220,8 +231,26 @@ const go=()=>{const s=$('q').value.toLowerCase().replace(/[^a-z]/g,'');if(s&&rea
 $('go').addEventListener('click',go);$('q').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
 $('rnd').addEventListener('click',()=>{if(ready)jump(Math.floor(Math.random()*N))});
 new ResizeObserver(req).observe(cv);
-window.claude?.hot?.snapshot?.(()=>({Z,lat0,lon0}));
+window.claude?.hot?.snapshot?.(()=>({Z,lat0,lon0,mode}));
 const saved=window.claude?.hot?.data;
+
+async function loadMeaning(){
+  const btn=$('mode');btn.textContent='Loading meaning layout…';
+  let res=await fetch('words_meaning.csv');if(!res.ok)res=await fetch('../../viz/words_meaning.csv');
+  const rows=(await res.text()).trim().split('\n');rows.shift();
+  const s2=new Float64Array(N),c2=new Float64Array(N),l2=new Float64Array(N),k2=new Uint8Array(N);placed=new Uint8Array(N);
+  rows.forEach((r,i)=>{const [a,b,c,d]=r.split(',');const la=a*Math.PI/180;s2[i]=Math.sin(la);c2[i]=Math.cos(la);l2[i]=b*Math.PI/180;k2[i]=+c;placed[i]=+d});
+  const o=Int32Array.from({length:N},(_,i)=>i).sort((x,y)=>s2[y]-s2[x]);
+  ME={sl:s2,cl:c2,lo:l2,ord:o,zs:Float64Array.from(o,i=>s2[i]),col:k2};
+}
+async function setMode(m){
+  if(m==='me'&&!ME)await loadMeaning();
+  const f=ready?centerIdx():0;mode=m;const L=m==='me'?ME:AZ;({sl,cl,lo,ord,zs,col}=L);img=null;
+  $('mode').textContent=m==='me'?'Layout: by meaning':'Layout: A–Z spiral';$('ttl').textContent=m==='me'?'171,476 words on one sphere, placed by meaning':'171,476 words on one sphere, each about 0.48° from its neighbours';$('mode').setAttribute('aria-pressed',m==='me');
+  $('lede').textContent=m==='me'?'Each word placed near words with similar meaning (GloVe vectors, flattened with UMAP and wrapped onto the sphere). Colours are 12 meaning clusters. Spacing is uneven: dense where many related words crowd together.':'The same words as the circle, now on a golden-angle spiral from pole to pole, in A → Z order. Each word gets about 227 times more room than on the circle. Zoom in and pick a word: its nearest neighbours sit a Fibonacci number of words away in the alphabet.';
+  lat0=Math.asin(sl[f]);lon0=lo[f];draw();
+}
+$('mode').addEventListener('click',()=>setMode(mode==='az'?'me':'az').catch(()=>{$('mode').textContent='Could not load layout'}));
 
 async function load(){
   let res=await fetch('words.csv');if(!res.ok)res=await fetch('../../viz/words.csv');const rd=res.body.getReader();const parts=[];let got=0;
@@ -230,9 +259,11 @@ async function load(){
   W=new TextDecoder().decode(buf).split('\n').map(s=>s.trim()).filter(Boolean);W.shift();N=W.length;
   sl=new Float64Array(N);cl=new Float64Array(N);lo=new Float64Array(N);let_=new Uint8Array(N);
   for(let i=0;i<N;i++){const z=1-(2*i+1)/N;sl[i]=z;cl[i]=Math.sqrt(1-z*z);lo[i]=(i*GA)%TAU;let_[i]=W[i].charCodeAt(0)-97}
+  ord=new Int32Array(N).map((_,i)=>i);zs=Float64Array.from(sl);col=let_;AZ={sl,cl,lo,ord,zs,col};
   ready=true;$('load').remove();
   if(saved&&saved.Z){Z=saved.Z;lat0=saved.lat0;lon0=saved.lon0}
   draw();
+  if(saved&&saved.mode==='me')setMode('me').then(()=>{lat0=saved.lat0;lon0=saved.lon0;draw()});
 }
 load().catch(()=>{$('load').textContent='Could not load the word list.'});
 }

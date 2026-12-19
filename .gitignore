@@ -2,3 +2,4 @@ docs/onepager.html
 __pycache__/
 *.pyc
 words_alpha.txt
+glove50.gz

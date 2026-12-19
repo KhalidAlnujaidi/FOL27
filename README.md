@@ -65,15 +65,27 @@ The same 171,476 words on a sphere, on a golden-angle (Fibonacci) spiral from po
 | By meaning, evenly spaced | **69%** | **0.89** |
 | By meaning, clustered (uneven spacing) | 90% | 1.22 |
 
-Evenly spacing the meaning-based layout keeps the encoder's error margin the same everywhere, at the cost of some meaning. That trade-off is the open question for the full 171,476 words, which need real word embeddings.
+Evenly spacing the meaning-based layout keeps the encoder's error margin the same everywhere, at the cost of some meaning.
+
+**At full scale (171,476 words, clustered by meaning).** Meaning vectors come from GloVe (50 dimensions); 97,963 words have one. They are flattened with UMAP and wrapped onto the sphere with an equal-area projection. Words without a vector sit beside their root word (43,698, e.g. kinged → king) or, failing that, a word with the same spelling start (29,815).
+
+| Where an error lands | Meaning similarity (GloVe cosine) | Among the word's 10 closest meanings |
+|---|---|---|
+| Alphabetical spiral | 0.075 | 0.0% |
+| Random word | 0.065 | 0.01% |
+| **By meaning** | **0.401** | **12.3%** |
+
+Examples: king → prince, seven → eight, dog → dogs. The cost is uneven spacing: median 0.12°, with 10% of words closer than 0.04° and 10% farther than 0.28°, so the error margin now depends on the word. Spreading the clusters out evenly at full scale is the next open question.
 
 ```
 pip install numpy scipy
 python sphere/fibonacci_sphere.py     # spacing, bits per angle, neighbours, 2D drift
 python sphere/semantic_sphere.py      # alphabetical vs meaning-based placement
+# full-scale meaning layout: needs umap-learn scikit-learn and GloVe, see the script's header
+python sphere/meaning_layout.py glove50.gz
 ```
 
-`sphere/globe/index.html` is an interactive globe of all 171,476 words (serve the repo folder, e.g. `python -m http.server`, and open `/sphere/globe/`).
+`sphere/globe/index.html` is an interactive globe of all 171,476 words, switchable between the A–Z spiral and the meaning layout (serve the repo folder, e.g. `python -m http.server`, and open `/sphere/globe/`).
 
 ## Caveats
 
@@ -92,7 +104,8 @@ python sphere/semantic_sphere.py      # alphabetical vs meaning-based placement
 | `docs/ascii-vs-dictionary-circle.pdf` | One-page summary with charts |
 | `sphere/fibonacci_sphere.py`, `sphere/fibonacci_results.txt` | Words on a Fibonacci sphere: spacing, encoding, drift |
 | `sphere/semantic_sphere.py`, `sphere/semantic_results.txt` | Alphabetical vs meaning-based placement |
-| `sphere/globe/index.html` | Interactive globe of all words (reads `viz/words.csv`) |
+| `sphere/meaning_layout.py`, `sphere/meaning_results.txt` | All 171,476 words placed by meaning, scored |
+| `sphere/globe/index.html` | Interactive globe, A–Z spiral or by meaning (reads `viz/words.csv`, `viz/words_meaning.csv`) |
 | `scripts/build_wordlist.py` | Rebuilds the word list |
 | `scripts/build_onepager.py`, `scripts/render_pdf.py` | Rebuild the one-pager |
 
