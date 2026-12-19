@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every English word on one circle</title>
+<meta name="claude:search" content="An interactive zoomable ring that places 171,476 English words, the OED count of words in current use, at exactly equal spacing around one circle, coloured by first letter. Drag to rotate, scroll or use the slider to zoom until individual words appear, or jump to any word. Includes how big English dictionaries are and how tiny the gap between words is.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#121d45;--ink:#eef1ff;--mute:#9aa5d6;--a:#f7e463;--hot:#e8452c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+a{color:var(--a)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:26px 0 10px}
+h1{font-size:clamp(30px,5vw,50px)}
+header p{color:var(--mute);margin:8px 0 0;max-width:68ch}
+</style>
+<header class="wrap">
+  <h1 id="ttl">171,476 English words, each 0.00210° apart</h1>
+  <p>171,476 words, the number the Oxford English Dictionary gives for words in current use, placed at exactly equal spacing around one circle and coloured A&nbsp;→&nbsp;Z. From far away it is a solid ring. Zoom in about 1,500× before words separate.</p>
+</header>
+
+<style>
+.stage{position:relative;height:min(78vh,760px);min-height:420px;background:radial-gradient(circle at 50% 45%,#16245a,var(--bg) 70%)}
+#ring{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#ring:active{cursor:grabbing}
+.hud{position:absolute;left:12px;top:12px;background:#0b1433d9;border:1px solid #2a3878;border-radius:10px;padding:10px 12px;font-size:14px;max-width:min(320px,calc(100% - 24px))}
+.hud b{font-family:"Red Hat Display";font-size:22px;display:block;line-height:1.1;color:var(--a);overflow-wrap:anywhere}
+.hud span{color:var(--mute)}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0}
+.ctl label{color:var(--mute);font-size:14px}
+input[type=range]{flex:1 1 220px;accent-color:var(--a);height:44px}
+input[type=text]{font:16px "Red Hat Text";background:var(--bg2);color:var(--ink);border:1px solid #2a3878;border-radius:8px;height:44px;padding:0 12px;width:170px}
+button{font:600 15px "Red Hat Text";height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--a);color:#0b1433;cursor:pointer}
+button.g{background:var(--bg2);color:var(--ink);border:1px solid #2a3878}
+button:focus-visible,input:focus-visible{outline:3px solid #4fc1c6;outline-offset:2px}
+#zv{font-variant-numeric:tabular-nums;min-width:8ch;color:var(--ink)}
+.az{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:6px}
+.az button{height:34px;min-width:34px;padding:0;font-size:13px;color:#0b1433}
+</style>
+<section>
+  <div class="stage">
+    <canvas id="ring" aria-label="Ring of every word, drag to rotate, scroll to zoom"></canvas>
+    <div class="hud" id="hud"><span>Loading words…</span></div>
+    <div id="load">Loading word list… <span id="lb"></span></div>
+  </div>
+  <div class="wrap">
+    <div class="ctl">
+      <label for="zoom">Zoom</label>
+      <input type="range" id="zoom" min="0" max="1000" value="0">
+      <span id="zv">1×</span>
+      <button class="g" id="out">Whole circle</button>
+    </div>
+    <div class="ctl" style="padding-top:0">
+      <input type="text" id="q" placeholder="Jump to a word" autocomplete="off" spellcheck="false">
+      <button id="go">Go</button>
+      <button class="g" id="rnd">Random word</button>
+    </div>
+    <div class="az" id="az"></div>
+  </div>
+</section>
+
+<style>
+.facts{padding:34px 0 10px}
+h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:16px 0 30px}
+.k{background:var(--bg2);border-radius:12px;padding:16px}
+.k b{font-family:"Red Hat Display";font-weight:800;font-size:30px;display:block;color:var(--a);line-height:1.1}
+.k span{color:var(--mute);font-size:14px}
+.bars div{margin:10px 0}
+.bars i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,#3b4fd8,#4fc1c6,#f7e463,#e8452c)}
+.bars p{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bars em{font-style:normal;color:var(--mute)}
+.note{color:var(--mute);font-size:14px;max-width:72ch}
+</style>
+<section class="facts wrap">
+  <h2>How small the gap is</h2>
+  <div class="grid" id="kf"></div>
+  <h2>There is no official count</h2>
+  <p class="note" style="color:var(--ink)">No body decides how many words English has. Every number depends on what counts as a word: inflections, compounds, obsolete words, scientific names. These are the figures people usually quote.</p>
+  <div class="bars" id="bars"></div>
+  <p class="note">The OED does not publish its list of current-use words, so the 171,476 words here are a stand-in: the most-used words in the open <a href="https://github.com/dwyl/english-words">dwyl/english-words</a> list (370,105 entries), ranked by present-day frequency from <a href="https://github.com/rspeer/wordfreq">wordfreq</a>. 110,425 of them have measured frequency; the rest were ranked by the frequency of their root word. The source list is older, so recent words such as "selfie" or "emoji" are missing, and some plurals and inflected forms are counted as separate words. Dictionary figures: <a href="https://www.merriam-webster.com/help/faq-how-many-english-words">Merriam-Webster FAQ</a>, <a href="https://www.wordorigins.org/harmless-drudge/how-many-words-in-the-english-language">Wordorigins.org</a>, <a href="https://worldwidewords.org/howmany.html">World Wide Words</a>.</p>
+</section>
+<div style="height:40px"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const cv=$('ring'),ctx=cv.getContext('2d');
+const ZMAX=200000,LZ=Math.log(ZMAX),TAU=Math.PI*2;
+const stops=[[59,79,216],[79,193,198],[247,228,99],[232,69,44]];
+const col=t=>{const s=t*3,i=Math.min(2,Math.floor(s)),f=s-i,a=stops[i],b=stops[i+1];return `rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*f)).join(',')})`};
+const LC=Array.from({length:26},(_,i)=>col(i/25));
+let W=[],N=0,step=1,starts=[],Z=1,T=0,anim=null,ready=false;
+const fmt=n=>n.toLocaleString('en-US');
+
+const bars=[["David Crystal's estimate (at least)",1000000],["OED 2nd ed., word forms",616500],["Webster's Third + 1993 Addenda, entries",470000],["OED 2nd ed., headwords",290000],["OED, words in current use = this circle",171476]];
+$('bars').innerHTML=bars.map(([l,v])=>`<div><p>${l}<em>${fmt(v)}</em></p><i style="width:${v/10000}%"></i></div>`).join('');
+$('az').innerHTML=[...'abcdefghijklmnopqrstuvwxyz'].map((c,i)=>`<button data-l="${i}" style="background:${LC[i]}">${c.toUpperCase()}</button>`).join('');
+
+function geom(){
+  const w=cv.clientWidth,h=cv.clientHeight,base=Math.min(w,h)*0.40,a=1/Math.sqrt(Z),r=base*Z;
+  const fy=h/2-base*a+h*0.24*(1-a);
+  return {w,h,base,r,cx:w/2,cy:fy+r};
+}
+const wrapA=d=>{d=(d+Math.PI)%TAU;if(d<0)d+=TAU;return d-Math.PI};
+
+function draw(){
+  const dpr=window.devicePixelRatio||1,{w,h,base,r,cx,cy}=geom();
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  if(!ready)return;
+  const px=r*step;
+  if(px<0.6){
+    const lw=Math.max(3,Math.min(40,base*0.06*Math.pow(Z,0.35)));
+    ctx.lineWidth=lw;
+    for(let k=0;k<26;k++){
+      const s=starts[k],e=starts[k+1]??N;if(e<=s)continue;
+      ctx.strokeStyle=LC[k];ctx.beginPath();
+      ctx.arc(cx,cy,r,s*step-T-Math.PI/2,e*step-T-Math.PI/2);ctx.stroke();
+      const m=wrapA((s+e)/2*step-T),x=cx+(r+lw/2+16)*Math.sin(m),y=cy-(r+lw/2+16)*Math.cos(m);
+      if(x>-20&&x<w+20&&y>-20&&y<h+20){ctx.fillStyle=LC[k];ctx.font='800 15px "Red Hat Display"';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String.fromCharCode(65+k),x,y)}
+    }
+    ctx.strokeStyle='#0b143388';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r,0,TAU);ctx.stroke();
+    // focus marker
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(cx,cy-r-lw/2-4);ctx.lineTo(cx-6,cy-r-lw/2-14);ctx.lineTo(cx+6,cy-r-lw/2-14);ctx.fill();
+  }else{
+    const hv=r>w/2?Math.asin(Math.min(1,(w/2+60)/r)):Math.PI;
+    let i0=Math.floor((T-hv)/step),i1=Math.ceil((T+hv)/step);
+    if(i1-i0>N){i0=0;i1=N}
+    const fi=((Math.round(T/step))%N+N)%N,label=px>=10,fs=Math.min(17,Math.max(9,px*0.75)),L=Math.min(14,4+px*0.3);
+    ctx.strokeStyle='#2a3878';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r,-Math.PI/2-hv,-Math.PI/2+hv);ctx.stroke();
+    ctx.textBaseline='middle';ctx.textAlign='left';
+    for(let j=i0;j<=i1;j++){
+      const i=((j%N)+N)%N,d=wrapA(i*step-T),sn=Math.sin(d),cs=Math.cos(d);
+      const x=cx+r*sn,y=cy-r*cs;if(x<-200||x>w+200||y<-200||y>h+200)continue;
+      const k=W[i].charCodeAt(0)-97,f=i===fi;
+      ctx.strokeStyle=f?'#fff':LC[k];ctx.lineWidth=f?2.5:Math.min(2,Math.max(1,px*0.15));
+      ctx.beginPath();ctx.moveTo(cx+(r-L)*sn,cy-(r-L)*cs);ctx.lineTo(cx+(r+L)*sn,cy-(r+L)*cs);ctx.stroke();
+      if(label||f){
+        ctx.save();ctx.translate(x,y);ctx.rotate(d-Math.PI/2);
+        ctx.font=(f?'800 ':'500 ')+(f?Math.max(fs,15):fs)+'px "Red Hat Display"';
+        ctx.fillStyle=f?'#fff':LC[k];ctx.fillText(W[i],L+6,0);ctx.restore();
+      }
+    }
+  }
+  // mini map
+  if(Z>1.5){
+    const mx=w-44,my=h-44,mr=26;
+    ctx.lineWidth=5;
+    for(let k=0;k<26;k++){const s=starts[k],e=starts[k+1]??N;ctx.strokeStyle=LC[k];ctx.beginPath();ctx.arc(mx,my,mr,s*step-Math.PI/2,e*step-Math.PI/2);ctx.stroke()}
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(mx+(mr+7)*Math.sin(T),my-(mr+7)*Math.cos(T),3.5,0,TAU);ctx.fill();
+  }
+  hud(px);
+}
+function hud(px){
+  const fi=((Math.round(T/step))%N+N)%N;
+  const wp=px<1?`${fmt(Math.round(1/px))} words per pixel`:`${px<10?px.toFixed(1):fmt(Math.round(px))} px between words`;
+  $('hud').innerHTML=`<span>At the marker</span><b></b><span>word ${fmt(fi+1)} of ${fmt(N)} · ${(fi*360/N).toFixed(4)}°<br>${wp}</span>`;
+  $('hud').querySelector('b').textContent=W[fi];
+  $('zv').textContent=(Z<10?Z.toFixed(1):fmt(Math.round(Z)))+'×';
+  $('zoom').value=Math.round(Math.log(Z)/LZ*1000);
+}
+let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+const setZ=z=>{Z=Math.min(ZMAX,Math.max(1,z));req()};
+
+// interaction
+let drag=null;
+cv.addEventListener('pointerdown',e=>{anim=null;drag={x:e.clientX,id:e.pointerId};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const {r}=geom();T-=(e.clientX-drag.x)/r;drag.x=e.clientX;req()});
+const end=()=>{drag=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+cv.addEventListener('wheel',e=>{e.preventDefault();anim=null;setZ(Z*Math.exp(-e.deltaY*0.0018))},{passive:false});
+$('zoom').addEventListener('input',e=>{anim=null;setZ(Math.exp(e.target.value/1000*LZ))});
+$('out').addEventListener('click',()=>fly(T,1));
+
+function fly(t1,z1){
+  const t0=T,lz0=Math.log(Z),lz1=Math.log(z1),dT=wrapA(t1-t0),start=performance.now();
+  const dip=Math.min(Math.max(lz0,lz1),Math.abs(dT)/step>5000?Math.max(lz0,lz1)*0.9:0);
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,dur=reduce?1:2200;
+  const me=anim={};
+  const tick=now=>{
+    if(anim!==me)return;
+    let p=Math.min(1,(now-start)/dur);const e=p<.5?4*p*p*p:1-(-2*p+2)**3/2;
+    T=t0+dT*e;Z=Math.exp(lz0+(lz1-lz0)*e-dip*Math.sin(Math.PI*e));draw();
+    if(p<1)requestAnimationFrame(tick);
+  };requestAnimationFrame(tick);
+}
+const target=()=>2100/Math.max(1,Math.min(cv.clientWidth,cv.clientHeight)/600);
+function jumpIdx(i){fly(i*step,Math.max(target(),Z>1000?Z:0))}
+function find(s){let lo=0,hi=N;while(lo<hi){const m=(lo+hi)>>1;if(W[m]<s)lo=m+1;else hi=m}return Math.min(lo,N-1)}
+const go=()=>{const s=$('q').value.toLowerCase().replace(/[^a-z]/g,'');if(s&&ready)jumpIdx(find(s))};
+$('go').addEventListener('click',go);$('q').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+$('rnd').addEventListener('click',()=>{if(ready)jumpIdx(Math.floor(Math.random()*N))});
+$('az').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&ready)fly(starts[+b.dataset.l]*step,Math.max(Z,1))});
+new ResizeObserver(req).observe(cv);
+
+window.claude?.hot?.snapshot?.(()=>({Z,T}));
+const saved=window.claude?.hot?.data;
+
+async function load(){
+  const res=await fetch('words.csv');const rd=res.body.getReader();const parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('lb').textContent=(got/1048576).toFixed(1)+' MB'}
+  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+  W=new TextDecoder().decode(buf).split('\n').map(s=>s.trim()).filter(Boolean);W.shift();
+  N=W.length;step=TAU/N;
+  for(let k=0,i=0;k<26;k++){const c=String.fromCharCode(97+k);while(i<N&&W[i][0]<c)i++;starts[k]=i}
+  ready=true;$('load').remove();
+  if(saved&&saved.Z){Z=saved.Z;T=saved.T}
+  const deg=360/N,earth=40075000/N,um=Math.PI*1e6/N;
+  $('ttl').textContent=`${fmt(N)} English words, each ${deg.toFixed(5)}° apart`;
+  const k=[[deg.toFixed(5)+'°','angle between neighbouring words ('+(deg*3600).toFixed(1)+' arcseconds)'],[earth.toFixed(0)+' m','gap if the circle were Earth’s equator'],[um.toFixed(1)+' µm','gap on a circle 1 metre across, about a tenth of a hair'],[fmt(Math.round(N/(Math.PI*2*0.4*600)))+'','words sharing each pixel of a 480 px-wide ring']];
+  $('kf').innerHTML=k.map(([b,s])=>`<div class="k"><b>${b}</b><span>${s}</span></div>`).join('');
+  draw();
+}
+load().catch(()=>{$('load').textContent='Could not load the word list.'});
+}
+</script>
+</body>
+</html>

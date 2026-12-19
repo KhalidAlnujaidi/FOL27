@@ -1,0 +1,43 @@
+Words on the circle: 171,476 (+1 padding slot = 171,477 slots)
+Angle between words: 0.002099 degrees
+64-bit mode: 3 words/angle, 5,042,171,701,908,333 combinations, guard zone 3,658 ticks (+/-1,829)
+32-bit mode: 1 word/angle,  guard zone 25,046 ticks (+/-12,523)
+180-degree line (first half / second half): 'licorn'
+
+"circle of life"  ASCII 14 bytes
+  64-bit: 8 bytes, 1 angle(s), 42.9% smaller than ASCII
+      circle of life                 58.214181600136 deg  tick 2,982,950,303,994,906,865
+  32-bit: 12 bytes, 3 angle(s), 14.3% smaller than ASCII
+
+"infinite information inside"  ASCII 27 bytes
+  64-bit: 8 bytes, 1 angle(s), 70.4% smaller than ASCII
+      infinite information inside    158.573002365222 deg  tick 8,125,432,198,974,957,625
+  32-bit: 12 bytes, 3 angle(s), 55.6% smaller than ASCII
+
+"deep learning geometry"  ASCII 22 bytes
+  64-bit: 8 bytes, 1 angle(s), 63.6% smaller than ASCII
+      deep learning geometry         82.192263034068 deg  tick 4,211,610,113,967,974,229
+  32-bit: 12 bytes, 3 angle(s), 45.5% smaller than ASCII
+
+"the king and queen ruled the kingdom"  ASCII 36 bytes
+  64-bit: 24 bytes, 3 angle(s), 33.3% smaller than ASCII
+      the king and                   317.774892406886 deg  tick 16,283,089,203,556,706,571
+      queen ruled the                252.110654170113 deg  tick 12,918,390,877,032,118,335
+      kingdom                        171.998077405944 deg  tick 8,813,345,875,215,394,745
+  32-bit: 28 bytes, 7 angle(s), 22.2% smaller than ASCII
+
+"meditate on infinity and binary circle compression"  ASCII 50 bytes
+  64-bit: 24 bytes, 3 angle(s), 52.0% smaller than ASCII
+      meditate on infinity           192.532977587262 deg  tick 9,865,573,786,948,539,369
+      and binary circle              11.898030970259 deg  tick 609,666,478,581,761,987
+      compression                    65.335255428007 deg  tick 3,347,840,932,974,679,079
+  32-bit: 28 bytes, 7 angle(s), 44.0% smaller than ASCII
+
+Drift test on 'circle of life' (64-bit):
+   -1829 ticks: recovered
+   -1000 ticks: recovered
+      +0 ticks: recovered
+   +1000 ticks: recovered
+   +1828 ticks: recovered
+   +1829 ticks: CORRUPTED -> 'circle of lifeblood'
+   +1830 ticks: CORRUPTED -> 'circle of lifeblood'
