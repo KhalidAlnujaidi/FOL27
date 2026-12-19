@@ -1,0 +1,41 @@
+Codebook: 171,477 entries (171,476 words + escape)
+Code length: shortest 4 bits, longest 27 bits; fixed-slot code: 18 bits
+Where words sit in the Poincare disk (code length = rings out from the centre):
+  the          0111          4 bits  ring  4, disk radius 0.604368
+  of           01001         5 bits  ring  5, disk radius 0.703906
+  and          01010         5 bits  ring  5, disk radius 0.703906
+  king         11100000...  13 bits  ring 13, disk radius 0.979087
+  queen        11010110...  14 bits  ring 14, disk radius 0.985217
+  computer     00110001...  13 bits  ring 13, disk radius 0.979087
+  circle       11010001...  15 bits  ring 15, disk radius 0.989560
+  serendipity  11001111...  21 bits  ring 21, disk radius 0.998716
+  kenosises    00000001...  27 bits  ring 27, disk radius 0.999843
+
+Bits per word on the same normalised text (lower is better):
+text                           words not in list    ASCII  fixed 18b  Poincare    gzip   bzip2      xz
+austen-emma                  161,975       1.4%     41.8       18.6      10.7    13.9     9.7    11.2
+austen-persuasion             84,123       1.3%     42.7       18.6      10.7    14.4    10.4    12.0
+austen-sense                 120,734       1.0%     42.8       18.5      10.7    14.3    10.0    11.6
+bible-kjv                    791,842       2.2%     40.6       18.9      11.1    11.3     8.2     8.4
+blake-poems                    6,934       1.1%     40.1       18.4      11.4    14.9    13.0    14.1
+bryant-stories                46,697       0.5%     39.6       18.2      10.3    12.8    10.3    11.2
+burgess-busterbrown           16,353       0.2%     39.2       18.1      10.5    11.9     9.7    10.9
+carroll-alice                 27,335       0.4%     39.5       18.1      10.3    12.8    10.3    11.5
+chesterton-ball               82,789       1.6%     42.2       18.7      11.0    15.0    11.4    12.7
+chesterton-brown              73,286       0.8%     42.0       18.3      10.8    15.1    11.7    13.0
+chesterton-thursday           58,724       1.3%     41.9       18.4      10.7    14.9    11.5    12.8
+edgeworth-parents            170,786       0.8%     40.5       18.3      10.6    13.6    10.1    11.2
+melville-moby_dick           218,382       1.4%     42.9       18.6      11.6    15.9    12.1    13.0
+milton-paradise               80,493       1.3%     43.8       18.6      12.2    16.7    12.6    14.3
+shakespeare-caesar            20,804      15.9%     40.3       23.3      15.4    14.7    12.1    13.4
+shakespeare-hamlet            30,266      14.6%     40.3       23.1      15.3    15.2    12.4    13.7
+shakespeare-macbeth           18,272      16.7%     41.0       23.7      15.9    15.7    13.1    14.5
+whitman-leaves               126,285       0.9%     42.4       18.4      11.4    15.7    12.0    13.1
+ALL 18 BOOKS               2,136,080       2.0%     41.4       18.8      11.2    13.4    10.0    10.2
+
+Round trip: all 2,136,080 words decoded exactly from 2.99 MB
+Words per 64 bits: ASCII 1.5, fixed slots 3.4, Poincare codebook 5.7, xz 6.3
+
+Short messages (each chunk encoded on its own), bits per word:
+  12-word messages (4,811 samples): ASCII 40.8, Poincare 11.2, gzip 47.7, bzip2 54.8, xz 78.6
+  50-word messages (1,155 samples): ASCII 41.5, Poincare 11.3, gzip 27.1, bzip2 30.3, xz 39.6

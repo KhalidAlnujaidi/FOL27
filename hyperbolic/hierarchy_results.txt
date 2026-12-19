@@ -1,0 +1,55 @@
+WordNet nouns: 61,054 words -> 34,766 concepts, 304,375 ancestor pairs
+All layouts 2D; 40 epochs, batch 512, 10 negatives
+
+Learning-rate search (each geometry keeps its best MAP):
+  Flat plane               lr 0.03  mean rank   3218.4  MAP 0.024
+  Flat plane               lr 0.1   mean rank   3222.4  MAP 0.020
+  Flat plane               lr 0.3   mean rank   3361.2  MAP 0.012
+  Sphere (radius 1)        lr 0.03  mean rank   3854.4  MAP 0.014
+  Sphere (radius 1)        lr 0.1   mean rank   4073.6  MAP 0.008
+  Sphere (radius 1)        lr 0.3   mean rank   5357.1  MAP 0.003
+  Sphere (radius 3)        lr 0.03  mean rank   3689.5  MAP 0.011
+  Sphere (radius 3)        lr 0.1   mean rank   5093.2  MAP 0.004
+  Sphere (radius 3)        lr 0.3   mean rank  10113.1  MAP 0.001
+  Poincare disk            lr 0.03  mean rank   2087.3  MAP 0.028
+  Poincare disk            lr 0.1   mean rank    597.5  MAP 0.015
+  Poincare disk            lr 0.3   mean rank    343.6  MAP 0.040
+  Hyperbolic (Lorentz)     lr 0.03  mean rank   2051.4  MAP 0.029
+  Hyperbolic (Lorentz)     lr 0.1   mean rank    586.9  MAP 0.017
+  Hyperbolic (Lorentz)     lr 0.3   mean rank    262.9  MAP 0.038
+
+1. Reconstruction: how well each 2D layout keeps the hierarchy (lower rank, higher MAP is better)
+                            mean rank of ancestors     MAP
+  Flat plane [lr 0.03]                      3218.4   0.024
+  Sphere (radius 1) [lr 0.03]                  3854.4   0.014
+  Sphere (radius 3) [lr 0.03]                  3689.5   0.011
+  Poincare disk [lr 0.3]                     343.6   0.040
+  Hyperbolic (Lorentz) [lr 0.3]                   262.9   0.038
+  Random placement                           17382  ~0.000
+
+2. Where an error lands: nearest word with a different meaning, 2,000 sample words
+                                    related in WordNet   WordNet path similarity
+  Flat plane [lr 0.03]                          16.9%                     0.200
+  Sphere (radius 1) [lr 0.03]                    7.3%                     0.162
+  Sphere (radius 3) [lr 0.03]                    2.5%                     0.140
+  Poincare disk [lr 0.3]                         0.9%                     0.091
+  Hyperbolic (Lorentz) [lr 0.3]                  1.6%                     0.095
+  Sphere, A-Z spiral (step 2)                    0.0%                     0.077
+  Sphere, even by GloVe meaning                  1.7%                     0.093
+  Random word                                    0.1%                     0.077
+  (related = ancestor, descendant or sibling; path similarity: 1 = same concept)
+
+Poincare disk: 67% of concepts pinned at the edge of the disk (64-bit limit, about 12.2 hyperbolic units from the centre)
+Lorentz model: farthest concept 14.0 units from the centre, no pile-up
+
+Hyperbolic (Lorentz): distance from the centre (general concepts near the middle)
+  entity     depth  0 in WordNet,  0.45 units from the centre
+  animal     depth  6 in WordNet,  2.77 units from the centre
+  mammal     depth  9 in WordNet,  5.19 units from the centre
+  dog        depth  8 in WordNet,  7.61 units from the centre
+  poodle     depth  9 in WordNet, 12.62 units from the centre
+  person     depth  3 in WordNet,  1.18 units from the centre
+  king       depth  6 in WordNet,  7.72 units from the centre
+  artifact   depth  4 in WordNet,  1.42 units from the centre
+  car        depth 10 in WordNet,  7.69 units from the centre
+  computer   depth  8 in WordNet,  8.54 units from the centre

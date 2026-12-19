@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English in the Poincaré disk</title>
+<meta name="claude:search" content="An interactive Poincaré disk, a model of hyperbolic space, holding English words two ways: a frequency codebook with common words at the centre and rare words at the edge, and the WordNet noun hierarchy trained in two dimensions. Drag to travel through hyperbolic space, search any word. Includes results comparing the codebook with ASCII, gzip, bzip2 and xz, and the hierarchy against flat and spherical layouts.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#121d45;--ink:#eef1ff;--mute:#9aa5d6;--a:#f7e463;--line:#2a3878}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+a{color:var(--a)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:26px 0 10px}
+h1{font-size:clamp(30px,5vw,50px)}
+header p{color:var(--mute);margin:8px 0 0;max-width:70ch}
+</style>
+<header class="wrap">
+  <h1 id="ttl">A codebook in hyperbolic space: common words in the middle, rare words at the edge</h1>
+  <p id="lede">Every word's code is its path out from the centre, so its ring is its code length. "the" sits 4 rings out and costs 4 bits; "kenosises" sits 27 rings out. Drag to travel: hyperbolic space has room for exponentially more words with every ring.</p>
+</header>
+
+<style>
+.stage{position:relative;height:min(80vh,780px);min-height:440px;background:var(--bg)}
+#disk{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#disk:active{cursor:grabbing}
+.hud{position:absolute;left:12px;top:12px;background:#0b1433e0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;max-width:min(330px,calc(100% - 24px))}
+.hud b{font-family:"Red Hat Display";font-size:22px;display:block;line-height:1.1;color:var(--a);overflow-wrap:anywhere}
+.hud span{color:var(--mute)}
+.hud code{font-size:12px;color:var(--ink);overflow-wrap:anywhere}
+.legend{position:absolute;right:12px;top:12px;background:#0b1433e0;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--mute);max-width:200px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0}
+input[type=text]{font:16px "Red Hat Text";background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;height:44px;padding:0 12px;width:170px}
+button{font:600 15px "Red Hat Text";height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--a);color:#0b1433;cursor:pointer}
+button.g{background:var(--bg2);color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible{outline:3px solid #4fc1c6;outline-offset:2px}
+</style>
+<section>
+  <div class="stage">
+    <canvas id="disk" aria-label="Poincaré disk of words, drag to travel"></canvas>
+    <div class="hud" id="hud"><span>Loading…</span></div>
+    <div class="legend" id="legend"></div>
+    <div id="load">Loading words… <span id="lb"></span></div>
+  </div>
+  <div class="wrap">
+    <div class="ctl">
+      <button class="g" id="mode" aria-pressed="false">Showing: frequency codebook</button>
+      <button class="g" id="home">Back to centre</button>
+      <input type="text" id="q" placeholder="Travel to a word" autocomplete="off" spellcheck="false">
+      <button id="go">Go</button>
+      <button class="g" id="rnd">Random word</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.res{padding:30px 0 40px}
+h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+.res p{color:var(--mute);max-width:68ch;margin:0 0 12px}
+.bars div{margin:9px 0}
+.bars p{margin:0 0 4px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--ink);font-size:15px}
+.bars em{font-style:normal;color:var(--mute)}
+.bars i{display:block;height:14px;border-radius:7px;background:#4a5590}
+.bars i.hi{background:linear-gradient(90deg,#4fc1c6,#f7e463)}
+</style>
+<section class="res wrap">
+  <div class="cols">
+    <div>
+      <h2>Whole books: close to the best compressors</h2>
+      <p>2.1 million words from 18 public-domain books, bits per word on the same lowercase text. The codebook was built from general word frequencies, never from these books.</p>
+      <div class="bars" id="b1"></div>
+    </div>
+    <div>
+      <h2>Short messages: by far the smallest</h2>
+      <p>Each 12-word message encoded on its own, as a chat message would be. General compressors have nothing to learn from and end up larger than plain ASCII.</p>
+      <div class="bars" id="b2"></div>
+    </div>
+  </div>
+  <div class="cols" style="margin-top:30px">
+    <div>
+      <h2>Hyperbolic space keeps the hierarchy 12× better</h2>
+      <p>WordNet's noun tree (34,766 concepts) trained with the same loss in five 2D geometries. Average rank of a concept's true ancestors among all non-ancestors; lower is better (random: 17,382).</p>
+      <div class="bars" id="b3"></div>
+    </div>
+    <div>
+      <h2>…but the flat plane puts neighbours closer</h2>
+      <p>How often a word's nearest neighbour is related in WordNet (ancestor, descendant or sibling): where an error past the margin would land.</p>
+      <div class="bars" id="b4"></div>
+    </div>
+  </div>
+  <p style="margin-top:14px">In hyperbolic space, "is a kind of" is carried by distance from the centre: entity 0.45, animal 2.8, mammal 5.2, dog 7.6, poodle 12.6 units out. Near the edge there is so much room that words side by side are often unrelated. The Poincaré disk also hits a precision wall: 67% of concepts pinned at its edge in 64-bit numbers; the hyperboloid (Lorentz) model, shown here, avoids it.</p>
+  <p style="margin-top:18px">Scripts and full output: <a href="https://github.com/KhalidAlnujaidi/FOL27">github.com/KhalidAlnujaidi/FOL27</a>, folder hyperbolic/.</p>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const cv=$('disk'),ctx=cv.getContext('2d'),TAU=Math.PI*2;
+const fmt=n=>n.toLocaleString('en-US');
+const bars=(id,rows,max,unit)=>{$(id).innerHTML=rows.map(([l,v,hi])=>`<div><p>${l}<em>${v} ${unit}</em></p><i class="${hi?'hi':''}" style="width:${Math.min(100,v/max*100)}%"></i></div>`).join('')};
+bars('b1',[["ASCII",41.4],["Fixed slots (circle, sphere)",18.8],["gzip",13.4],["Poincaré codebook",11.2,1],["xz",10.2],["bzip2",10.0]],41.4,'bits/word');
+const ibars=(id,rows,max)=>{$(id).innerHTML=rows.map(([l,v,hi])=>`<div><p>${l}<em>${fmt(v)}</em></p><i class="${hi?'hi':''}" style="width:${Math.max(2,v/max*100)}%"></i></div>`).join('')};
+ibars('b3',[["Sphere (radius 1)",3854],["Sphere (radius 3)",3690],["Flat plane",3218],["Poincaré disk",344,1],["Hyperbolic (Lorentz)",263,1]],3854);
+bars('b4',[["Flat plane",16.9,1],["Sphere (radius 1)",7.3],["Sphere (radius 3)",2.5],["Hyperbolic (Lorentz)",1.6],["Poincaré disk",0.9],["Random",0.1]],16.9,'%');
+bars('b2',[["xz",78.6],["bzip2",54.8],["gzip",47.7],["ASCII",40.8],["Poincaré codebook",11.2,1]],78.6,'bits/word');
+
+const CB={file:'codebook.csv',title:'A codebook in hyperbolic space: common words in the middle, rare words at the edge',
+  lede:'Every word\'s code is its path out from the centre, so its ring is its code length. "the" sits 4 rings out and costs 4 bits; "kenosises" sits 27 rings out. Drag to travel: hyperbolic space has room for exponentially more words with every ring.'};
+const WN={file:'wordnet.csv',title:'WordNet\'s noun hierarchy, trained in two-dimensional hyperbolic space',
+  lede:'34,766 concepts placed so that each sits closer to its ancestors (dog → canine → mammal → animal) than to unrelated concepts, shown in the Poincaré disk. General concepts settle near the middle, specific ones far out. Travel to a word to see how empty the space beside it is. Colours are top-level branches.'};
+const PAL=[[79,193,198],[247,228,99],[232,69,44],[120,140,255],[150,220,110],[255,150,60],[220,110,200],[90,200,150],[255,200,170],[170,120,240],[60,150,230],[150,155,175]];
+const grad=t=>{const s=[[247,228,99],[79,193,198],[59,79,216],[30,40,110]];const x=Math.min(.999,t)*3,i=Math.floor(x),f=x-i;return s[i].map((v,k)=>Math.round(v+(s[i+1][k]-v)*f))};
+let D=null,mode='cb',data={},anim=null,cats=[];
+
+// Points live on the hyperboloid x0^2 - x1^2 - x2^2 = 1. The view is centred on the focus f by the
+// isometry (Lorentz boost) that takes f to the origin, then projected into the Poincaré disk.
+let f0=1,f1=0,f2=0;
+function boost(x1,x2){ // f -> origin
+  const x0=Math.sqrt(1+x1*x1+x2*x2),fx=f1*x1+f2*x2,k=fx/(f0+1)-x0;
+  const y0=f0*x0-fx;return [x1+k*f1,x2+k*f2,y0];
+}
+function unboost(y1,y2){ // origin -> f
+  const y0=Math.sqrt(1+y1*y1+y2*y2),fy=f1*y1+f2*y2,k=fy/(f0+1)+y0;
+  return [y1+k*f1,y2+k*f2];
+}
+const toDiskPt=(x1,x2,x0)=>[x1/(1+x0),x2/(1+x0)];
+const fromDisk=(u,v)=>{const r=u*u+v*v,s=2/(1-r);return [u*s,v*s]};
+function setFocus(x1,x2){f1=x1;f2=x2;f0=Math.sqrt(1+x1*x1+x2*x2)}
+function T(x1,x2){const [a,b,c]=boost(x1,x2);return toDiskPt(a,b,c)}
+async function load(m){
+  if(data[m])return data[m];
+  const lb=$('lb');if(lb)lb.textContent='';const res=await fetch(m==='cb'?CB.file:WN.file);
+  const rd=res.body.getReader(),parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(lb)lb.textContent=(got/1048576).toFixed(1)+' MB'}
+  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+  const rows=new TextDecoder().decode(buf).trim().split('\n');rows.shift();
+  const n=rows.length,w=new Array(n),x=new Float64Array(n),y=new Float64Array(n),k=new Uint8Array(n),c=new Uint8Array(n);
+  rows.forEach((r,i)=>{const p=r.split(',');w[i]=p[0];x[i]=+p[1];y[i]=+p[2];k[i]=+p[3];c[i]=+(p[4]||0)});
+  const sorted=Int32Array.from({length:n},(_,i)=>i).sort((a,b)=>w[a]<w[b]?-1:w[a]>w[b]?1:0);
+  if(m==='wn'){try{cats=(await (await fetch('wordnet_cats.txt')).text()).trim().split('\n')}catch(e){cats=[]}}
+  return data[m]={w,x,y,k,c,n,sorted};
+}
+let img=null;
+function draw(){
+  const dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight,W2=Math.round(w*dpr),H2=Math.round(h*dpr);
+  if(cv.width!==W2||cv.height!==H2){cv.width=W2;cv.height=H2;img=null}
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W2,H2);if(!D)return;
+  const R=Math.min(w,h)*0.47,cx=w/2,cy=h/2;
+  if(!img)img=ctx.createImageData(W2,H2);
+  const buf=new Uint32Array(img.data.buffer);buf.fill(0);
+  const disc=(255<<24)|(0x45<<16)|(0x1d<<8)|0x12;
+  // disc background
+  const r2=(R*dpr)**2,ccx=cx*dpr,ccy=cy*dpr;
+  for(let yy=Math.max(0,Math.floor(ccy-R*dpr));yy<Math.min(H2,ccy+R*dpr);yy++){const dy=yy-ccy,hw=Math.sqrt(Math.max(0,r2-dy*dy));const a=Math.max(0,Math.floor(ccx-hw)),b=Math.min(W2,Math.ceil(ccx+hw));buf.fill(disc,yy*W2+a,yy*W2+b)}
+  const lab=[],maxK=mode==='cb'?27:18;
+  for(let i=0;i<D.n;i++){
+    const [u,v]=T(D.x[i],D.y[i]);const rr=u*u+v*v;
+    const px=Math.round((cx+R*u)*dpr),py=Math.round((cy-R*v)*dpr);
+    if(px<0||py<0||px>=W2-1||py>=H2-1)continue;
+    const col=mode==='cb'?grad(D.k[i]/maxK):PAL[D.c[i]];
+    const c=(255<<24)|(col[2]<<16)|(col[1]<<8)|col[0];
+    const s=rr<0.5?2:1;for(let a=0;a<s;a++)for(let b=0;b<s;b++)buf[(py+a)*W2+px+b]=c;
+    if(rr<0.6)lab.push([rr,i,u,v]);
+  }
+  ctx.putImageData(img,0,0);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  // rings of equal hyperbolic distance from the centre
+  ctx.strokeStyle='#2a387866';ctx.lineWidth=1;
+  for(let d=1;d<=6;d++){const r=Math.tanh(d/2);ctx.beginPath();ctx.arc(cx,cy,R*r,0,TAU);ctx.stroke()}
+  ctx.strokeStyle='#4a5590';ctx.beginPath();ctx.arc(cx,cy,R,0,TAU);ctx.stroke();
+  lab.sort((a,b)=>a[0]-b[0]);const occ=new Set();ctx.textAlign='center';ctx.textBaseline='middle';
+  let shown=0;
+  for(const [rr,i,u,v] of lab){
+    if(shown>140)break;
+    const x=cx+R*u,y=cy-R*v,fs=Math.max(10,17*(1-rr));const key=Math.floor(x/(fs*4.2))+','+Math.floor(y/(fs*1.3));
+    if(occ.has(key))continue;occ.add(key);shown++;
+    ctx.font=`${rr<0.02?800:500} ${fs}px "Red Hat Display"`;ctx.fillStyle=rr<0.02?'#fff':'#dfe4ff';ctx.fillText(D.w[i],x,y-fs*0.8);
+  }
+  hud();
+}
+function centreIdx(){let best=0,bd=9;for(let i=0;i<D.n;i++){const [u,v]=T(D.x[i],D.y[i]);const r=u*u+v*v;if(r<bd){bd=r;best=i}}return best}
+function hud(){
+  const i=centreIdx(),hd=Math.acosh(Math.sqrt(1+D.x[i]*D.x[i]+D.y[i]*D.y[i]));
+  const info=mode==='cb'?`${D.k[i]}-bit code · ring ${D.k[i]}`:`depth ${D.k[i]} in WordNet${cats[D.c[i]]?' · '+cats[D.c[i]]:''}`;
+  $('hud').innerHTML=`<span>At the centre of view</span><b></b><span>${info}<br>hyperbolic distance from the origin: ${hd.toFixed(2)}</span>`;
+  $('hud').querySelector('b').textContent=D.w[i];
+}
+function legend(){
+  $('legend').innerHTML=mode==='cb'?['Code length',...[4,8,12,16,20,24].map(k=>`<div><i style="background:rgb(${grad(k/27)})"></i>${k} bits</div>`)].join(''):
+    ['Top-level branch',...cats.map((c,k)=>`<div><i style="background:rgb(${PAL[k]})"></i></div>`)].join('');
+  if(mode==='wn')$('legend').querySelectorAll('div').forEach((d,k)=>d.append(cats[k]));
+}
+let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+let drag=null;
+const toDisk=e=>{const r=cv.getBoundingClientRect(),R=Math.min(r.width,r.height)*0.47;return [(e.clientX-r.left-r.width/2)/R,-(e.clientY-r.top-r.height/2)/R]};
+cv.addEventListener('pointerdown',e=>{anim=null;drag=toDisk(e);cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag||!D)return;const p=toDisk(e);let dx=p[0]-drag[0],dy=p[1]-drag[1];const m=Math.hypot(dx,dy);if(m>0.2){dx*=0.2/m;dy*=0.2/m}
+  const [q1,q2]=fromDisk(-dx,-dy);setFocus(...unboost(q1,q2));drag=p;req()});
+const end=()=>{drag=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+function travel(i){
+  // move along the geodesic from the current focus to the target
+  const [b1,b2,b0]=boost(D.x[i],D.y[i]),d=Math.acosh(Math.max(1,b0)),n=Math.hypot(b1,b2)||1,u1=b1/n,u2=b2/n;
+  const F=[f1,f2],t0=performance.now(),dur=matchMedia('(prefers-reduced-motion:reduce)').matches?1:1800,me=anim={};
+  const tick=now=>{if(anim!==me)return;const p=Math.min(1,(now-t0)/dur),e=p<.5?4*p*p*p:1-(-2*p+2)**3/2;
+    const s=Math.sinh(e*d);setFocus(F[0],F[1]);setFocus(...unboost(u1*s,u2*s));draw();if(p<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+}
+function find(s){const S=D.sorted;let a=0,b=D.n;while(a<b){const m=(a+b)>>1;if(D.w[S[m]]<s)a=m+1;else b=m}return S[Math.min(a,D.n-1)]}
+const go=()=>{const s=$('q').value.toLowerCase().trim().replace(/\s+/g,'_');if(s&&D)travel(find(s))};
+$('go').addEventListener('click',go);$('q').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+$('rnd').addEventListener('click',()=>{if(D)travel(Math.floor(Math.random()*D.n))});
+$('home').addEventListener('click',()=>{anim=null;setFocus(0,0);req()});
+async function setMode(m){
+  $('mode').textContent='Loading…';D=await load(m);mode=m;setFocus(0,0);img=null;
+  const M=m==='cb'?CB:WN;$('ttl').textContent=M.title;$('lede').textContent=M.lede;
+  $('mode').textContent=m==='cb'?'Showing: frequency codebook':'Showing: WordNet hierarchy';$('mode').setAttribute('aria-pressed',m==='wn');
+  legend();const l=$('load');if(l)l.remove();draw();
+}
+$('mode').addEventListener('click',()=>setMode(mode==='cb'?'wn':'cb').catch(e=>{console.error(e);$('mode').textContent='Could not load'}));
+new ResizeObserver(req).observe(cv);
+window.claude?.hot?.snapshot?.(()=>({mode,f1,f2}));
+const saved=window.claude?.hot?.data;
+setMode(saved&&saved.mode==='wn'?'wn':'cb').then(()=>{if(saved&&saved.f1!=null){setFocus(saved.f1,saved.f2);draw()}}).catch(()=>{const l=$('load');if(l)l.textContent='Could not load the data.'});
+}
+</script>
+</body>
+</html>

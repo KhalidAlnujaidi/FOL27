@@ -1,0 +1,12 @@
+object
+causal agent
+psychological feature
+attribute
+relation
+group
+communication
+measure
+thing
+matter
+process
+other

@@ -98,6 +98,51 @@ python sphere/even_meaning.py glove50.gz     # spread evenly, score drift
 
 `sphere/globe/index.html` is an interactive globe of all 171,476 words, switchable between the A–Z spiral and the clustered and even meaning layouts (serve the repo folder, e.g. `python -m http.server`, and open `/sphere/globe/`).
 
+## Step 3: the Poincaré ball (hyperbolic space)
+
+Hyperbolic space has exponentially more room with every step out from the centre, the shape of a tree. Two experiments.
+
+**3a. A Poincaré codebook: common words in the middle, rare words at the edge.** Every word gets a code whose length depends on how common it is (a Huffman code from present-day word frequencies). Drawn in the Poincaré disk, a word's code is its path out from the centre and its ring is its code length: "the" is 4 bits, "king" 13, "kenosises" 27. The codebook never saw the test texts.
+
+Bits per word on 2.1 million words from 18 public-domain books (same lowercase text for all):
+
+| | Whole books | 12-word messages, each on its own |
+|---|---|---|
+| ASCII | 41.4 | 40.8 |
+| Fixed slots (circle, sphere) | 18.8 | |
+| gzip | 13.4 | 47.7 |
+| **Poincaré codebook** | **11.2** | **11.2** |
+| xz | 10.2 | 78.6 |
+| bzip2 | 10.0 | 54.8 |
+
+On whole books, bzip2 and xz edge ahead because they learn each book's repetition as they go. On short messages they have nothing to learn from and end up larger than ASCII, while the shared codebook stays at 11.2 bits per word: 5.7 words per 64 bits, against 3 for the fixed-slot encoder. All 2,136,080 words decode exactly. Shakespeare is the weak spot: 15–17% of its words are not in the list and fall back to spelling.
+
+**3b. WordNet's hierarchy in five 2D geometries.** 34,766 noun concepts and 304,375 "is a kind of" pairs, trained with the same loss (Nickel & Kiela) in a flat plane, two spheres, the Poincaré disk and the hyperboloid (Lorentz) model of the same hyperbolic plane. Every geometry got the same learning-rate search; all gradients were checked numerically.
+
+| 2D layout | Ancestor rank (lower is better) | Nearest word is related |
+|---|---|---|
+| Flat plane | 3,218 | **16.9%** |
+| Sphere (radius 1) | 3,854 | 7.3% |
+| Sphere (radius 3) | 3,690 | 2.5% |
+| Poincaré disk | 344 | 0.9% |
+| **Hyperbolic (Lorentz)** | **263** | 1.6% |
+| Random | 17,382 | 0.1% |
+
+- **Hyperbolic space keeps the hierarchy about 12× better** than flat or spherical space, and orders concepts by generality: entity 0.45 units from the centre, animal 2.8, mammal 5.2, dog 7.6, poodle 12.6.
+- **The flat plane puts related words next to each other far more often.** In hyperbolic space "is a kind of" runs outward; near the edge there is so much room that words side by side are mostly unrelated. So for "where does an error land", hyperbolic geometry is the wrong tool.
+- **The Poincaré disk hits a precision wall:** 67% of concepts end up pinned at its edge, the 64-bit limit about 12 hyperbolic units out. The Lorentz model stores the same geometry without that limit.
+- All five are weak in absolute terms (best MAP 0.04): 2D is far too small for 34,766 concepts, and published results use 5–10 dimensions and much longer training.
+
+```
+pip install wordfreq nltk numpy scipy
+# WordNet and the Gutenberg texts: nltk_data corpora (GitHub), see the scripts' headers
+python hyperbolic/poincare_codebook.py PATH_TO/nltk_data/corpora/gutenberg
+NLTK_DATA=PATH_TO/nltk_data python hyperbolic/hierarchy_geometries.py   # about 30 minutes
+NLTK_DATA=PATH_TO/nltk_data python hyperbolic/export_disk.py             # data for the viewer
+```
+
+`hyperbolic/disk/index.html` is an interactive Poincaré disk of both: drag to travel through hyperbolic space (the view is recentred by an exact hyperbolic isometry), search any word.
+
 ## Caveats
 
 - ASCII is a character standard built for interoperability, not compression. General compressors (gzip, zstd) and the tokenizers in language models already exploit word structure.
@@ -118,6 +163,9 @@ python sphere/even_meaning.py glove50.gz     # spread evenly, score drift
 | `sphere/meaning_layout.py`, `sphere/meaning_results.txt` | All 171,476 words placed by meaning, scored |
 | `sphere/even_meaning.py`, `sphere/even_meaning_results.txt` | Meaning layout spread evenly; neighbour and drift scores |
 | `sphere/globe/index.html` | Interactive globe: A–Z spiral, clustered by meaning, or evenly by meaning (reads `viz/words*.csv`) |
+| `hyperbolic/poincare_codebook.py`, `hyperbolic/codebook_results.txt` | Frequency codebook vs ASCII, fixed slots, gzip, bzip2, xz |
+| `hyperbolic/hierarchy_geometries.py`, `hyperbolic/hierarchy_results.txt` | WordNet hierarchy in five 2D geometries |
+| `hyperbolic/disk/` | Interactive Poincaré disk viewer and its data |
 | `scripts/build_wordlist.py` | Rebuilds the word list |
 | `scripts/build_onepager.py`, `scripts/render_pdf.py` | Rebuild the one-pager |
 
