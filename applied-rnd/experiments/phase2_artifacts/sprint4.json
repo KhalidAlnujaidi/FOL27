@@ -1,0 +1,205 @@
+{
+  "decoder": {
+    "n_phrases": 30,
+    "snr_db": 6.0,
+    "repeats": 12,
+    "slow_current_soft_beam": {
+      "mean_ms": 0.5584334139712155,
+      "median_ms": 0.5610625012195669,
+      "p95_ms": 0.670500654814532,
+      "n": 360
+    },
+    "fast_vectorized_beam": {
+      "mean_ms": 0.3690909192098641,
+      "median_ms": 0.3687710050144233,
+      "p95_ms": 0.438423251034692,
+      "n": 360
+    },
+    "raw_top1": {
+      "mean_ms": 0.014306588693418436,
+      "median_ms": 0.014416997146327049,
+      "p95_ms": 0.01649999467190355,
+      "n": 360
+    },
+    "channel_candidates_only": {
+      "mean_ms": 0.15578098892648187,
+      "median_ms": 0.1555420021759346,
+      "p95_ms": 0.17708719897200353,
+      "n": 360
+    },
+    "fast_beam_only_on_cached_lattice": {
+      "mean_ms": 0.20655991676095356,
+      "median_ms": 0.20608349586836994,
+      "p95_ms": 0.2529295008571353
+    },
+    "speedup_slow_over_fast": 1.5129968929246178,
+    "exact_output_match": "30/30",
+    "fixed_latency_note": "CPU single-thread warm cache; excludes asset loading",
+    "memory": {
+      "codebook_float32_kb": 62.5,
+      "codebook_float64_kb": 125.0,
+      "candidate_lattice_kb_T6_K15": 2.484375,
+      "lm_backend": "fallback_bigram_trigram",
+      "lm_vocab_size": 2000,
+      "lm_bigram_matrix_kb": 15625.0,
+      "lm_trigram_rows_kb": 2203.125,
+      "lm_trigram_dict_entries": 282,
+      "lm_unigram_kb": 7.8125,
+      "estimated_total_kb": 18023.4375,
+      "candidate_lattice_actual_mean_kb": 1.390625
+    },
+    "prompt_slm_note": "No PyTorch/Transformers pretrained SLM available in this offline environment; scored with FallbackNgramLM by default and compact NumPy neural LM in earlier post-letters work. OpenAI-style prompt rescoring would require one forward pass per candidate path and is architecturally much slower than cached causal lattice DP."
+  },
+  "weighting_ablation": {
+    "raw_top1": {
+      "intent_accuracy": 0.7666666666666667,
+      "exact_slot_recall": 0.07682539682539682,
+      "semantic_cosine": 0.31007671877741816,
+      "phrase_cosine": 0.42833755860726036
+    },
+    "flat_unweighted_topk": {
+      "intent_accuracy": 0.7,
+      "exact_slot_recall": 0.35015873015873017,
+      "semantic_cosine": 0.5142538500328858,
+      "phrase_cosine": 0.6766092916329701
+    },
+    "weighted_slow": {
+      "intent_accuracy": 0.5333333333333333,
+      "exact_slot_recall": 0.3112698412698413,
+      "semantic_cosine": 0.4860209549466769,
+      "phrase_cosine": 0.6335371372600397
+    },
+    "weighted_fast": {
+      "intent_accuracy": 0.5333333333333333,
+      "exact_slot_recall": 0.3112698412698413,
+      "semantic_cosine": 0.4860209549466769,
+      "phrase_cosine": 0.6335371372600397
+    }
+  },
+  "weighting_safety_ablation": {
+    "adversarial": {
+      "raw_top1": {
+        "exact_slot_recall": 0.08796296296296297,
+        "phrase_cosine": 0.3702807211213642,
+        "antonym_flip_rate": 0.0
+      },
+      "flat_unweighted_topk": {
+        "exact_slot_recall": 0.17129629629629634,
+        "phrase_cosine": 0.5244765505194664,
+        "antonym_flip_rate": 0.02
+      },
+      "weighted_fast": {
+        "exact_slot_recall": 0.23703703703703707,
+        "phrase_cosine": 0.5110551690061887,
+        "antonym_flip_rate": 0.02
+      }
+    },
+    "ood": {
+      "raw_top1": {
+        "exact_slot_recall": 0.06547619047619048,
+        "phrase_cosine": 0.4383682501502335,
+        "antonym_flip_rate": 0.0
+      },
+      "flat_unweighted_topk": {
+        "exact_slot_recall": 0.06981646825396826,
+        "phrase_cosine": 0.37951195146888494,
+        "antonym_flip_rate": 0.0
+      },
+      "weighted_fast": {
+        "exact_slot_recall": 0.06547619047619048,
+        "phrase_cosine": 0.4266400532796979,
+        "antonym_flip_rate": 0.0
+      }
+    }
+  },
+  "audio_loopback": {
+    "clean": {
+      "snr_db": null,
+      "cfo_hz_input": 0.0,
+      "sync_detection_rate": 1.0,
+      "header_exact_rate": 1.0,
+      "header_crc_pass_rate": 1.0,
+      "semantic_intent_accuracy": 1.0,
+      "semantic_phrase_cosine": 1.0000000596046448,
+      "semantic_exact_slot_recall": 1.0,
+      "cfo_hz_est_mean": 0.0,
+      "sigma_est_mean": 0.0006496376616756831,
+      "timing_start_samples_mean": 592.0,
+      "demod_latency_ms_mean": 8.758500329956101,
+      "decode_latency_ms_mean": 0.7751110048654178
+    },
+    "cfo_5Hz": {
+      "snr_db": null,
+      "cfo_hz_input": 5.0,
+      "sync_detection_rate": 1.0,
+      "header_exact_rate": 1.0,
+      "header_crc_pass_rate": 1.0,
+      "semantic_intent_accuracy": 1.0,
+      "semantic_phrase_cosine": 1.0000000596046448,
+      "semantic_exact_slot_recall": 1.0,
+      "cfo_hz_est_mean": 4.999999999999997,
+      "sigma_est_mean": 0.0006410715607681765,
+      "timing_start_samples_mean": 592.0,
+      "demod_latency_ms_mean": 8.646111004054546,
+      "decode_latency_ms_mean": 0.6952086599388471
+    },
+    "snr_12dB": {
+      "snr_db": 12.0,
+      "cfo_hz_input": 0.0,
+      "sync_detection_rate": 1.0,
+      "header_exact_rate": 1.0,
+      "header_crc_pass_rate": 1.0,
+      "semantic_intent_accuracy": 1.0,
+      "semantic_phrase_cosine": 0.9649077554543813,
+      "semantic_exact_slot_recall": 0.9444444444444443,
+      "cfo_hz_est_mean": -0.041666666666666706,
+      "sigma_est_mean": 0.031426608495267495,
+      "timing_start_samples_mean": 591.9166666666666,
+      "demod_latency_ms_mean": 8.64534716917357,
+      "decode_latency_ms_mean": 0.7084375004827356
+    },
+    "snr_8dB": {
+      "snr_db": 8.0,
+      "cfo_hz_input": 0.0,
+      "sync_detection_rate": 1.0,
+      "header_exact_rate": 1.0,
+      "header_crc_pass_rate": 1.0,
+      "semantic_intent_accuracy": 0.8333333333333334,
+      "semantic_phrase_cosine": 0.9258422255516052,
+      "semantic_exact_slot_recall": 0.8055555555555557,
+      "cfo_hz_est_mean": 0.1250000000000001,
+      "sigma_est_mean": 0.0443336403840184,
+      "timing_start_samples_mean": 592.25,
+      "demod_latency_ms_mean": 8.588368000346236,
+      "decode_latency_ms_mean": 0.7287223343155347
+    },
+    "snr_6dB": {
+      "snr_db": 6.0,
+      "cfo_hz_input": 0.0,
+      "sync_detection_rate": 1.0,
+      "header_exact_rate": 1.0,
+      "header_crc_pass_rate": 1.0,
+      "semantic_intent_accuracy": 1.0,
+      "semantic_phrase_cosine": 0.868845467766126,
+      "semantic_exact_slot_recall": 0.7222222222222222,
+      "cfo_hz_est_mean": -0.08333333333333341,
+      "sigma_est_mean": 0.057227022247997146,
+      "timing_start_samples_mean": 592.0,
+      "demod_latency_ms_mean": 8.653701498891072,
+      "decode_latency_ms_mean": 0.7296806676701332
+    }
+  },
+  "audio_params": {
+    "fs": 8000.0,
+    "symbol_rate": 500.0,
+    "center_hz": 1500.0,
+    "rolloff": 0.35,
+    "span_symbols": 6,
+    "sps": 16,
+    "waveform_snr_definition": "RMS active waveform SNR (dB)",
+    "burst_duration_s": 0.426125,
+    "wav_pcm": "16-bit mono",
+    "hardware_note": "WAV loopback is a true sample-level acoustic modem test through RRC pulse shaping, passband up/downconversion, matched filtering, fine correlation timing recovery, CFO grid search, phase/gain equalization, and PCM16 WAV roundtrip; no physical microphone/speaker hardware was attached. Live device paths require sounddevice."
+  },
+  "runtime_s": 0.8351740837097168
+}

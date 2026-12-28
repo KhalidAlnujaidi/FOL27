@@ -1,0 +1,7 @@
+numpy
+scipy
+matplotlib
+wordfreq
+tiktoken
+scikit-learn
+pytest

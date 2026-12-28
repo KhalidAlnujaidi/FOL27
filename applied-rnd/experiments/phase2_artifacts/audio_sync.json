@@ -1,0 +1,30 @@
+{
+  "thresholds": {
+    "full": 0.6,
+    "half": 0.5
+  },
+  "h0_noise_only_trials": 300,
+  "h0_legacy_030_false_alarm": 1.0,
+  "h0_primary_060_false_alarm": 0.0,
+  "h0_two_stage_false_alarm": 0.0,
+  "h0_mean_min_half_metric": 0.4050751488538551,
+  "h1_detection_waveform_snr": {
+    "6": {
+      "primary_detection": 1.0,
+      "two_stage_detection": 1.0
+    },
+    "0": {
+      "primary_detection": 1.0,
+      "two_stage_detection": 1.0
+    },
+    "-6": {
+      "primary_detection": 1.0,
+      "two_stage_detection": 1.0
+    },
+    "-12": {
+      "primary_detection": 0.8333333333333334,
+      "two_stage_detection": 0.8
+    }
+  },
+  "runtime_s": 3.517005205154419
+}

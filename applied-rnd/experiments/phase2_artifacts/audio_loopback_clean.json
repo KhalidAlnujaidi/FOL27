@@ -1,0 +1,43 @@
+{
+  "source": "experiments/phase2_artifacts/audio_loopback_clean.wav",
+  "sync_detected": true,
+  "sync_metric": 0.999998489630635,
+  "sync_rho": 0.9999984896306353,
+  "timing_start_sample": 592.0,
+  "timing_phase_samples": 0.0,
+  "cfo_hz_est": 0.0,
+  "cfo_cycles_per_symbol_est": 0.0,
+  "phase_est_rad": 1.834246930533784e-05,
+  "gain_abs": 1.7544817750011394,
+  "sigma_est": 0.0006144861240316736,
+  "header_crc_ok": true,
+  "header": {
+    "node_id": 5,
+    "sector": 12,
+    "status": 1,
+    "payload_bits": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  "semantic_word_ids": [
+    81,
+    64,
+    27,
+    79,
+    14,
+    129
+  ],
+  "semantic_text": "generator failing check fuel battery now",
+  "decode_latency_ms": 21.43150000483729
+}

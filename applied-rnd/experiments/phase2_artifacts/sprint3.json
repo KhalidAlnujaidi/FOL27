@@ -1,0 +1,371 @@
+{
+  "frame": {
+    "total_symbols": 152,
+    "preamble_symbols": 32,
+    "header_symbols": 96,
+    "payload_symbols": 24,
+    "header_payload_bits": 16,
+    "header_info_bits": 20,
+    "header_coded_bits": 192,
+    "digital_repeats": 5,
+    "burst_energy": 38.0,
+    "sync_threshold": 0.3,
+    "n_semantic_phrases": 20,
+    "n_adversarial_phrases": 18
+  },
+  "header_sync": {
+    "-2": {
+      "sync_detection_rate": 0.85,
+      "header_crc_pass_rate": 0.31,
+      "header_exact_rate": 0.2633333333333333,
+      "header_ok_with_sync_rate": 0.24,
+      "header_per": 0.76,
+      "mean_bit_errors": 3.4233333333333333,
+      "mean_sync_metric": 0.3950698363970875,
+      "sync_false_alarm_rate": 0.046
+    },
+    "0": {
+      "sync_detection_rate": 0.9566666666666667,
+      "header_crc_pass_rate": 0.6833333333333333,
+      "header_exact_rate": 0.68,
+      "header_ok_with_sync_rate": 0.66,
+      "header_per": 0.33999999999999997,
+      "mean_bit_errors": 1.2033333333333334,
+      "mean_sync_metric": 0.45850068343358213,
+      "sync_false_alarm_rate": 0.042
+    },
+    "2": {
+      "sync_detection_rate": 0.9966666666666667,
+      "header_crc_pass_rate": 0.94,
+      "header_exact_rate": 0.93,
+      "header_ok_with_sync_rate": 0.9266666666666666,
+      "header_per": 0.07333333333333336,
+      "mean_bit_errors": 0.22,
+      "mean_sync_metric": 0.5525708614205148,
+      "sync_false_alarm_rate": 0.038
+    },
+    "3": {
+      "sync_detection_rate": 1.0,
+      "header_crc_pass_rate": 0.9966666666666667,
+      "header_exact_rate": 0.9966666666666667,
+      "header_ok_with_sync_rate": 0.9966666666666667,
+      "header_per": 0.0033333333333332993,
+      "mean_bit_errors": 0.006666666666666667,
+      "mean_sync_metric": 0.5888125859465595,
+      "sync_false_alarm_rate": 0.04
+    },
+    "4": {
+      "sync_detection_rate": 1.0,
+      "header_crc_pass_rate": 0.9933333333333333,
+      "header_exact_rate": 0.9933333333333333,
+      "header_ok_with_sync_rate": 0.9933333333333333,
+      "header_per": 0.00666666666666671,
+      "mean_bit_errors": 0.013333333333333334,
+      "mean_sync_metric": 0.6384244965013804,
+      "sync_false_alarm_rate": 0.052
+    },
+    "6": {
+      "sync_detection_rate": 1.0,
+      "header_crc_pass_rate": 1.0,
+      "header_exact_rate": 1.0,
+      "header_ok_with_sync_rate": 1.0,
+      "header_per": 0.0,
+      "mean_bit_errors": 0.0,
+      "mean_sync_metric": 0.7062721755634429,
+      "sync_false_alarm_rate": 0.052
+    },
+    "8": {
+      "sync_detection_rate": 1.0,
+      "header_crc_pass_rate": 1.0,
+      "header_exact_rate": 1.0,
+      "header_ok_with_sync_rate": 1.0,
+      "header_per": 0.0,
+      "mean_bit_errors": 0.0,
+      "mean_sync_metric": 0.7889448978427336,
+      "sync_false_alarm_rate": 0.048
+    },
+    "10": {
+      "sync_detection_rate": 1.0,
+      "header_crc_pass_rate": 1.0,
+      "header_exact_rate": 1.0,
+      "header_ok_with_sync_rate": 1.0,
+      "header_per": 0.0,
+      "mean_bit_errors": 0.0,
+      "mean_sync_metric": 0.8475061176955787,
+      "sync_false_alarm_rate": 0.06
+    }
+  },
+  "hybrid": {
+    "-2": {
+      "sync_detection_rate": 0.8333333333333334,
+      "header_exact_rate": 0.43333333333333335,
+      "header_per": 0.5666666666666667,
+      "intent_accuracy": 0.26666666666666666,
+      "semantic_cosine": 0.1291032088842864,
+      "phrase_cosine": 0.24662545050183932,
+      "exact_slot_recall": 0.02222222222222222,
+      "both_header_and_intent_rate": 0.11666666666666667,
+      "mean_latency_ms": 0.6560403157588249
+    },
+    "0": {
+      "sync_detection_rate": 0.95,
+      "header_exact_rate": 0.75,
+      "header_per": 0.25,
+      "intent_accuracy": 0.36666666666666664,
+      "semantic_cosine": 0.20531144173194965,
+      "phrase_cosine": 0.34409384929264586,
+      "exact_slot_recall": 0.06388888888888887,
+      "both_header_and_intent_rate": 0.31666666666666665,
+      "mean_latency_ms": 0.6098464829847217
+    },
+    "2": {
+      "sync_detection_rate": 1.0,
+      "header_exact_rate": 1.0,
+      "header_per": 0.0,
+      "intent_accuracy": 0.45,
+      "semantic_cosine": 0.25987343906114496,
+      "phrase_cosine": 0.41426074771831434,
+      "exact_slot_recall": 0.1,
+      "both_header_and_intent_rate": 0.45,
+      "mean_latency_ms": 0.6009958665041873
+    },
+    "3": {
+      "sync_detection_rate": 1.0,
+      "header_exact_rate": 0.9833333333333333,
+      "header_per": 0.01666666666666672,
+      "intent_accuracy": 0.5,
+      "semantic_cosine": 0.2658918626916905,
+      "phrase_cosine": 0.4276084360356132,
+      "exact_slot_recall": 0.1,
+      "both_header_and_intent_rate": 0.5,
+      "mean_latency_ms": 0.6024938503590723
+    },
+    "4": {
+      "sync_detection_rate": 1.0,
+      "header_exact_rate": 1.0,
+      "header_per": 0.0,
+      "intent_accuracy": 0.5666666666666667,
+      "semantic_cosine": 0.3220455683146914,
+      "phrase_cosine": 0.45933227315545083,
+      "exact_slot_recall": 0.15277777777777773,
+      "both_header_and_intent_rate": 0.5666666666666667,
+      "mean_latency_ms": 0.6217083006049506
+    },
+    "6": {
+      "sync_detection_rate": 1.0,
+      "header_exact_rate": 1.0,
+      "header_per": 0.0,
+      "intent_accuracy": 0.6,
+      "semantic_cosine": 0.4202195568010211,
+      "phrase_cosine": 0.5760913900410135,
+      "exact_slot_recall": 0.23055555555555554,
+      "both_header_and_intent_rate": 0.6,
+      "mean_latency_ms": 0.6312534666600792
+    },
+    "8": {
+      "sync_detection_rate": 1.0,
+      "header_exact_rate": 1.0,
+      "header_per": 0.0,
+      "intent_accuracy": 0.75,
+      "semantic_cosine": 0.6022768383224805,
+      "phrase_cosine": 0.7264721887807052,
+      "exact_slot_recall": 0.44166666666666665,
+      "both_header_and_intent_rate": 0.75,
+      "mean_latency_ms": 0.6075209011517776
+    },
+    "10": {
+      "sync_detection_rate": 1.0,
+      "header_exact_rate": 1.0,
+      "header_per": 0.0,
+      "intent_accuracy": 0.9,
+      "semantic_cosine": 0.729413074751695,
+      "phrase_cosine": 0.8177502438426018,
+      "exact_slot_recall": 0.6055555555555556,
+      "both_header_and_intent_rate": 0.9,
+      "mean_latency_ms": 0.6341568655140387
+    }
+  },
+  "digital": {
+    "-2": {
+      "sync_detection_rate": 0.8333333333333334,
+      "full_packet_exact_rate": 0.0,
+      "full_packet_per": 1.0,
+      "word_exact_rate": 0.1611111111111111,
+      "semantic_cosine": 0.18383753321443994,
+      "phrase_cosine": 0.30500058097143967,
+      "intent_accuracy": 0.35,
+      "mean_latency_ms": 0.5994173344030665
+    },
+    "0": {
+      "sync_detection_rate": 0.95,
+      "full_packet_exact_rate": 0.0,
+      "full_packet_per": 1.0,
+      "word_exact_rate": 0.28055555555555556,
+      "semantic_cosine": 0.3093409496669968,
+      "phrase_cosine": 0.44888251374165217,
+      "intent_accuracy": 0.5333333333333333,
+      "mean_latency_ms": 0.5708701156739456
+    },
+    "2": {
+      "sync_detection_rate": 1.0,
+      "full_packet_exact_rate": 0.08333333333333333,
+      "full_packet_per": 0.9166666666666666,
+      "word_exact_rate": 0.47222222222222227,
+      "semantic_cosine": 0.477904538034151,
+      "phrase_cosine": 0.5726453031102816,
+      "intent_accuracy": 0.5833333333333334,
+      "mean_latency_ms": 0.5711618333104221
+    },
+    "3": {
+      "sync_detection_rate": 1.0,
+      "full_packet_exact_rate": 0.16666666666666666,
+      "full_packet_per": 0.8333333333333334,
+      "word_exact_rate": 0.6083333333333333,
+      "semantic_cosine": 0.6286813269058863,
+      "phrase_cosine": 0.7438254641989867,
+      "intent_accuracy": 0.7833333333333333,
+      "mean_latency_ms": 0.5713958334429966
+    },
+    "4": {
+      "sync_detection_rate": 1.0,
+      "full_packet_exact_rate": 0.2833333333333333,
+      "full_packet_per": 0.7166666666666667,
+      "word_exact_rate": 0.6916666666666668,
+      "semantic_cosine": 0.6986234042793512,
+      "phrase_cosine": 0.7736080725987752,
+      "intent_accuracy": 0.85,
+      "mean_latency_ms": 0.5850478989790039
+    },
+    "6": {
+      "sync_detection_rate": 1.0,
+      "full_packet_exact_rate": 0.3333333333333333,
+      "full_packet_per": 0.6666666666666667,
+      "word_exact_rate": 0.7944444444444446,
+      "semantic_cosine": 0.8116690556208292,
+      "phrase_cosine": 0.8808084944883983,
+      "intent_accuracy": 0.9,
+      "mean_latency_ms": 0.6017708995689949
+    },
+    "8": {
+      "sync_detection_rate": 1.0,
+      "full_packet_exact_rate": 0.5666666666666667,
+      "full_packet_per": 0.43333333333333335,
+      "word_exact_rate": 0.9027777777777778,
+      "semantic_cosine": 0.9079689125219981,
+      "phrase_cosine": 0.9445318867762883,
+      "intent_accuracy": 0.8833333333333333,
+      "mean_latency_ms": 0.5698832826359043
+    },
+    "10": {
+      "sync_detection_rate": 1.0,
+      "full_packet_exact_rate": 0.75,
+      "full_packet_per": 0.25,
+      "word_exact_rate": 0.9527777777777778,
+      "semantic_cosine": 0.9552661766608556,
+      "phrase_cosine": 0.9720533937215805,
+      "intent_accuracy": 0.9666666666666667,
+      "mean_latency_ms": 0.5920417005351434
+    }
+  },
+  "hybrid_polarity": {
+    "-2": {
+      "antonym_flip_rate": 0.03,
+      "critical_polarity_reversal_rate": 0.925531914893617,
+      "negation_drop_rate": 0.6388888888888888,
+      "n_phrases": 18
+    },
+    "0": {
+      "antonym_flip_rate": 0.01,
+      "critical_polarity_reversal_rate": 0.9148936170212766,
+      "negation_drop_rate": 0.5833333333333333,
+      "n_phrases": 18
+    },
+    "2": {
+      "antonym_flip_rate": 0.01,
+      "critical_polarity_reversal_rate": 0.851063829787234,
+      "negation_drop_rate": 0.6388888888888888,
+      "n_phrases": 18
+    },
+    "3": {
+      "antonym_flip_rate": 0.02,
+      "critical_polarity_reversal_rate": 0.8404255319148937,
+      "negation_drop_rate": 0.6111111111111112,
+      "n_phrases": 18
+    },
+    "4": {
+      "antonym_flip_rate": 0.0,
+      "critical_polarity_reversal_rate": 0.9042553191489362,
+      "negation_drop_rate": 0.6111111111111112,
+      "n_phrases": 18
+    },
+    "6": {
+      "antonym_flip_rate": 0.01,
+      "critical_polarity_reversal_rate": 0.7872340425531915,
+      "negation_drop_rate": 0.5555555555555556,
+      "n_phrases": 18
+    },
+    "8": {
+      "antonym_flip_rate": 0.0,
+      "critical_polarity_reversal_rate": 0.7340425531914894,
+      "negation_drop_rate": 0.5277777777777778,
+      "n_phrases": 18
+    },
+    "10": {
+      "antonym_flip_rate": 0.0,
+      "critical_polarity_reversal_rate": 0.5319148936170213,
+      "negation_drop_rate": 0.36111111111111116,
+      "n_phrases": 18
+    }
+  },
+  "crossover": [
+    {
+      "snr_db": -2.0,
+      "hybrid_header_exact": 0.43333333333333335,
+      "hybrid_intent": 0.26666666666666666,
+      "digital_packet_exact": 0.0
+    },
+    {
+      "snr_db": 0.0,
+      "hybrid_header_exact": 0.75,
+      "hybrid_intent": 0.36666666666666664,
+      "digital_packet_exact": 0.0
+    },
+    {
+      "snr_db": 2.0,
+      "hybrid_header_exact": 1.0,
+      "hybrid_intent": 0.45,
+      "digital_packet_exact": 0.08333333333333333
+    },
+    {
+      "snr_db": 3.0,
+      "hybrid_header_exact": 0.9833333333333333,
+      "hybrid_intent": 0.5,
+      "digital_packet_exact": 0.16666666666666666
+    },
+    {
+      "snr_db": 4.0,
+      "hybrid_header_exact": 1.0,
+      "hybrid_intent": 0.5666666666666667,
+      "digital_packet_exact": 0.2833333333333333
+    },
+    {
+      "snr_db": 6.0,
+      "hybrid_header_exact": 1.0,
+      "hybrid_intent": 0.6,
+      "digital_packet_exact": 0.3333333333333333
+    },
+    {
+      "snr_db": 8.0,
+      "hybrid_header_exact": 1.0,
+      "hybrid_intent": 0.75,
+      "digital_packet_exact": 0.5666666666666667
+    },
+    {
+      "snr_db": 10.0,
+      "hybrid_header_exact": 1.0,
+      "hybrid_intent": 0.9,
+      "digital_packet_exact": 0.75
+    }
+  ],
+  "runtime_s": 7.609935760498047
+}

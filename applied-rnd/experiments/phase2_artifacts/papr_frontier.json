@@ -1,0 +1,453 @@
+{
+  "base_frontier": {
+    "base_w0": {
+      "weight": 0.0,
+      "papr": {
+        "mean_papr_db": 3.0798806797295075,
+        "median_papr_db": 3.0036243760138195,
+        "p95_papr_db": 4.906310956724227,
+        "max_papr_db": 5.853133883588123,
+        "mean_papr_vs_const_mod_db": 3.079880900181476,
+        "mean_symbol_power_dev": 0.15976152766356314,
+        "max_symbol_power": 0.9621734945277345,
+        "min_symbol_power": 8.906006239703445e-06,
+        "fraction_symbols_below_0p1": 0.276625,
+        "antonym_mean_deg": 132.05471874322564,
+        "antonym_min_deg": 116.10682918067587,
+        "nearest_neighbor_mean_deg": 21.33024083607387,
+        "nearest_neighbor_min_deg": 13.5650801256309,
+        "non_antonym_top6_cos": 0.5951112508773804
+      },
+      "pa_6dB": {
+        "awgn": {
+          "intent": 0.6555555555555556,
+          "phrase_cosine": 0.6028948990007241,
+          "exact": 0.30423280423280424
+        },
+        "rapp_ibo_0": {
+          "intent": 0.5,
+          "phrase_cosine": 0.4308268727527724,
+          "exact": 0.15661375661375662
+        },
+        "rapp_ibo_2": {
+          "intent": 0.5777777777777777,
+          "phrase_cosine": 0.5010493747062154,
+          "exact": 0.21116402116402114
+        },
+        "rapp_ibo_4": {
+          "intent": 0.5777777777777777,
+          "phrase_cosine": 0.5454856915192472,
+          "exact": 0.25761904761904764
+        },
+        "clip_3dB": {
+          "intent": 0.6,
+          "phrase_cosine": 0.5560714941057894,
+          "exact": 0.2668253968253968
+        }
+      },
+      "antonym_flip_rate_adv8": 0.0
+    },
+    "base_w1000": {
+      "weight": 1000.0,
+      "papr": {
+        "mean_papr_db": 2.462961089530262,
+        "median_papr_db": 2.4211038824177056,
+        "p95_papr_db": 4.10226064562372,
+        "max_papr_db": 5.74330100619722,
+        "mean_papr_vs_const_mod_db": 2.4629613232287046,
+        "mean_symbol_power_dev": 0.12809067337705507,
+        "max_symbol_power": 0.9381453742372692,
+        "min_symbol_power": 4.5520373228686304e-05,
+        "fraction_symbols_below_0p1": 0.196875,
+        "antonym_mean_deg": 131.95077276726295,
+        "antonym_min_deg": 115.94013350674776,
+        "nearest_neighbor_mean_deg": 21.19467275267728,
+        "nearest_neighbor_min_deg": 13.48501408685907,
+        "non_antonym_top6_cos": 0.5925043821334839
+      },
+      "pa_6dB": {
+        "awgn": {
+          "intent": 0.6444444444444445,
+          "phrase_cosine": 0.5922684863209724,
+          "exact": 0.2761904761904762
+        },
+        "rapp_ibo_0": {
+          "intent": 0.5222222222222223,
+          "phrase_cosine": 0.45889603657027084,
+          "exact": 0.1892063492063492
+        },
+        "rapp_ibo_2": {
+          "intent": 0.5222222222222223,
+          "phrase_cosine": 0.528269463756846,
+          "exact": 0.24275132275132272
+        },
+        "rapp_ibo_4": {
+          "intent": 0.5777777777777777,
+          "phrase_cosine": 0.5738686171670755,
+          "exact": 0.27021164021164024
+        },
+        "clip_3dB": {
+          "intent": 0.6222222222222222,
+          "phrase_cosine": 0.586665698637565,
+          "exact": 0.2693121693121693
+        }
+      },
+      "antonym_flip_rate_adv8": 0.0
+    },
+    "base_w2000": {
+      "weight": 2000.0,
+      "papr": {
+        "mean_papr_db": 2.075806314302717,
+        "median_papr_db": 1.9952717978581243,
+        "p95_papr_db": 3.4817551943477083,
+        "max_papr_db": 5.362489905718296,
+        "mean_papr_vs_const_mod_db": 2.07580653913922,
+        "mean_symbol_power_dev": 0.10843289890253709,
+        "max_symbol_power": 0.8593874076479047,
+        "min_symbol_power": 0.00016879833085369904,
+        "fraction_symbols_below_0p1": 0.152625,
+        "antonym_mean_deg": 131.8449395202964,
+        "antonym_min_deg": 115.72734685283189,
+        "nearest_neighbor_mean_deg": 20.960671362198553,
+        "nearest_neighbor_min_deg": 13.332326061737081,
+        "non_antonym_top6_cos": 0.5862909555435181
+      },
+      "pa_6dB": {
+        "awgn": {
+          "intent": 0.6666666666666666,
+          "phrase_cosine": 0.585243685874674,
+          "exact": 0.2672486772486773
+        },
+        "rapp_ibo_0": {
+          "intent": 0.5111111111111111,
+          "phrase_cosine": 0.4837983046554857,
+          "exact": 0.185026455026455
+        },
+        "rapp_ibo_2": {
+          "intent": 0.6,
+          "phrase_cosine": 0.5607876950667964,
+          "exact": 0.25613756613756616
+        },
+        "rapp_ibo_4": {
+          "intent": 0.6111111111111112,
+          "phrase_cosine": 0.5885975882411003,
+          "exact": 0.27687830687830683
+        },
+        "clip_3dB": {
+          "intent": 0.6,
+          "phrase_cosine": 0.6046324930257267,
+          "exact": 0.29788359788359786
+        }
+      },
+      "antonym_flip_rate_adv8": 0.0
+    },
+    "base_w5000": {
+      "weight": 5000.0,
+      "papr": {
+        "mean_papr_db": 1.3941854747990774,
+        "median_papr_db": 1.3342253247590248,
+        "p95_papr_db": 2.387614553282708,
+        "max_papr_db": 4.225467194907985,
+        "mean_papr_vs_const_mod_db": 1.394185705287661,
+        "mean_symbol_power_dev": 0.07349071508548802,
+        "max_symbol_power": 0.6614343891938148,
+        "min_symbol_power": 6.190190747657788e-05,
+        "fraction_symbols_below_0p1": 0.0765,
+        "antonym_mean_deg": 131.49290537292538,
+        "antonym_min_deg": 115.4733956618567,
+        "nearest_neighbor_mean_deg": 20.294852287329363,
+        "nearest_neighbor_min_deg": 12.94512690655729,
+        "non_antonym_top6_cos": 0.5617854595184326
+      },
+      "pa_6dB": {
+        "awgn": {
+          "intent": 0.6555555555555556,
+          "phrase_cosine": 0.5708181300924884,
+          "exact": 0.28481481481481485
+        },
+        "rapp_ibo_0": {
+          "intent": 0.4666666666666667,
+          "phrase_cosine": 0.49703278210428026,
+          "exact": 0.19899470899470903
+        },
+        "rapp_ibo_2": {
+          "intent": 0.5444444444444444,
+          "phrase_cosine": 0.5427329442567296,
+          "exact": 0.2561904761904762
+        },
+        "rapp_ibo_4": {
+          "intent": 0.5777777777777777,
+          "phrase_cosine": 0.5685994026561578,
+          "exact": 0.2795238095238095
+        },
+        "clip_3dB": {
+          "intent": 0.5777777777777777,
+          "phrase_cosine": 0.5852236424055365,
+          "exact": 0.29751322751322756
+        }
+      },
+      "antonym_flip_rate_adv8": 0.0
+    },
+    "base_w10000": {
+      "weight": 10000.0,
+      "papr": {
+        "mean_papr_db": 0.9024974638760062,
+        "median_papr_db": 0.845388489832432,
+        "p95_papr_db": 1.6963755686247286,
+        "max_papr_db": 3.0934404552698065,
+        "mean_papr_vs_const_mod_db": 0.9024976886147676,
+        "mean_symbol_power_dev": 0.04688494916558268,
+        "max_symbol_power": 0.5096641144002945,
+        "min_symbol_power": 4.4603667640502446e-05,
+        "fraction_symbols_below_0p1": 0.0235,
+        "antonym_mean_deg": 131.30228898194733,
+        "antonym_min_deg": 115.28627729497123,
+        "nearest_neighbor_mean_deg": 19.48029494400877,
+        "nearest_neighbor_min_deg": 12.67004274528232,
+        "non_antonym_top6_cos": 0.5350589752197266
+      },
+      "pa_6dB": {
+        "awgn": {
+          "intent": 0.6888888888888889,
+          "phrase_cosine": 0.5936833089424505,
+          "exact": 0.28867724867724864
+        },
+        "rapp_ibo_0": {
+          "intent": 0.5333333333333333,
+          "phrase_cosine": 0.5156400305529435,
+          "exact": 0.21587301587301586
+        },
+        "rapp_ibo_2": {
+          "intent": 0.6,
+          "phrase_cosine": 0.5636590626504686,
+          "exact": 0.2674074074074074
+        },
+        "rapp_ibo_4": {
+          "intent": 0.6333333333333333,
+          "phrase_cosine": 0.5730131215519375,
+          "exact": 0.2712169312169312
+        },
+        "clip_3dB": {
+          "intent": 0.6222222222222222,
+          "phrase_cosine": 0.5775753796100617,
+          "exact": 0.273068783068783
+        }
+      },
+      "antonym_flip_rate_adv8": 0.0
+    },
+    "base_w20000": {
+      "weight": 20000.0,
+      "papr": {
+        "mean_papr_db": 0.5387417119063758,
+        "median_papr_db": 0.49091108911228787,
+        "p95_papr_db": 1.1084579131719423,
+        "max_papr_db": 2.0693142170569523,
+        "mean_papr_vs_const_mod_db": 0.5387419254030065,
+        "mean_symbol_power_dev": 0.026924317829170544,
+        "max_symbol_power": 0.4025978775631751,
+        "min_symbol_power": 0.0035326792017000425,
+        "fraction_symbols_below_0p1": 0.002875,
+        "antonym_mean_deg": 131.62918776936183,
+        "antonym_min_deg": 115.85903777932758,
+        "nearest_neighbor_mean_deg": 18.763904171807752,
+        "nearest_neighbor_min_deg": 11.892057731834834,
+        "non_antonym_top6_cos": 0.505871593952179
+      },
+      "pa_6dB": {
+        "awgn": {
+          "intent": 0.6555555555555556,
+          "phrase_cosine": 0.5972449638777309,
+          "exact": 0.30703703703703705
+        },
+        "rapp_ibo_0": {
+          "intent": 0.5666666666666667,
+          "phrase_cosine": 0.5302064542969068,
+          "exact": 0.21513227513227515
+        },
+        "rapp_ibo_2": {
+          "intent": 0.6222222222222222,
+          "phrase_cosine": 0.5695393787489997,
+          "exact": 0.2523809523809524
+        },
+        "rapp_ibo_4": {
+          "intent": 0.6444444444444445,
+          "phrase_cosine": 0.583346792227692,
+          "exact": 0.27015873015873015
+        },
+        "clip_3dB": {
+          "intent": 0.6444444444444445,
+          "phrase_cosine": 0.5854159005814128,
+          "exact": 0.2723809523809524
+        }
+      },
+      "antonym_flip_rate_adv8": 0.0
+    },
+    "base_w50000": {
+      "weight": 50000.0,
+      "papr": {
+        "mean_papr_db": 0.2801718505209822,
+        "median_papr_db": 0.25696500682945894,
+        "p95_papr_db": 0.5770171600091658,
+        "max_papr_db": 1.3876345362537033,
+        "mean_papr_vs_const_mod_db": 0.28017205236589776,
+        "mean_symbol_power_dev": 0.01343852221942116,
+        "max_symbol_power": 0.3441149112097206,
+        "min_symbol_power": 0.13418900539775525,
+        "fraction_symbols_below_0p1": 0.0,
+        "antonym_mean_deg": 132.190311441584,
+        "antonym_min_deg": 116.71707525474821,
+        "nearest_neighbor_mean_deg": 18.274100183463073,
+        "nearest_neighbor_min_deg": 10.705022934279038,
+        "non_antonym_top6_cos": 0.48070552945137024
+      },
+      "pa_6dB": {
+        "awgn": {
+          "intent": 0.7,
+          "phrase_cosine": 0.5840957818759812,
+          "exact": 0.29529100529100527
+        },
+        "rapp_ibo_0": {
+          "intent": 0.5333333333333333,
+          "phrase_cosine": 0.5101655064357652,
+          "exact": 0.23190476190476192
+        },
+        "rapp_ibo_2": {
+          "intent": 0.6111111111111112,
+          "phrase_cosine": 0.5498399950977829,
+          "exact": 0.26582010582010585
+        },
+        "rapp_ibo_4": {
+          "intent": 0.5888888888888889,
+          "phrase_cosine": 0.5550078326215346,
+          "exact": 0.27888888888888885
+        },
+        "clip_3dB": {
+          "intent": 0.6111111111111112,
+          "phrase_cosine": 0.5653945353709989,
+          "exact": 0.28529100529100526
+        }
+      },
+      "antonym_flip_rate_adv8": 0.0
+    },
+    "base_w100000": {
+      "weight": 100000.0,
+      "papr": {
+        "mean_papr_db": 0.18628387992694648,
+        "median_papr_db": 0.17468065431254942,
+        "p95_papr_db": 0.37713141785490606,
+        "max_papr_db": 0.7506025484452972,
+        "mean_papr_vs_const_mod_db": 0.18628408067638044,
+        "mean_symbol_power_dev": 0.008630888282710622,
+        "max_symbol_power": 0.29716683253153264,
+        "min_symbol_power": 0.19287994029711553,
+        "fraction_symbols_below_0p1": 0.0,
+        "antonym_mean_deg": 132.202598725929,
+        "antonym_min_deg": 116.38484726228789,
+        "nearest_neighbor_mean_deg": 17.820329903957514,
+        "nearest_neighbor_min_deg": 10.123312798141978,
+        "non_antonym_top6_cos": 0.4660166800022125
+      },
+      "pa_6dB": {
+        "awgn": {
+          "intent": 0.6666666666666666,
+          "phrase_cosine": 0.5845614629487197,
+          "exact": 0.30037037037037045
+        },
+        "rapp_ibo_0": {
+          "intent": 0.5555555555555556,
+          "phrase_cosine": 0.5033960512528817,
+          "exact": 0.22253968253968254
+        },
+        "rapp_ibo_2": {
+          "intent": 0.5666666666666667,
+          "phrase_cosine": 0.5313527773651812,
+          "exact": 0.2577777777777778
+        },
+        "rapp_ibo_4": {
+          "intent": 0.6,
+          "phrase_cosine": 0.5501474678516388,
+          "exact": 0.27306878306878307
+        },
+        "clip_3dB": {
+          "intent": 0.6,
+          "phrase_cosine": 0.5557516422536638,
+          "exact": 0.2849206349206349
+        }
+      },
+      "antonym_flip_rate_adv8": 0.0
+    }
+  },
+  "augmented_frontier": {
+    "aug_w0": {
+      "weight": 0.0,
+      "papr": {
+        "mean_papr_db": 3.0405437750442053,
+        "median_papr_db": 2.980339236679934,
+        "p95_papr_db": 4.927888055134061,
+        "max_papr_db": 5.835727414070863,
+        "mean_papr_vs_const_mod_db": 3.0405439998468253,
+        "mean_symbol_power_dev": 0.15888785171385378,
+        "max_symbol_power": 0.9583249715425168,
+        "min_symbol_power": 7.322597411421692e-05,
+        "fraction_symbols_below_0p1": 0.275875,
+        "antonym_mean_deg": 147.4476357584186,
+        "antonym_min_deg": 139.22043435661269,
+        "nearest_neighbor_mean_deg": 23.837504774543564,
+        "nearest_neighbor_min_deg": 16.709729955356035
+      },
+      "compound_mean_deg": 150.1671346022847,
+      "compound_min_deg": 144.1893314112198
+    },
+    "aug_w10000": {
+      "weight": 10000.0,
+      "papr": {
+        "mean_papr_db": 0.7032820700711577,
+        "median_papr_db": 0.6479232323810018,
+        "p95_papr_db": 1.3885500313721202,
+        "max_papr_db": 2.5306338098983354,
+        "mean_papr_vs_const_mod_db": 0.7032822843257002,
+        "mean_symbol_power_dev": 0.037327557354894667,
+        "max_symbol_power": 0.44771683298345005,
+        "min_symbol_power": 0.0007602798122173385,
+        "fraction_symbols_below_0p1": 0.015125,
+        "antonym_mean_deg": 147.34103671432052,
+        "antonym_min_deg": 139.14315304835188,
+        "nearest_neighbor_mean_deg": 21.163365551819282,
+        "nearest_neighbor_min_deg": 14.678964450949504
+      },
+      "compound_mean_deg": 149.50613408480928,
+      "compound_min_deg": 143.26571893162404
+    },
+    "aug_w50000": {
+      "weight": 50000.0,
+      "papr": {
+        "mean_papr_db": 0.19851205484419535,
+        "median_papr_db": 0.18244382267967962,
+        "p95_papr_db": 0.40374020227865953,
+        "max_papr_db": 0.9662177835958007,
+        "mean_papr_vs_const_mod_db": 0.19851224886221314,
+        "mean_symbol_power_dev": 0.009447064927862014,
+        "max_symbol_power": 0.3122927026173665,
+        "min_symbol_power": 0.07746380491708238,
+        "fraction_symbols_below_0p1": 0.00025,
+        "antonym_mean_deg": 147.11361090609452,
+        "antonym_min_deg": 133.10957895435237,
+        "nearest_neighbor_mean_deg": 19.654878231637955,
+        "nearest_neighbor_min_deg": 12.089202604490788
+      },
+      "compound_mean_deg": 149.68524886229255,
+      "compound_min_deg": 140.959600660117
+    }
+  },
+  "weight_grid": [
+    0.0,
+    1000.0,
+    2000.0,
+    5000.0,
+    10000.0,
+    20000.0,
+    50000.0,
+    100000.0
+  ],
+  "runtime_s": 14.97802186012268
+}

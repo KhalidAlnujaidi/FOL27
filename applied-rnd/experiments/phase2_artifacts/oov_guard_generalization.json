@@ -1,0 +1,89 @@
+{
+  "prefix_set_n": 27,
+  "prefix_by_affix": {
+    "anti": 1,
+    "dis": 2,
+    "helpless": 1,
+    "in": 3,
+    "lightless": 1,
+    "non": 1,
+    "smokeless": 1,
+    "un": 17
+  },
+  "synonym_set_n": 120,
+  "prefix": {
+    "n": 27,
+    "snappers": {
+      "base_no_guard": {
+        "polarity_match_rate": 0.037037037037037035,
+        "polarity_mismatch_rate": 0.9629629629629629,
+        "polarity_opposite_rate": 0.25925925925925924,
+        "mean_embedding_cos_to_snap": 0.6269844660052547,
+        "n": 27,
+        "changed_vs_base_noguard": 0.0
+      },
+      "base_guard": {
+        "polarity_match_rate": 0.9259259259259259,
+        "polarity_mismatch_rate": 0.07407407407407407,
+        "polarity_opposite_rate": 0.0,
+        "mean_embedding_cos_to_snap": 0.3349577147099707,
+        "n": 27,
+        "changed_vs_base_noguard": 0.9629629629629629
+      },
+      "aug_no_guard": {
+        "polarity_match_rate": 0.4074074074074074,
+        "polarity_mismatch_rate": 0.5925925925925926,
+        "polarity_opposite_rate": 0.14814814814814814,
+        "mean_embedding_cos_to_snap": 0.48229676319493187,
+        "n": 27,
+        "changed_vs_base_noguard": 0.4074074074074074
+      },
+      "aug_guard": {
+        "polarity_match_rate": 0.9259259259259259,
+        "polarity_mismatch_rate": 0.07407407407407407,
+        "polarity_opposite_rate": 0.0,
+        "mean_embedding_cos_to_snap": 0.32057370576593613,
+        "n": 27,
+        "changed_vs_base_noguard": 0.9629629629629629
+      }
+    }
+  },
+  "synonym": {
+    "n": 120,
+    "snappers": {
+      "base_no_guard": {
+        "polarity_match_rate": 0.5333333333333333,
+        "polarity_mismatch_rate": 0.4666666666666667,
+        "polarity_opposite_rate": 0.0,
+        "mean_embedding_cos_to_snap": 0.7370479062199593,
+        "n": 120,
+        "changed_vs_base_noguard": 0.0
+      },
+      "base_guard": {
+        "polarity_match_rate": 0.5416666666666666,
+        "polarity_mismatch_rate": 0.4583333333333333,
+        "polarity_opposite_rate": 0.0,
+        "mean_embedding_cos_to_snap": 0.7369323308269183,
+        "n": 120,
+        "changed_vs_base_noguard": 0.008333333333333333
+      },
+      "aug_no_guard": {
+        "polarity_match_rate": 0.5333333333333333,
+        "polarity_mismatch_rate": 0.4666666666666667,
+        "polarity_opposite_rate": 0.0,
+        "mean_embedding_cos_to_snap": 0.737047927081585,
+        "n": 120,
+        "changed_vs_base_noguard": 0.008333333333333333
+      },
+      "aug_guard": {
+        "polarity_match_rate": 0.5416666666666666,
+        "polarity_mismatch_rate": 0.4583333333333333,
+        "polarity_opposite_rate": 0.0,
+        "mean_embedding_cos_to_snap": 0.7369323511918385,
+        "n": 120,
+        "changed_vs_base_noguard": 0.008333333333333333
+      }
+    }
+  },
+  "runtime_s": 0.7639787197113037
+}

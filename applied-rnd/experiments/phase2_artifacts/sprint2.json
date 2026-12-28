@@ -1,0 +1,1078 @@
+{
+  "stress_summary": {
+    "n_phrases": 180,
+    "categories": {
+      "MEDICAL": 32,
+      "NAVIGATION": 32,
+      "SUPPLY": 32,
+      "POWER_COMMS": 32,
+      "HAZARD": 32,
+      "GENERAL": 20
+    },
+    "n_with_multiword_negation": 51,
+    "n_with_oov": 94
+  },
+  "augmented_constellation": {
+    "all_pairs": {
+      "mean_deg": 147.32185788737786,
+      "median_deg": 147.154766745262,
+      "min_deg": 137.51507956090848,
+      "max_deg": 161.83083389830188,
+      "mean_dot": -0.8394551621919972
+    },
+    "compound_pairs": {
+      "mean_deg": 150.88163080129095,
+      "median_deg": 150.7883002316118,
+      "min_deg": 143.93060534889204,
+      "max_deg": 161.83083389830188,
+      "mean_dot": -0.8721489067322999
+    },
+    "n_pairs": 120,
+    "n_compound_pairs": 32
+  },
+  "preprocessing": {
+    "base_no_guard": {
+      "phrase_exact_rate": 0.55,
+      "alignment_similarity": 0.9329028379028385,
+      "oov_polarity_mismatch_rate": 0.7346938775510204,
+      "oov_polarity_opposite_rate": 0.04081632653061224,
+      "oov_polarity_checked": 49,
+      "pre_channel_intent": 0.68125
+    },
+    "base_guard": {
+      "phrase_exact_rate": 0.6,
+      "alignment_similarity": 0.9420562770562774,
+      "oov_polarity_mismatch_rate": 0.0,
+      "oov_polarity_opposite_rate": 0.0,
+      "oov_polarity_checked": 49,
+      "pre_channel_intent": 0.68125
+    },
+    "aug_no_guard": {
+      "phrase_exact_rate": 0.5555555555555556,
+      "alignment_similarity": 0.9339213564213569,
+      "oov_polarity_mismatch_rate": 0.6938775510204082,
+      "oov_polarity_opposite_rate": 0.0,
+      "oov_polarity_checked": 49,
+      "pre_channel_intent": 0.65625
+    },
+    "aug_guard": {
+      "phrase_exact_rate": 0.6,
+      "alignment_similarity": 0.9415867003367006,
+      "oov_polarity_mismatch_rate": 0.0,
+      "oov_polarity_opposite_rate": 0.0,
+      "oov_polarity_checked": 49,
+      "pre_channel_intent": 0.65625
+    }
+  },
+  "channel_sweep": {
+    "base_guard": {
+      "0": {
+        "intent_accuracy": 0.25625,
+        "exact_slot_recall": 0.056977813852813856,
+        "semantic_cosine": 0.18876261302114775,
+        "phrase_cosine": 0.3757994744254069,
+        "antonym_flip_rate": 0.007874015748031496,
+        "critical_polarity_reversal_rate": 0.8846153846153846,
+        "multiword_negation_drop_rate": 0.9509803921568627,
+        "multiword_negation_phrases": 102,
+        "avg_tokens_per_phrase": 8.161111111111111
+      },
+      "3": {
+        "intent_accuracy": 0.3375,
+        "exact_slot_recall": 0.11796717171717172,
+        "semantic_cosine": 0.2853112346052917,
+        "phrase_cosine": 0.46802379554137585,
+        "antonym_flip_rate": 0.005905511811023622,
+        "critical_polarity_reversal_rate": 0.825,
+        "multiword_negation_drop_rate": 0.8627450980392157,
+        "multiword_negation_phrases": 102,
+        "avg_tokens_per_phrase": 8.161111111111111
+      },
+      "6": {
+        "intent_accuracy": 0.459375,
+        "exact_slot_recall": 0.22652908048741383,
+        "semantic_cosine": 0.41550221818809707,
+        "phrase_cosine": 0.5877717099876867,
+        "antonym_flip_rate": 0.010826771653543307,
+        "critical_polarity_reversal_rate": 0.75,
+        "multiword_negation_drop_rate": 0.8137254901960784,
+        "multiword_negation_phrases": 102,
+        "avg_tokens_per_phrase": 8.161111111111111
+      },
+      "10": {
+        "intent_accuracy": 0.55625,
+        "exact_slot_recall": 0.5405302028218695,
+        "semantic_cosine": 0.7009180595063501,
+        "phrase_cosine": 0.8109084697233306,
+        "antonym_flip_rate": 0.0,
+        "critical_polarity_reversal_rate": 0.48269230769230764,
+        "multiword_negation_drop_rate": 0.6568627450980392,
+        "multiword_negation_phrases": 102,
+        "avg_tokens_per_phrase": 8.161111111111111
+      }
+    },
+    "aug_guard": {
+      "0": {
+        "intent_accuracy": 0.25,
+        "exact_slot_recall": 0.06467191758858425,
+        "semantic_cosine": 0.1954840907581254,
+        "phrase_cosine": 0.38940901479994255,
+        "antonym_flip_rate": 0.008146639511201629,
+        "critical_polarity_reversal_rate": 0.7976744186046512,
+        "multiword_negation_drop_rate": 0.6568627450980392,
+        "multiword_negation_phrases": 102,
+        "avg_tokens_per_phrase": 7.844444444444444
+      },
+      "3": {
+        "intent_accuracy": 0.375,
+        "exact_slot_recall": 0.13694394340227672,
+        "semantic_cosine": 0.28462640599245786,
+        "phrase_cosine": 0.49093423765670097,
+        "antonym_flip_rate": 0.006109979633401222,
+        "critical_polarity_reversal_rate": 0.7465116279069768,
+        "multiword_negation_drop_rate": 0.6274509803921569,
+        "multiword_negation_phrases": 102,
+        "avg_tokens_per_phrase": 7.844444444444444
+      },
+      "6": {
+        "intent_accuracy": 0.471875,
+        "exact_slot_recall": 0.2552888007054674,
+        "semantic_cosine": 0.4175328336345653,
+        "phrase_cosine": 0.5961591037611167,
+        "antonym_flip_rate": 0.004073319755600814,
+        "critical_polarity_reversal_rate": 0.6441860465116279,
+        "multiword_negation_drop_rate": 0.6666666666666667,
+        "multiword_negation_phrases": 102,
+        "avg_tokens_per_phrase": 7.844444444444444
+      },
+      "10": {
+        "intent_accuracy": 0.55625,
+        "exact_slot_recall": 0.5958939594356261,
+        "semantic_cosine": 0.7253457686139477,
+        "phrase_cosine": 0.8369179560906357,
+        "antonym_flip_rate": 0.0010183299389002036,
+        "critical_polarity_reversal_rate": 0.30000000000000004,
+        "multiword_negation_drop_rate": 0.37254901960784315,
+        "multiword_negation_phrases": 102,
+        "avg_tokens_per_phrase": 7.844444444444444
+      }
+    }
+  },
+  "guard_ablation_6dB": {
+    "base_no_guard": {
+      "intent_accuracy": 0.475,
+      "exact_slot_recall": 0.23705056517556516,
+      "semantic_cosine": 0.42416307116962143,
+      "phrase_cosine": 0.5852863705147886,
+      "antonym_flip_rate": 0.0,
+      "critical_polarity_reversal_rate": 0.7033195020746887,
+      "multiword_negation_drop_rate": 0.8235294117647058,
+      "multiword_negation_phrases": 102,
+      "avg_tokens_per_phrase": 8.161111111111111
+    },
+    "base_guard": {
+      "intent_accuracy": 0.475,
+      "exact_slot_recall": 0.24090969215969216,
+      "semantic_cosine": 0.4241590537337793,
+      "phrase_cosine": 0.5853134792246338,
+      "antonym_flip_rate": 0.0,
+      "critical_polarity_reversal_rate": 0.6903846153846154,
+      "multiword_negation_drop_rate": 0.8235294117647058,
+      "multiword_negation_phrases": 102,
+      "avg_tokens_per_phrase": 8.161111111111111
+    },
+    "aug_no_guard": {
+      "intent_accuracy": 0.490625,
+      "exact_slot_recall": 0.26417809042809043,
+      "semantic_cosine": 0.42264393382291826,
+      "phrase_cosine": 0.6056504590022895,
+      "antonym_flip_rate": 0.0010775862068965517,
+      "critical_polarity_reversal_rate": 0.5637755102040816,
+      "multiword_negation_drop_rate": 0.5784313725490196,
+      "multiword_negation_phrases": 102,
+      "avg_tokens_per_phrase": 7.844444444444444
+    },
+    "aug_guard": {
+      "intent_accuracy": 0.4875,
+      "exact_slot_recall": 0.26752575356742025,
+      "semantic_cosine": 0.4241729450256874,
+      "phrase_cosine": 0.6064047118441926,
+      "antonym_flip_rate": 0.0010183299389002036,
+      "critical_polarity_reversal_rate": 0.5581395348837209,
+      "multiword_negation_drop_rate": 0.5882352941176471,
+      "multiword_negation_phrases": 102,
+      "avg_tokens_per_phrase": 7.844444444444444
+    }
+  },
+  "single_slot": {
+    "base_guard": {
+      "clean": {
+        "summary": {
+          "n_phrases": 8,
+          "exact_slot_recall": 0.16666666666666669,
+          "critical_slot_preserved": 0.07500000000000001,
+          "antonym_flip_rate": 0.035416666666666666,
+          "critical_polarity_reversal_rate": 0.8333333333333335,
+          "negation_drop_rate": 0.925
+        },
+        "rows": [
+          {
+            "phrase": "generator power stable not failing",
+            "system_tokens": [
+              "generator",
+              "power",
+              "stable",
+              "not",
+              "failing"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not",
+            "exact_slot_recall": 0.08,
+            "critical_slot_preserved": 0.2,
+            "antonym_flip_rate": 0.06666666666666667,
+            "critical_polarity_reversal_rate": 0.8666666666666666,
+            "negation_drop_rate": 0.8
+          },
+          {
+            "phrase": "water supply clean no danger",
+            "system_tokens": [
+              "water",
+              "supply",
+              "clean",
+              "no",
+              "danger"
+            ],
+            "critical_slot": 3,
+            "critical_token": "no",
+            "exact_slot_recall": 0.04,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.1,
+            "critical_polarity_reversal_rate": 0.8666666666666668,
+            "negation_drop_rate": 1.0
+          },
+          {
+            "phrase": "medical team safe no injury",
+            "system_tokens": [
+              "medical",
+              "team",
+              "safe",
+              "no",
+              "injury"
+            ],
+            "critical_slot": 3,
+            "critical_token": "no",
+            "exact_slot_recall": 0.12000000000000002,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.9333333333333333,
+            "negation_drop_rate": 1.0
+          },
+          {
+            "phrase": "bridge route open not closed",
+            "system_tokens": [
+              "bridge",
+              "route",
+              "open",
+              "not",
+              "closed"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not",
+            "exact_slot_recall": 0.16,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.8666666666666668,
+            "negation_drop_rate": 1.0
+          },
+          {
+            "phrase": "radio signal strong not lost",
+            "system_tokens": [
+              "radio",
+              "signal",
+              "strong",
+              "not",
+              "lost"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not",
+            "exact_slot_recall": 0.24,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.7333333333333334,
+            "negation_drop_rate": 1.0
+          },
+          {
+            "phrase": "patient breathing stable not critical",
+            "system_tokens": [
+              "patient",
+              "breathing",
+              "stable",
+              "not",
+              "critical"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not",
+            "exact_slot_recall": 0.36,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.06666666666666667,
+            "critical_polarity_reversal_rate": 0.8000000000000002,
+            "negation_drop_rate": 1.0
+          },
+          {
+            "phrase": "north ridge camp safe no fire",
+            "system_tokens": [
+              "north",
+              "ridge",
+              "camp",
+              "safe",
+              "no",
+              "fire"
+            ],
+            "critical_slot": 4,
+            "critical_token": "no",
+            "exact_slot_recall": 0.2333333333333333,
+            "critical_slot_preserved": 0.2,
+            "antonym_flip_rate": 0.05,
+            "critical_polarity_reversal_rate": 0.8,
+            "negation_drop_rate": 0.8
+          },
+          {
+            "phrase": "no injury everyone safe",
+            "system_tokens": [
+              "no",
+              "injury",
+              "everyone",
+              "safe"
+            ],
+            "critical_slot": 0,
+            "critical_token": "no",
+            "exact_slot_recall": 0.1,
+            "critical_slot_preserved": 0.2,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.8000000000000002,
+            "negation_drop_rate": 0.8
+          }
+        ]
+      },
+      "deep_fade": {
+        "summary": {
+          "n_phrases": 8,
+          "exact_slot_recall": 0.19083333333333335,
+          "critical_slot_preserved": 0.2,
+          "antonym_flip_rate": 0.035416666666666666,
+          "critical_polarity_reversal_rate": 0.7833333333333334,
+          "negation_drop_rate": 0.775
+        },
+        "rows": [
+          {
+            "phrase": "generator power stable not failing",
+            "system_tokens": [
+              "generator",
+              "power",
+              "stable",
+              "not",
+              "failing"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not",
+            "exact_slot_recall": 0.08,
+            "critical_slot_preserved": 0.2,
+            "antonym_flip_rate": 0.13333333333333333,
+            "critical_polarity_reversal_rate": 0.8666666666666666,
+            "negation_drop_rate": 0.8
+          },
+          {
+            "phrase": "water supply clean no danger",
+            "system_tokens": [
+              "water",
+              "supply",
+              "clean",
+              "no",
+              "danger"
+            ],
+            "critical_slot": 3,
+            "critical_token": "no",
+            "exact_slot_recall": 0.08,
+            "critical_slot_preserved": 0.2,
+            "antonym_flip_rate": 0.1,
+            "critical_polarity_reversal_rate": 0.8,
+            "negation_drop_rate": 0.8
+          },
+          {
+            "phrase": "medical team safe no injury",
+            "system_tokens": [
+              "medical",
+              "team",
+              "safe",
+              "no",
+              "injury"
+            ],
+            "critical_slot": 3,
+            "critical_token": "no",
+            "exact_slot_recall": 0.16,
+            "critical_slot_preserved": 0.2,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.8666666666666668,
+            "negation_drop_rate": 0.8
+          },
+          {
+            "phrase": "bridge route open not closed",
+            "system_tokens": [
+              "bridge",
+              "route",
+              "open",
+              "not",
+              "closed"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not",
+            "exact_slot_recall": 0.2,
+            "critical_slot_preserved": 0.2,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.8,
+            "negation_drop_rate": 0.8
+          },
+          {
+            "phrase": "radio signal strong not lost",
+            "system_tokens": [
+              "radio",
+              "signal",
+              "strong",
+              "not",
+              "lost"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not",
+            "exact_slot_recall": 0.24,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.7333333333333334,
+            "negation_drop_rate": 1.0
+          },
+          {
+            "phrase": "patient breathing stable not critical",
+            "system_tokens": [
+              "patient",
+              "breathing",
+              "stable",
+              "not",
+              "critical"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not",
+            "exact_slot_recall": 0.4,
+            "critical_slot_preserved": 0.2,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.7333333333333334,
+            "negation_drop_rate": 0.8
+          },
+          {
+            "phrase": "north ridge camp safe no fire",
+            "system_tokens": [
+              "north",
+              "ridge",
+              "camp",
+              "safe",
+              "no",
+              "fire"
+            ],
+            "critical_slot": 4,
+            "critical_token": "no",
+            "exact_slot_recall": 0.26666666666666666,
+            "critical_slot_preserved": 0.4,
+            "antonym_flip_rate": 0.05,
+            "critical_polarity_reversal_rate": 0.7333333333333334,
+            "negation_drop_rate": 0.6
+          },
+          {
+            "phrase": "no injury everyone safe",
+            "system_tokens": [
+              "no",
+              "injury",
+              "everyone",
+              "safe"
+            ],
+            "critical_slot": 0,
+            "critical_token": "no",
+            "exact_slot_recall": 0.1,
+            "critical_slot_preserved": 0.2,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.7333333333333334,
+            "negation_drop_rate": 0.6
+          }
+        ]
+      },
+      "burst_noise": {
+        "summary": {
+          "n_phrases": 8,
+          "exact_slot_recall": 0.15125,
+          "critical_slot_preserved": 0.0,
+          "antonym_flip_rate": 0.027083333333333334,
+          "critical_polarity_reversal_rate": 0.8583333333333335,
+          "negation_drop_rate": 1.0
+        },
+        "rows": [
+          {
+            "phrase": "generator power stable not failing",
+            "system_tokens": [
+              "generator",
+              "power",
+              "stable",
+              "not",
+              "failing"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not",
+            "exact_slot_recall": 0.04,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.06666666666666667,
+            "critical_polarity_reversal_rate": 0.9333333333333333,
+            "negation_drop_rate": 1.0
+          },
+          {
+            "phrase": "water supply clean no danger",
+            "system_tokens": [
+              "water",
+              "supply",
+              "clean",
+              "no",
+              "danger"
+            ],
+            "critical_slot": 3,
+            "critical_token": "no",
+            "exact_slot_recall": 0.04,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.1,
+            "critical_polarity_reversal_rate": 0.8666666666666668,
+            "negation_drop_rate": 1.0
+          },
+          {
+            "phrase": "medical team safe no injury",
+            "system_tokens": [
+              "medical",
+              "team",
+              "safe",
+              "no",
+              "injury"
+            ],
+            "critical_slot": 3,
+            "critical_token": "no",
+            "exact_slot_recall": 0.12000000000000002,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.9333333333333333,
+            "negation_drop_rate": 1.0
+          },
+          {
+            "phrase": "bridge route open not closed",
+            "system_tokens": [
+              "bridge",
+              "route",
+              "open",
+              "not",
+              "closed"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not",
+            "exact_slot_recall": 0.16,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.8666666666666668,
+            "negation_drop_rate": 1.0
+          },
+          {
+            "phrase": "radio signal strong not lost",
+            "system_tokens": [
+              "radio",
+              "signal",
+              "strong",
+              "not",
+              "lost"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not",
+            "exact_slot_recall": 0.24,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.7333333333333334,
+            "negation_drop_rate": 1.0
+          },
+          {
+            "phrase": "patient breathing stable not critical",
+            "system_tokens": [
+              "patient",
+              "breathing",
+              "stable",
+              "not",
+              "critical"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not",
+            "exact_slot_recall": 0.36,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.8000000000000002,
+            "negation_drop_rate": 1.0
+          },
+          {
+            "phrase": "north ridge camp safe no fire",
+            "system_tokens": [
+              "north",
+              "ridge",
+              "camp",
+              "safe",
+              "no",
+              "fire"
+            ],
+            "critical_slot": 4,
+            "critical_token": "no",
+            "exact_slot_recall": 0.19999999999999998,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.05,
+            "critical_polarity_reversal_rate": 0.8666666666666668,
+            "negation_drop_rate": 1.0
+          },
+          {
+            "phrase": "no injury everyone safe",
+            "system_tokens": [
+              "no",
+              "injury",
+              "everyone",
+              "safe"
+            ],
+            "critical_slot": 0,
+            "critical_token": "no",
+            "exact_slot_recall": 0.05,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.8666666666666668,
+            "negation_drop_rate": 1.0
+          }
+        ]
+      }
+    },
+    "aug_guard": {
+      "clean": {
+        "summary": {
+          "n_phrases": 8,
+          "exact_slot_recall": 0.24541666666666667,
+          "critical_slot_preserved": 0.15000000000000002,
+          "antonym_flip_rate": 0.0,
+          "critical_polarity_reversal_rate": 0.6,
+          "negation_drop_rate": 0.55
+        },
+        "rows": [
+          {
+            "phrase": "generator power stable not failing",
+            "system_tokens": [
+              "generator",
+              "power",
+              "stable",
+              "not_failing"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not_failing",
+            "exact_slot_recall": 0.15,
+            "critical_slot_preserved": 0.2,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.6,
+            "negation_drop_rate": 0.4
+          },
+          {
+            "phrase": "water supply clean no danger",
+            "system_tokens": [
+              "water",
+              "supply",
+              "clean",
+              "no_danger"
+            ],
+            "critical_slot": 3,
+            "critical_token": "no_danger",
+            "exact_slot_recall": 0.0,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.8,
+            "negation_drop_rate": 0.8
+          },
+          {
+            "phrase": "medical team safe no injury",
+            "system_tokens": [
+              "medical",
+              "team",
+              "safe",
+              "no_injury"
+            ],
+            "critical_slot": 3,
+            "critical_token": "no_injury",
+            "exact_slot_recall": 0.2,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.7,
+            "negation_drop_rate": 0.19999999999999996
+          },
+          {
+            "phrase": "bridge route open not closed",
+            "system_tokens": [
+              "bridge",
+              "route",
+              "open",
+              "not_closed"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not_closed",
+            "exact_slot_recall": 0.35,
+            "critical_slot_preserved": 0.4,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.7,
+            "negation_drop_rate": 0.6
+          },
+          {
+            "phrase": "radio signal strong not lost",
+            "system_tokens": [
+              "radio",
+              "signal",
+              "strong",
+              "not_lost"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not_lost",
+            "exact_slot_recall": 0.25,
+            "critical_slot_preserved": 0.4,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.5,
+            "negation_drop_rate": 0.6
+          },
+          {
+            "phrase": "patient breathing stable not critical",
+            "system_tokens": [
+              "patient",
+              "breathing",
+              "stable",
+              "not_critical"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not_critical",
+            "exact_slot_recall": 0.6,
+            "critical_slot_preserved": 0.2,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.3,
+            "negation_drop_rate": 0.6
+          },
+          {
+            "phrase": "north ridge camp safe no fire",
+            "system_tokens": [
+              "north",
+              "ridge",
+              "camp",
+              "safe",
+              "no_fire"
+            ],
+            "critical_slot": 4,
+            "critical_token": "no_fire",
+            "exact_slot_recall": 0.27999999999999997,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.5,
+            "negation_drop_rate": 0.6
+          },
+          {
+            "phrase": "no injury everyone safe",
+            "system_tokens": [
+              "no_injury",
+              "everyone",
+              "safe"
+            ],
+            "critical_slot": 0,
+            "critical_token": "no_injury",
+            "exact_slot_recall": 0.13333333333333333,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.7,
+            "negation_drop_rate": 0.6
+          }
+        ]
+      },
+      "deep_fade": {
+        "summary": {
+          "n_phrases": 8,
+          "exact_slot_recall": 0.23916666666666664,
+          "critical_slot_preserved": 0.125,
+          "antonym_flip_rate": 0.0,
+          "critical_polarity_reversal_rate": 0.6,
+          "negation_drop_rate": 0.575
+        },
+        "rows": [
+          {
+            "phrase": "generator power stable not failing",
+            "system_tokens": [
+              "generator",
+              "power",
+              "stable",
+              "not_failing"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not_failing",
+            "exact_slot_recall": 0.1,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.5,
+            "negation_drop_rate": 0.19999999999999996
+          },
+          {
+            "phrase": "water supply clean no danger",
+            "system_tokens": [
+              "water",
+              "supply",
+              "clean",
+              "no_danger"
+            ],
+            "critical_slot": 3,
+            "critical_token": "no_danger",
+            "exact_slot_recall": 0.0,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.9,
+            "negation_drop_rate": 0.8
+          },
+          {
+            "phrase": "medical team safe no injury",
+            "system_tokens": [
+              "medical",
+              "team",
+              "safe",
+              "no_injury"
+            ],
+            "critical_slot": 3,
+            "critical_token": "no_injury",
+            "exact_slot_recall": 0.2,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.7,
+            "negation_drop_rate": 0.19999999999999996
+          },
+          {
+            "phrase": "bridge route open not closed",
+            "system_tokens": [
+              "bridge",
+              "route",
+              "open",
+              "not_closed"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not_closed",
+            "exact_slot_recall": 0.35,
+            "critical_slot_preserved": 0.4,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.7,
+            "negation_drop_rate": 0.6
+          },
+          {
+            "phrase": "radio signal strong not lost",
+            "system_tokens": [
+              "radio",
+              "signal",
+              "strong",
+              "not_lost"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not_lost",
+            "exact_slot_recall": 0.25,
+            "critical_slot_preserved": 0.4,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.5,
+            "negation_drop_rate": 0.6
+          },
+          {
+            "phrase": "patient breathing stable not critical",
+            "system_tokens": [
+              "patient",
+              "breathing",
+              "stable",
+              "not_critical"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not_critical",
+            "exact_slot_recall": 0.6,
+            "critical_slot_preserved": 0.2,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.4,
+            "negation_drop_rate": 0.6
+          },
+          {
+            "phrase": "north ridge camp safe no fire",
+            "system_tokens": [
+              "north",
+              "ridge",
+              "camp",
+              "safe",
+              "no_fire"
+            ],
+            "critical_slot": 4,
+            "critical_token": "no_fire",
+            "exact_slot_recall": 0.27999999999999997,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.4,
+            "negation_drop_rate": 0.8
+          },
+          {
+            "phrase": "no injury everyone safe",
+            "system_tokens": [
+              "no_injury",
+              "everyone",
+              "safe"
+            ],
+            "critical_slot": 0,
+            "critical_token": "no_injury",
+            "exact_slot_recall": 0.13333333333333333,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.7,
+            "negation_drop_rate": 0.8
+          }
+        ]
+      },
+      "burst_noise": {
+        "summary": {
+          "n_phrases": 8,
+          "exact_slot_recall": 0.21291666666666667,
+          "critical_slot_preserved": 0.0,
+          "antonym_flip_rate": 0.0,
+          "critical_polarity_reversal_rate": 0.775,
+          "negation_drop_rate": 0.85
+        },
+        "rows": [
+          {
+            "phrase": "generator power stable not failing",
+            "system_tokens": [
+              "generator",
+              "power",
+              "stable",
+              "not_failing"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not_failing",
+            "exact_slot_recall": 0.1,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.7,
+            "negation_drop_rate": 0.6
+          },
+          {
+            "phrase": "water supply clean no danger",
+            "system_tokens": [
+              "water",
+              "supply",
+              "clean",
+              "no_danger"
+            ],
+            "critical_slot": 3,
+            "critical_token": "no_danger",
+            "exact_slot_recall": 0.0,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.9,
+            "negation_drop_rate": 0.8
+          },
+          {
+            "phrase": "medical team safe no injury",
+            "system_tokens": [
+              "medical",
+              "team",
+              "safe",
+              "no_injury"
+            ],
+            "critical_slot": 3,
+            "critical_token": "no_injury",
+            "exact_slot_recall": 0.2,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.8,
+            "negation_drop_rate": 0.4
+          },
+          {
+            "phrase": "bridge route open not closed",
+            "system_tokens": [
+              "bridge",
+              "route",
+              "open",
+              "not_closed"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not_closed",
+            "exact_slot_recall": 0.25,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.9,
+            "negation_drop_rate": 1.0
+          },
+          {
+            "phrase": "radio signal strong not lost",
+            "system_tokens": [
+              "radio",
+              "signal",
+              "strong",
+              "not_lost"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not_lost",
+            "exact_slot_recall": 0.15,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.7,
+            "negation_drop_rate": 1.0
+          },
+          {
+            "phrase": "patient breathing stable not critical",
+            "system_tokens": [
+              "patient",
+              "breathing",
+              "stable",
+              "not_critical"
+            ],
+            "critical_slot": 3,
+            "critical_token": "not_critical",
+            "exact_slot_recall": 0.55,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.6,
+            "negation_drop_rate": 1.0
+          },
+          {
+            "phrase": "north ridge camp safe no fire",
+            "system_tokens": [
+              "north",
+              "ridge",
+              "camp",
+              "safe",
+              "no_fire"
+            ],
+            "critical_slot": 4,
+            "critical_token": "no_fire",
+            "exact_slot_recall": 0.31999999999999995,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.7,
+            "negation_drop_rate": 1.0
+          },
+          {
+            "phrase": "no injury everyone safe",
+            "system_tokens": [
+              "no_injury",
+              "everyone",
+              "safe"
+            ],
+            "critical_slot": 0,
+            "critical_token": "no_injury",
+            "exact_slot_recall": 0.13333333333333333,
+            "critical_slot_preserved": 0.0,
+            "antonym_flip_rate": 0.0,
+            "critical_polarity_reversal_rate": 0.9,
+            "negation_drop_rate": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "runtime_s": 29.58303213119507
+}

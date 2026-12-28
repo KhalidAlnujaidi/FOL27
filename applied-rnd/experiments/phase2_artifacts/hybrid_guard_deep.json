@@ -1,0 +1,143 @@
+{
+  "snrs_db": [
+    6.0,
+    10.0
+  ],
+  "guard_results": {
+    "6": {
+      "presence4": {
+        "intent": null,
+        "exact_slot_recall": 0.2898160173160173,
+        "phrase_cosine": 0.6525568058921232,
+        "critical_polarity_reversal_rate": 0.6268518518518519,
+        "multiword_negation_drop_rate": 0.5294117647058824,
+        "antonym_flip_rate": 0.004073319755600814,
+        "guard_flag_mismatch_rate": 0.5777777777777777,
+        "presence_match_but_reversal_fraction": 0.6052631578947368,
+        "presence_match_fraction": 0.4222222222222222
+      },
+      "pres3_scope1": {
+        "intent": null,
+        "exact_slot_recall": 0.29018638768638766,
+        "phrase_cosine": 0.6523857759932677,
+        "critical_polarity_reversal_rate": 0.6268518518518519,
+        "multiword_negation_drop_rate": 0.5098039215686274,
+        "antonym_flip_rate": 0.004073319755600814,
+        "guard_flag_mismatch_rate": 0.4888888888888889,
+        "presence_match_but_reversal_fraction": 0.6027397260273972,
+        "presence_match_fraction": 0.40555555555555556
+      },
+      "checksum4": {
+        "intent": null,
+        "exact_slot_recall": 0.2886982924482924,
+        "phrase_cosine": 0.6497624497446749,
+        "critical_polarity_reversal_rate": 0.6268518518518519,
+        "multiword_negation_drop_rate": 0.6470588235294118,
+        "antonym_flip_rate": 0.006109979633401222,
+        "guard_flag_mismatch_rate": 0.65,
+        "presence_match_but_reversal_fraction": 0.5857142857142857,
+        "presence_match_fraction": 0.3888888888888889
+      },
+      "presence4_scope5": {
+        "intent": null,
+        "exact_slot_recall": 0.2898160173160173,
+        "phrase_cosine": 0.6525568058921232,
+        "critical_polarity_reversal_rate": 0.6268518518518519,
+        "multiword_negation_drop_rate": 0.5294117647058824,
+        "antonym_flip_rate": 0.004073319755600814,
+        "guard_flag_mismatch_rate": 0.5777777777777777,
+        "presence_match_but_reversal_fraction": 0.6052631578947368,
+        "presence_match_fraction": 0.4222222222222222
+      },
+      "checksum5": {
+        "intent": null,
+        "exact_slot_recall": 0.2886982924482924,
+        "phrase_cosine": 0.6505708870788415,
+        "critical_polarity_reversal_rate": 0.6240740740740741,
+        "multiword_negation_drop_rate": 0.6470588235294118,
+        "antonym_flip_rate": 0.006109979633401222,
+        "guard_flag_mismatch_rate": 0.6666666666666666,
+        "presence_match_but_reversal_fraction": 0.5857142857142857,
+        "presence_match_fraction": 0.3888888888888889
+      }
+    },
+    "10": {
+      "presence4": {
+        "intent": null,
+        "exact_slot_recall": 0.6536375661375661,
+        "phrase_cosine": 0.8723781522777345,
+        "critical_polarity_reversal_rate": 0.40925925925925927,
+        "multiword_negation_drop_rate": 0.13725490196078433,
+        "antonym_flip_rate": 0.002036659877800407,
+        "guard_flag_mismatch_rate": 0.2111111111111111,
+        "presence_match_but_reversal_fraction": 0.4014084507042254,
+        "presence_match_fraction": 0.7888888888888889
+      },
+      "pres3_scope1": {
+        "intent": null,
+        "exact_slot_recall": 0.6522883597883596,
+        "phrase_cosine": 0.8713402960035536,
+        "critical_polarity_reversal_rate": 0.4064814814814815,
+        "multiword_negation_drop_rate": 0.13725490196078433,
+        "antonym_flip_rate": 0.002036659877800407,
+        "guard_flag_mismatch_rate": 0.16666666666666666,
+        "presence_match_but_reversal_fraction": 0.39855072463768115,
+        "presence_match_fraction": 0.7666666666666667
+      },
+      "checksum4": {
+        "intent": null,
+        "exact_slot_recall": 0.6477138447971781,
+        "phrase_cosine": 0.8703083016806179,
+        "critical_polarity_reversal_rate": 0.41481481481481486,
+        "multiword_negation_drop_rate": 0.37254901960784315,
+        "antonym_flip_rate": 0.002036659877800407,
+        "guard_flag_mismatch_rate": 0.3,
+        "presence_match_but_reversal_fraction": 0.3858267716535433,
+        "presence_match_fraction": 0.7055555555555556
+      },
+      "presence4_scope5": {
+        "intent": null,
+        "exact_slot_recall": 0.6536375661375661,
+        "phrase_cosine": 0.8722914871242311,
+        "critical_polarity_reversal_rate": 0.4064814814814815,
+        "multiword_negation_drop_rate": 0.13725490196078433,
+        "antonym_flip_rate": 0.002036659877800407,
+        "guard_flag_mismatch_rate": 0.2111111111111111,
+        "presence_match_but_reversal_fraction": 0.4014084507042254,
+        "presence_match_fraction": 0.7888888888888889
+      },
+      "checksum5": {
+        "intent": null,
+        "exact_slot_recall": 0.6484082892416225,
+        "phrase_cosine": 0.8704912544952499,
+        "critical_polarity_reversal_rate": 0.4120370370370371,
+        "multiword_negation_drop_rate": 0.37254901960784315,
+        "antonym_flip_rate": 0.002036659877800407,
+        "guard_flag_mismatch_rate": 0.3,
+        "presence_match_but_reversal_fraction": 0.3858267716535433,
+        "presence_match_fraction": 0.7055555555555556
+      }
+    }
+  },
+  "beam_ablation_6dB_first90": {
+    "8": {
+      "exact_slot_recall": 0.2957098765432098,
+      "phrase_cosine": 0.6461571100685332,
+      "critical_polarity_reversal_rate": 0.6185185185185186,
+      "multiword_negation_drop_rate": 0.4666666666666667
+    },
+    "16": {
+      "exact_slot_recall": 0.29337301587301584,
+      "phrase_cosine": 0.6431397173139785,
+      "critical_polarity_reversal_rate": 0.5796296296296297,
+      "multiword_negation_drop_rate": 0.43333333333333335
+    },
+    "32": {
+      "exact_slot_recall": 0.2963492063492063,
+      "phrase_cosine": 0.6426727887656953,
+      "critical_polarity_reversal_rate": 0.5907407407407408,
+      "multiword_negation_drop_rate": 0.4
+    }
+  },
+  "runtime_s": 23.030463933944702
+}

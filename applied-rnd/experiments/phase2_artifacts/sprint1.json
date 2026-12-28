@@ -1,0 +1,1051 @@
+{
+  "snrs_db": [
+    0.0,
+    2.0,
+    4.0,
+    6.0,
+    8.0,
+    10.0
+  ],
+  "papr_tradeoff": {
+    "S7_weighted": {
+      "mean_papr_db": 3.036184884274665,
+      "median_papr_db": 3.006316517254472,
+      "p95_papr_db": 4.8663141622573125,
+      "max_papr_db": 5.810007995364199,
+      "mean_papr_vs_const_mod_db": 3.036185087242839,
+      "mean_symbol_power_dev": 0.15786333794865837,
+      "max_symbol_power": 0.952666290672358,
+      "min_symbol_power": 5.719453952094614e-05,
+      "fraction_symbols_below_0p1": 0.27275,
+      "antonym_mean_deg": 49.89134856691883,
+      "antonym_min_deg": 17.28467560248943,
+      "nearest_neighbor_mean_deg": 23.43394992116499,
+      "nearest_neighbor_min_deg": 16.36382868521908
+    },
+    "S7_antonym": {
+      "mean_papr_db": 3.0847195997980745,
+      "median_papr_db": 3.0454650081612495,
+      "p95_papr_db": 4.910367732213967,
+      "max_papr_db": 5.908201080993597,
+      "mean_papr_vs_const_mod_db": 3.084719815566401,
+      "mean_symbol_power_dev": 0.15908580969470162,
+      "max_symbol_power": 0.9744513788445843,
+      "min_symbol_power": 0.00017737710477355617,
+      "fraction_symbols_below_0p1": 0.2735,
+      "antonym_mean_deg": 131.10770877138353,
+      "antonym_min_deg": 116.26710989388292,
+      "nearest_neighbor_mean_deg": 21.362895416396604,
+      "nearest_neighbor_min_deg": 13.669042434987663
+    },
+    "papr_10k": {
+      "mean_papr_db": 0.9024974638760062,
+      "median_papr_db": 0.845388489832432,
+      "p95_papr_db": 1.6963755686247286,
+      "max_papr_db": 3.0934404552698065,
+      "mean_papr_vs_const_mod_db": 0.9024976886147676,
+      "mean_symbol_power_dev": 0.04688494916558268,
+      "max_symbol_power": 0.5096641144002945,
+      "min_symbol_power": 4.4603667640502446e-05,
+      "fraction_symbols_below_0p1": 0.0235,
+      "antonym_mean_deg": 131.30228898194733,
+      "antonym_min_deg": 115.28627729497123,
+      "nearest_neighbor_mean_deg": 19.48029494400877,
+      "nearest_neighbor_min_deg": 12.67004274528232
+    },
+    "papr_50k": {
+      "mean_papr_db": 0.2801718505209822,
+      "median_papr_db": 0.25696500682945894,
+      "p95_papr_db": 0.5770171600091658,
+      "max_papr_db": 1.3876345362537033,
+      "mean_papr_vs_const_mod_db": 0.28017205236589776,
+      "mean_symbol_power_dev": 0.01343852221942116,
+      "max_symbol_power": 0.3441149112097206,
+      "min_symbol_power": 0.13418900539775525,
+      "fraction_symbols_below_0p1": 0.0,
+      "antonym_mean_deg": 132.190311441584,
+      "antonym_min_deg": 116.71707525474821,
+      "nearest_neighbor_mean_deg": 18.274100183463073,
+      "nearest_neighbor_min_deg": 10.705022934279038
+    }
+  },
+  "suite": {
+    "awgn": [
+      {
+        "snr_db": 0.0,
+        "exact": 0.06642857142857143,
+        "semantic_cosine": 0.18118385739459578,
+        "phrase_cosine": 0.28924516681581736,
+        "intent_accuracy": 0.2833333333333333
+      },
+      {
+        "snr_db": 2.0,
+        "exact": 0.095,
+        "semantic_cosine": 0.27028371806566914,
+        "phrase_cosine": 0.42523235622793437,
+        "intent_accuracy": 0.4166666666666667
+      },
+      {
+        "snr_db": 4.0,
+        "exact": 0.14547619047619045,
+        "semantic_cosine": 0.2994568628569444,
+        "phrase_cosine": 0.42300482851763566,
+        "intent_accuracy": 0.4666666666666667
+      },
+      {
+        "snr_db": 6.0,
+        "exact": 0.3128571428571429,
+        "semantic_cosine": 0.48656402428944906,
+        "phrase_cosine": 0.6154838465775053,
+        "intent_accuracy": 0.55
+      },
+      {
+        "snr_db": 8.0,
+        "exact": 0.4263492063492063,
+        "semantic_cosine": 0.5952271185815334,
+        "phrase_cosine": 0.7003273658454419,
+        "intent_accuracy": 0.8333333333333334
+      },
+      {
+        "snr_db": 10.0,
+        "exact": 0.6636507936507935,
+        "semantic_cosine": 0.7607562030355136,
+        "phrase_cosine": 0.8321370055278142,
+        "intent_accuracy": 0.8
+      }
+    ],
+    "blind_snr": [
+      {
+        "snr_db": 0.0,
+        "exact": 0.033888888888888885,
+        "semantic_cosine": 0.1508940240368247,
+        "phrase_cosine": 0.22957937301446993,
+        "intent_accuracy": 0.26666666666666666
+      },
+      {
+        "snr_db": 2.0,
+        "exact": 0.05896825396825396,
+        "semantic_cosine": 0.2215904922845463,
+        "phrase_cosine": 0.32376965939377744,
+        "intent_accuracy": 0.3
+      },
+      {
+        "snr_db": 4.0,
+        "exact": 0.09880952380952382,
+        "semantic_cosine": 0.25342033978862066,
+        "phrase_cosine": 0.3562888873120149,
+        "intent_accuracy": 0.5166666666666667
+      },
+      {
+        "snr_db": 6.0,
+        "exact": 0.17484126984126985,
+        "semantic_cosine": 0.3845594002554814,
+        "phrase_cosine": 0.5049045631662011,
+        "intent_accuracy": 0.5666666666666667
+      },
+      {
+        "snr_db": 8.0,
+        "exact": 0.29642857142857143,
+        "semantic_cosine": 0.5082852967083454,
+        "phrase_cosine": 0.6255307941387097,
+        "intent_accuracy": 0.7666666666666667
+      },
+      {
+        "snr_db": 10.0,
+        "exact": 0.492936507936508,
+        "semantic_cosine": 0.655931877841552,
+        "phrase_cosine": 0.735434727370739,
+        "intent_accuracy": 0.7833333333333333
+      }
+    ],
+    "cfo_phase_pilot": [
+      {
+        "snr_db": 0.0,
+        "exact": 0.017777777777777778,
+        "semantic_cosine": 0.05938381690357346,
+        "phrase_cosine": 0.14596167001873256,
+        "intent_accuracy": 0.21666666666666667
+      },
+      {
+        "snr_db": 2.0,
+        "exact": 0.014603174603174602,
+        "semantic_cosine": 0.03407921676213543,
+        "phrase_cosine": 0.1173542408272624,
+        "intent_accuracy": 0.25
+      },
+      {
+        "snr_db": 4.0,
+        "exact": 0.022936507936507936,
+        "semantic_cosine": 0.053353241346000384,
+        "phrase_cosine": 0.1139969265088439,
+        "intent_accuracy": 0.2
+      },
+      {
+        "snr_db": 6.0,
+        "exact": 0.03626984126984127,
+        "semantic_cosine": 0.07331175056363766,
+        "phrase_cosine": 0.16715417386343082,
+        "intent_accuracy": 0.23333333333333334
+      },
+      {
+        "snr_db": 8.0,
+        "exact": 0.09365079365079364,
+        "semantic_cosine": 0.18584425423759968,
+        "phrase_cosine": 0.29523288070534665,
+        "intent_accuracy": 0.38333333333333336
+      },
+      {
+        "snr_db": 10.0,
+        "exact": 0.16746031746031745,
+        "semantic_cosine": 0.2846595504883832,
+        "phrase_cosine": 0.37613845129186907,
+        "intent_accuracy": 0.6
+      }
+    ],
+    "cfo_phase_projective": [
+      {
+        "snr_db": 0.0,
+        "exact": 0.023333333333333334,
+        "semantic_cosine": 0.059455490859303003,
+        "phrase_cosine": 0.2084445413822929,
+        "intent_accuracy": 0.26666666666666666
+      },
+      {
+        "snr_db": 2.0,
+        "exact": 0.018253968253968255,
+        "semantic_cosine": 0.06609671954841663,
+        "phrase_cosine": 0.15922059742733835,
+        "intent_accuracy": 0.2
+      },
+      {
+        "snr_db": 4.0,
+        "exact": 0.03777777777777778,
+        "semantic_cosine": 0.10030309364956339,
+        "phrase_cosine": 0.2506351978518069,
+        "intent_accuracy": 0.2
+      },
+      {
+        "snr_db": 6.0,
+        "exact": 0.08222222222222222,
+        "semantic_cosine": 0.16352403167790422,
+        "phrase_cosine": 0.2857838049530983,
+        "intent_accuracy": 0.36666666666666664
+      },
+      {
+        "snr_db": 8.0,
+        "exact": 0.13912698412698413,
+        "semantic_cosine": 0.20913519512396306,
+        "phrase_cosine": 0.35586557953308023,
+        "intent_accuracy": 0.35
+      },
+      {
+        "snr_db": 10.0,
+        "exact": 0.3273809523809524,
+        "semantic_cosine": 0.3949595451975862,
+        "phrase_cosine": 0.5128060872356097,
+        "intent_accuracy": 0.6166666666666667
+      }
+    ],
+    "rayleigh_block": [
+      {
+        "snr_db": 0.0,
+        "exact": 0.008492063492063492,
+        "semantic_cosine": 0.03507528062715816,
+        "phrase_cosine": 0.051624978954593344,
+        "intent_accuracy": 0.16666666666666666
+      },
+      {
+        "snr_db": 2.0,
+        "exact": 0.031746031746031744,
+        "semantic_cosine": 0.08575089584192028,
+        "phrase_cosine": 0.13146121883764864,
+        "intent_accuracy": 0.23333333333333334
+      },
+      {
+        "snr_db": 4.0,
+        "exact": 0.05238095238095239,
+        "semantic_cosine": 0.06939809041408201,
+        "phrase_cosine": 0.15494968698670467,
+        "intent_accuracy": 0.2833333333333333
+      },
+      {
+        "snr_db": 6.0,
+        "exact": 0.03666666666666666,
+        "semantic_cosine": 0.07675221021830415,
+        "phrase_cosine": 0.1385938339556257,
+        "intent_accuracy": 0.31666666666666665
+      },
+      {
+        "snr_db": 8.0,
+        "exact": 0.12484126984126982,
+        "semantic_cosine": 0.20969022708013654,
+        "phrase_cosine": 0.3082142336294055,
+        "intent_accuracy": 0.4
+      },
+      {
+        "snr_db": 10.0,
+        "exact": 0.1219047619047619,
+        "semantic_cosine": 0.20730669289478101,
+        "phrase_cosine": 0.29556513074785473,
+        "intent_accuracy": 0.3333333333333333
+      }
+    ],
+    "rician_block": [
+      {
+        "snr_db": 0.0,
+        "exact": 0.008492063492063492,
+        "semantic_cosine": 0.04225845082352559,
+        "phrase_cosine": 0.11256793476641178,
+        "intent_accuracy": 0.23333333333333334
+      },
+      {
+        "snr_db": 2.0,
+        "exact": 0.02738095238095238,
+        "semantic_cosine": 0.07099558995105326,
+        "phrase_cosine": 0.15559502094984054,
+        "intent_accuracy": 0.2833333333333333
+      },
+      {
+        "snr_db": 4.0,
+        "exact": 0.008888888888888889,
+        "semantic_cosine": 0.02580802873708308,
+        "phrase_cosine": 0.0871264673769474,
+        "intent_accuracy": 0.18333333333333332
+      },
+      {
+        "snr_db": 6.0,
+        "exact": 0.04777777777777778,
+        "semantic_cosine": 0.11009607700980269,
+        "phrase_cosine": 0.1956845865274469,
+        "intent_accuracy": 0.3333333333333333
+      },
+      {
+        "snr_db": 8.0,
+        "exact": 0.07396825396825397,
+        "semantic_cosine": 0.17225694910545522,
+        "phrase_cosine": 0.2611712619972726,
+        "intent_accuracy": 0.38333333333333336
+      },
+      {
+        "snr_db": 10.0,
+        "exact": 0.17547619047619048,
+        "semantic_cosine": 0.26583465610941254,
+        "phrase_cosine": 0.33293741146723427,
+        "intent_accuracy": 0.4666666666666667
+      }
+    ],
+    "rayleigh_drifting": [
+      {
+        "snr_db": 0.0,
+        "exact": 0.016269841269841268,
+        "semantic_cosine": 0.04728142002616854,
+        "phrase_cosine": 0.12343551876644293,
+        "intent_accuracy": 0.23333333333333334
+      },
+      {
+        "snr_db": 2.0,
+        "exact": 0.013492063492063491,
+        "semantic_cosine": 0.05822527267409896,
+        "phrase_cosine": 0.16346716672802966,
+        "intent_accuracy": 0.21666666666666667
+      },
+      {
+        "snr_db": 4.0,
+        "exact": 0.028333333333333335,
+        "semantic_cosine": 0.09060673549926529,
+        "phrase_cosine": 0.13486386282990376,
+        "intent_accuracy": 0.26666666666666666
+      },
+      {
+        "snr_db": 6.0,
+        "exact": 0.05238095238095238,
+        "semantic_cosine": 0.12457611357676797,
+        "phrase_cosine": 0.21183581212535502,
+        "intent_accuracy": 0.3333333333333333
+      },
+      {
+        "snr_db": 8.0,
+        "exact": 0.07587301587301588,
+        "semantic_cosine": 0.1491617100216293,
+        "phrase_cosine": 0.2317364627495408,
+        "intent_accuracy": 0.2
+      },
+      {
+        "snr_db": 10.0,
+        "exact": 0.146031746031746,
+        "semantic_cosine": 0.20988436166905255,
+        "phrase_cosine": 0.27873875610530374,
+        "intent_accuracy": 0.43333333333333335
+      }
+    ],
+    "burst_fade": [
+      {
+        "snr_db": 0.0,
+        "exact": 0.04317460317460318,
+        "semantic_cosine": 0.15089553795211638,
+        "phrase_cosine": 0.27149493948866926,
+        "intent_accuracy": 0.25
+      },
+      {
+        "snr_db": 2.0,
+        "exact": 0.05492063492063491,
+        "semantic_cosine": 0.1970358952336634,
+        "phrase_cosine": 0.3591871571416656,
+        "intent_accuracy": 0.31666666666666665
+      },
+      {
+        "snr_db": 4.0,
+        "exact": 0.09746031746031747,
+        "semantic_cosine": 0.2178039016202092,
+        "phrase_cosine": 0.3346447316929698,
+        "intent_accuracy": 0.4666666666666667
+      },
+      {
+        "snr_db": 6.0,
+        "exact": 0.23507936507936508,
+        "semantic_cosine": 0.38489006139182796,
+        "phrase_cosine": 0.5205565713346004,
+        "intent_accuracy": 0.55
+      },
+      {
+        "snr_db": 8.0,
+        "exact": 0.32873015873015876,
+        "semantic_cosine": 0.47579946170250575,
+        "phrase_cosine": 0.5942112114280462,
+        "intent_accuracy": 0.6333333333333333
+      },
+      {
+        "snr_db": 10.0,
+        "exact": 0.47587301587301595,
+        "semantic_cosine": 0.5764177831510703,
+        "phrase_cosine": 0.6925438712040584,
+        "intent_accuracy": 0.7
+      }
+    ],
+    "joint_pilot": [
+      {
+        "snr_db": 0.0,
+        "exact": 0.007936507936507936,
+        "semantic_cosine": 0.060815020421675095,
+        "phrase_cosine": 0.1598196519849201,
+        "intent_accuracy": 0.2
+      },
+      {
+        "snr_db": 2.0,
+        "exact": 0.018015873015873016,
+        "semantic_cosine": 0.031220184383467617,
+        "phrase_cosine": 0.06522768335416913,
+        "intent_accuracy": 0.11666666666666667
+      },
+      {
+        "snr_db": 4.0,
+        "exact": 0.03373015873015873,
+        "semantic_cosine": 0.07662662219566603,
+        "phrase_cosine": 0.15519070668766896,
+        "intent_accuracy": 0.3
+      },
+      {
+        "snr_db": 6.0,
+        "exact": 0.031031746031746032,
+        "semantic_cosine": 0.09273929833046471,
+        "phrase_cosine": 0.1747116841065387,
+        "intent_accuracy": 0.25
+      },
+      {
+        "snr_db": 8.0,
+        "exact": 0.08904761904761906,
+        "semantic_cosine": 0.1457750393077731,
+        "phrase_cosine": 0.23163431696593761,
+        "intent_accuracy": 0.3
+      },
+      {
+        "snr_db": 10.0,
+        "exact": 0.18769841269841273,
+        "semantic_cosine": 0.2703220469256242,
+        "phrase_cosine": 0.3479084768642982,
+        "intent_accuracy": 0.48333333333333334
+      }
+    ],
+    "joint_projective": [
+      {
+        "snr_db": 0.0,
+        "exact": 0.016269841269841268,
+        "semantic_cosine": 0.07162336939460753,
+        "phrase_cosine": 0.24349957726274926,
+        "intent_accuracy": 0.2
+      },
+      {
+        "snr_db": 2.0,
+        "exact": 0.02515873015873016,
+        "semantic_cosine": 0.08978288340537498,
+        "phrase_cosine": 0.23536639095594486,
+        "intent_accuracy": 0.3333333333333333
+      },
+      {
+        "snr_db": 4.0,
+        "exact": 0.06015873015873016,
+        "semantic_cosine": 0.12115565348261347,
+        "phrase_cosine": 0.2365208991492788,
+        "intent_accuracy": 0.2
+      },
+      {
+        "snr_db": 6.0,
+        "exact": 0.08285714285714288,
+        "semantic_cosine": 0.13476208753030125,
+        "phrase_cosine": 0.28158813767756025,
+        "intent_accuracy": 0.3333333333333333
+      },
+      {
+        "snr_db": 8.0,
+        "exact": 0.1696825396825397,
+        "semantic_cosine": 0.23873208689813813,
+        "phrase_cosine": 0.38097486818830173,
+        "intent_accuracy": 0.36666666666666664
+      },
+      {
+        "snr_db": 10.0,
+        "exact": 0.21547619047619046,
+        "semantic_cosine": 0.2696073381603734,
+        "phrase_cosine": 0.4260067533701658,
+        "intent_accuracy": 0.43333333333333335
+      }
+    ]
+  },
+  "sync": {
+    "weighted|cfo_phase_raw": {
+      "3.0": {
+        "exact": 0.02571428571428571,
+        "semantic_cosine": 0.04584451653063297,
+        "phrase_cosine": 0.09146264257530372,
+        "intent_accuracy": 0.25,
+        "adv_antonym_flip_rate": 0.04,
+        "adv_polarity_reversal_rate": 0.8936170212765957
+      },
+      "6.0": {
+        "exact": 0.06182539682539683,
+        "semantic_cosine": 0.1061204527116691,
+        "phrase_cosine": 0.1841485702432692,
+        "intent_accuracy": 0.26666666666666666,
+        "adv_antonym_flip_rate": 0.0,
+        "adv_polarity_reversal_rate": 0.9361702127659575
+      }
+    },
+    "weighted|cfo_phase_pilot": {
+      "3.0": {
+        "exact": 0.017777777777777778,
+        "semantic_cosine": 0.027806493705914665,
+        "phrase_cosine": 0.09747701518548031,
+        "intent_accuracy": 0.23333333333333334,
+        "adv_antonym_flip_rate": 0.04,
+        "adv_polarity_reversal_rate": 0.9787234042553191
+      },
+      "6.0": {
+        "exact": 0.04531746031746032,
+        "semantic_cosine": 0.07383963241469853,
+        "phrase_cosine": 0.14820016641169786,
+        "intent_accuracy": 0.3,
+        "adv_antonym_flip_rate": 0.02,
+        "adv_polarity_reversal_rate": 0.9787234042553191
+      }
+    },
+    "weighted|cfo_phase_pilot16": {
+      "3.0": {
+        "exact": 0.050793650793650794,
+        "semantic_cosine": 0.09663724667334464,
+        "phrase_cosine": 0.16416260957097015,
+        "intent_accuracy": 0.26666666666666666,
+        "adv_antonym_flip_rate": 0.0,
+        "adv_polarity_reversal_rate": 0.9787234042553191
+      },
+      "6.0": {
+        "exact": 0.04793650793650794,
+        "semantic_cosine": 0.17840505881855886,
+        "phrase_cosine": 0.2913322929913799,
+        "intent_accuracy": 0.35,
+        "adv_antonym_flip_rate": 0.02,
+        "adv_polarity_reversal_rate": 0.9787234042553191
+      }
+    },
+    "weighted|cfo_phase_pilot24": {
+      "3.0": {
+        "exact": 0.03126984126984127,
+        "semantic_cosine": 0.1338036804838339,
+        "phrase_cosine": 0.23955640407900017,
+        "intent_accuracy": 0.3333333333333333,
+        "adv_antonym_flip_rate": 0.02,
+        "adv_polarity_reversal_rate": 0.9787234042553191
+      },
+      "6.0": {
+        "exact": 0.04912698412698412,
+        "semantic_cosine": 0.21128704633641368,
+        "phrase_cosine": 0.3431622932975491,
+        "intent_accuracy": 0.5166666666666667,
+        "adv_antonym_flip_rate": 0.0,
+        "adv_polarity_reversal_rate": 0.9361702127659575
+      }
+    },
+    "weighted|cfo_phase_projective": {
+      "3.0": {
+        "exact": 0.0584126984126984,
+        "semantic_cosine": 0.12207725532352924,
+        "phrase_cosine": 0.26613622481624283,
+        "intent_accuracy": 0.3,
+        "adv_antonym_flip_rate": 0.0,
+        "adv_polarity_reversal_rate": 0.8936170212765957
+      },
+      "6.0": {
+        "exact": 0.08611111111111111,
+        "semantic_cosine": 0.1452124012168497,
+        "phrase_cosine": 0.2854558231309056,
+        "intent_accuracy": 0.31666666666666665,
+        "adv_antonym_flip_rate": 0.0,
+        "adv_polarity_reversal_rate": 0.9148936170212766
+      }
+    },
+    "weighted|joint_pilot": {
+      "3.0": {
+        "exact": 0.010714285714285713,
+        "semantic_cosine": 0.03515257852850482,
+        "phrase_cosine": 0.09997364884863297,
+        "intent_accuracy": 0.16666666666666666,
+        "adv_antonym_flip_rate": 0.02,
+        "adv_polarity_reversal_rate": 0.9574468085106383
+      },
+      "6.0": {
+        "exact": 0.020317460317460314,
+        "semantic_cosine": 0.04897915871758111,
+        "phrase_cosine": 0.11417751330882311,
+        "intent_accuracy": 0.23333333333333334,
+        "adv_antonym_flip_rate": 0.12,
+        "adv_polarity_reversal_rate": 0.9361702127659575
+      }
+    },
+    "weighted|joint_pilot16": {
+      "3.0": {
+        "exact": 0.028888888888888888,
+        "semantic_cosine": 0.07376209949143231,
+        "phrase_cosine": 0.15556993922218681,
+        "intent_accuracy": 0.21666666666666667,
+        "adv_antonym_flip_rate": 0.0,
+        "adv_polarity_reversal_rate": 1.0
+      },
+      "6.0": {
+        "exact": 0.06809523809523808,
+        "semantic_cosine": 0.1409511046949774,
+        "phrase_cosine": 0.24682523030787706,
+        "intent_accuracy": 0.2833333333333333,
+        "adv_antonym_flip_rate": 0.02,
+        "adv_polarity_reversal_rate": 0.9787234042553191
+      }
+    },
+    "weighted|joint_projective": {
+      "3.0": {
+        "exact": 0.02103174603174603,
+        "semantic_cosine": 0.06467267809590946,
+        "phrase_cosine": 0.1945921139791608,
+        "intent_accuracy": 0.3,
+        "adv_antonym_flip_rate": 0.04,
+        "adv_polarity_reversal_rate": 0.9574468085106383
+      },
+      "6.0": {
+        "exact": 0.06452380952380951,
+        "semantic_cosine": 0.14469106113538147,
+        "phrase_cosine": 0.29425164237618445,
+        "intent_accuracy": 0.31666666666666665,
+        "adv_antonym_flip_rate": 0.02,
+        "adv_polarity_reversal_rate": 0.9148936170212766
+      }
+    },
+    "antonym|cfo_phase_raw": {
+      "3.0": {
+        "exact": 0.022142857142857145,
+        "semantic_cosine": 0.034378057917153156,
+        "phrase_cosine": 0.07197672765081127,
+        "intent_accuracy": 0.23333333333333334,
+        "adv_antonym_flip_rate": 0.02,
+        "adv_polarity_reversal_rate": 0.9361702127659575
+      },
+      "6.0": {
+        "exact": 0.07309523809523809,
+        "semantic_cosine": 0.1038001048664834,
+        "phrase_cosine": 0.18856677329167723,
+        "intent_accuracy": 0.3333333333333333,
+        "adv_antonym_flip_rate": 0.0,
+        "adv_polarity_reversal_rate": 0.8936170212765957
+      }
+    },
+    "antonym|cfo_phase_pilot": {
+      "3.0": {
+        "exact": 0.021111111111111112,
+        "semantic_cosine": 0.05176231401662032,
+        "phrase_cosine": 0.10708225639536977,
+        "intent_accuracy": 0.16666666666666666,
+        "adv_antonym_flip_rate": 0.06,
+        "adv_polarity_reversal_rate": 0.9574468085106383
+      },
+      "6.0": {
+        "exact": 0.048095238095238094,
+        "semantic_cosine": 0.0827624787169043,
+        "phrase_cosine": 0.17516632713377475,
+        "intent_accuracy": 0.2833333333333333,
+        "adv_antonym_flip_rate": 0.06,
+        "adv_polarity_reversal_rate": 0.9361702127659575
+      }
+    },
+    "antonym|cfo_phase_pilot16": {
+      "3.0": {
+        "exact": 0.024523809523809524,
+        "semantic_cosine": 0.07581907934509217,
+        "phrase_cosine": 0.17898134843756755,
+        "intent_accuracy": 0.23333333333333334,
+        "adv_antonym_flip_rate": 0.0,
+        "adv_polarity_reversal_rate": 0.9787234042553191
+      },
+      "6.0": {
+        "exact": 0.05960317460317459,
+        "semantic_cosine": 0.17590759633264194,
+        "phrase_cosine": 0.2914483880624175,
+        "intent_accuracy": 0.4,
+        "adv_antonym_flip_rate": 0.06,
+        "adv_polarity_reversal_rate": 0.9574468085106383
+      }
+    },
+    "antonym|cfo_phase_pilot24": {
+      "3.0": {
+        "exact": 0.03349206349206349,
+        "semantic_cosine": 0.11362564358084153,
+        "phrase_cosine": 0.19058163115599502,
+        "intent_accuracy": 0.31666666666666665,
+        "adv_antonym_flip_rate": 0.02,
+        "adv_polarity_reversal_rate": 0.9361702127659575
+      },
+      "6.0": {
+        "exact": 0.034126984126984124,
+        "semantic_cosine": 0.1658865763572976,
+        "phrase_cosine": 0.2757544974486033,
+        "intent_accuracy": 0.38333333333333336,
+        "adv_antonym_flip_rate": 0.0,
+        "adv_polarity_reversal_rate": 0.9361702127659575
+      }
+    },
+    "antonym|cfo_phase_projective": {
+      "3.0": {
+        "exact": 0.049047619047619034,
+        "semantic_cosine": 0.0871804910323893,
+        "phrase_cosine": 0.19449405732254188,
+        "intent_accuracy": 0.21666666666666667,
+        "adv_antonym_flip_rate": 0.0,
+        "adv_polarity_reversal_rate": 0.9787234042553191
+      },
+      "6.0": {
+        "exact": 0.09587301587301586,
+        "semantic_cosine": 0.16638637026771902,
+        "phrase_cosine": 0.3076575790842374,
+        "intent_accuracy": 0.36666666666666664,
+        "adv_antonym_flip_rate": 0.02,
+        "adv_polarity_reversal_rate": 0.9361702127659575
+      }
+    },
+    "antonym|joint_pilot": {
+      "3.0": {
+        "exact": 0.016428571428571428,
+        "semantic_cosine": 0.03759345512274497,
+        "phrase_cosine": 0.08661265869935354,
+        "intent_accuracy": 0.2,
+        "adv_antonym_flip_rate": 0.04,
+        "adv_polarity_reversal_rate": 0.9574468085106383
+      },
+      "6.0": {
+        "exact": 0.03253968253968254,
+        "semantic_cosine": 0.06626715275924652,
+        "phrase_cosine": 0.11373070056239763,
+        "intent_accuracy": 0.21666666666666667,
+        "adv_antonym_flip_rate": 0.02,
+        "adv_polarity_reversal_rate": 0.9574468085106383
+      }
+    },
+    "antonym|joint_pilot16": {
+      "3.0": {
+        "exact": 0.019444444444444445,
+        "semantic_cosine": 0.08727200549910777,
+        "phrase_cosine": 0.1890696271012227,
+        "intent_accuracy": 0.23333333333333334,
+        "adv_antonym_flip_rate": 0.04,
+        "adv_polarity_reversal_rate": 0.9787234042553191
+      },
+      "6.0": {
+        "exact": 0.07444444444444444,
+        "semantic_cosine": 0.1590549808034363,
+        "phrase_cosine": 0.2678760431706905,
+        "intent_accuracy": 0.31666666666666665,
+        "adv_antonym_flip_rate": 0.0,
+        "adv_polarity_reversal_rate": 1.0
+      }
+    },
+    "antonym|joint_projective": {
+      "3.0": {
+        "exact": 0.04912698412698412,
+        "semantic_cosine": 0.09414680591241147,
+        "phrase_cosine": 0.21447204612195492,
+        "intent_accuracy": 0.31666666666666665,
+        "adv_antonym_flip_rate": 0.0,
+        "adv_polarity_reversal_rate": 0.9148936170212766
+      },
+      "6.0": {
+        "exact": 0.06817460317460317,
+        "semantic_cosine": 0.12280944961239584,
+        "phrase_cosine": 0.23146270386253795,
+        "intent_accuracy": 0.2833333333333333,
+        "adv_antonym_flip_rate": 0.0,
+        "adv_polarity_reversal_rate": 0.9148936170212766
+      }
+    }
+  },
+  "projective_geometry": {
+    "weighted": {
+      "mean_deg": 48.59997998736721,
+      "median_deg": 47.443708280774736,
+      "min_deg": 17.28467560248943,
+      "max_deg": 88.94136257745023,
+      "mean_real_angle_deg": 49.89134852025845,
+      "fraction_lt_30_deg": 0.2840909090909091,
+      "fraction_lt_15_deg": 0.0,
+      "exact_antipodal_equivalence_fraction": 0.0
+    },
+    "antonym": {
+      "mean_deg": 48.892291509320565,
+      "median_deg": 48.02158124722346,
+      "min_deg": 32.7622551315651,
+      "max_deg": 63.732890106117075,
+      "mean_real_angle_deg": 131.10770849067944,
+      "fraction_lt_30_deg": 0.0,
+      "fraction_lt_15_deg": 0.0,
+      "exact_antipodal_equivalence_fraction": 0.0
+    },
+    "papr_10k": {
+      "mean_deg": 48.69771075906087,
+      "median_deg": 48.14023253245425,
+      "min_deg": 29.568905175856745,
+      "max_deg": 64.71372270502877,
+      "mean_real_angle_deg": 131.30228924093913,
+      "fraction_lt_30_deg": 0.011363636363636364,
+      "fraction_lt_15_deg": 0.0,
+      "exact_antipodal_equivalence_fraction": 0.0
+    }
+  },
+  "pa_eval": {
+    "S7_weighted": {
+      "awgn": {
+        "exact": 0.30404761904761907,
+        "semantic_cosine": 0.48919362177451453,
+        "phrase_cosine": 0.6174062605947256,
+        "intent_accuracy": 0.6333333333333333,
+        "adv_antonym_flip_rate": 0.04,
+        "adv_polarity_reversal_rate": 0.7021276595744681
+      },
+      "rapp_2dB": {
+        "exact": 0.19579365079365074,
+        "semantic_cosine": 0.4306476897249619,
+        "phrase_cosine": 0.570172468200326,
+        "intent_accuracy": 0.5166666666666667,
+        "adv_antonym_flip_rate": 0.04,
+        "adv_polarity_reversal_rate": 0.8936170212765957
+      },
+      "clip_3dB": {
+        "exact": 0.2538095238095238,
+        "semantic_cosine": 0.48647885769605637,
+        "phrase_cosine": 0.6225225120782852,
+        "intent_accuracy": 0.55,
+        "adv_antonym_flip_rate": 0.04,
+        "adv_polarity_reversal_rate": 0.8723404255319149
+      }
+    },
+    "S7_antonym": {
+      "awgn": {
+        "exact": 0.3227777777777778,
+        "semantic_cosine": 0.48741713936130204,
+        "phrase_cosine": 0.6252300521979729,
+        "intent_accuracy": 0.6833333333333333,
+        "adv_antonym_flip_rate": 0.02,
+        "adv_polarity_reversal_rate": 0.7872340425531915
+      },
+      "rapp_2dB": {
+        "exact": 0.2087301587301587,
+        "semantic_cosine": 0.4044424855460723,
+        "phrase_cosine": 0.5427236607919137,
+        "intent_accuracy": 0.5333333333333333,
+        "adv_antonym_flip_rate": 0.0,
+        "adv_polarity_reversal_rate": 0.851063829787234
+      },
+      "clip_3dB": {
+        "exact": 0.2849206349206349,
+        "semantic_cosine": 0.4736939433962107,
+        "phrase_cosine": 0.6256470993161202,
+        "intent_accuracy": 0.65,
+        "adv_antonym_flip_rate": 0.0,
+        "adv_polarity_reversal_rate": 0.8297872340425532
+      }
+    },
+    "papr_10k": {
+      "awgn": {
+        "exact": 0.30888888888888894,
+        "semantic_cosine": 0.4605552469690641,
+        "phrase_cosine": 0.5807479422539472,
+        "intent_accuracy": 0.6666666666666666,
+        "adv_antonym_flip_rate": 0.02,
+        "adv_polarity_reversal_rate": 0.8085106382978724
+      },
+      "rapp_2dB": {
+        "exact": 0.22992063492063491,
+        "semantic_cosine": 0.42304060123860837,
+        "phrase_cosine": 0.5628376626720031,
+        "intent_accuracy": 0.5833333333333334,
+        "adv_antonym_flip_rate": 0.0,
+        "adv_polarity_reversal_rate": 0.7234042553191489
+      },
+      "clip_3dB": {
+        "exact": 0.27039682539682536,
+        "semantic_cosine": 0.4623631169398626,
+        "phrase_cosine": 0.5965003288040559,
+        "intent_accuracy": 0.5833333333333334,
+        "adv_antonym_flip_rate": 0.0,
+        "adv_polarity_reversal_rate": 0.7234042553191489
+      }
+    },
+    "papr_50k": {
+      "awgn": {
+        "exact": 0.34142857142857147,
+        "semantic_cosine": 0.4800141838689645,
+        "phrase_cosine": 0.5881508183044691,
+        "intent_accuracy": 0.55,
+        "adv_antonym_flip_rate": 0.02,
+        "adv_polarity_reversal_rate": 0.851063829787234
+      },
+      "rapp_2dB": {
+        "exact": 0.2542857142857143,
+        "semantic_cosine": 0.42186244477828344,
+        "phrase_cosine": 0.5627106798191865,
+        "intent_accuracy": 0.6,
+        "adv_antonym_flip_rate": 0.0,
+        "adv_polarity_reversal_rate": 0.7872340425531915
+      },
+      "clip_3dB": {
+        "exact": 0.28928571428571426,
+        "semantic_cosine": 0.4584565027306477,
+        "phrase_cosine": 0.5942702102164428,
+        "intent_accuracy": 0.5833333333333334,
+        "adv_antonym_flip_rate": 0.0,
+        "adv_polarity_reversal_rate": 0.7021276595744681
+      }
+    }
+  },
+  "blind_eval": {
+    "awgn": {
+      "3.0": {
+        "exact": 0.1161904761904762,
+        "semantic_cosine": 0.26284730023083586,
+        "phrase_cosine": 0.3866565661504865,
+        "intent_accuracy": 0.5333333333333333
+      },
+      "6.0": {
+        "exact": 0.26539682539682535,
+        "semantic_cosine": 0.447836049584051,
+        "phrase_cosine": 0.5756798510750135,
+        "intent_accuracy": 0.6333333333333333
+      },
+      "10.0": {
+        "exact": 0.6922222222222223,
+        "semantic_cosine": 0.8085994144280751,
+        "phrase_cosine": 0.8762138307094574,
+        "intent_accuracy": 0.85
+      }
+    },
+    "blind_snr": {
+      "3.0": {
+        "exact": 0.0915873015873016,
+        "semantic_cosine": 0.23333633846292892,
+        "phrase_cosine": 0.322231148245434,
+        "intent_accuracy": 0.5166666666666667
+      },
+      "6.0": {
+        "exact": 0.2150793650793651,
+        "semantic_cosine": 0.39454395746191345,
+        "phrase_cosine": 0.5192936693628629,
+        "intent_accuracy": 0.5666666666666667
+      },
+      "10.0": {
+        "exact": 0.4943650793650793,
+        "semantic_cosine": 0.6868415668606758,
+        "phrase_cosine": 0.785443822046121,
+        "intent_accuracy": 0.8
+      }
+    },
+    "mismatch_0.5": {
+      "3.0": {
+        "exact": 0.06031746031746032,
+        "semantic_cosine": 0.20726513086507717,
+        "phrase_cosine": 0.2865644510835409,
+        "intent_accuracy": 0.5166666666666667
+      },
+      "6.0": {
+        "exact": 0.15626984126984128,
+        "semantic_cosine": 0.34485221840441227,
+        "phrase_cosine": 0.46067030063519876,
+        "intent_accuracy": 0.5166666666666667
+      },
+      "10.0": {
+        "exact": 0.36769841269841275,
+        "semantic_cosine": 0.6144072939952214,
+        "phrase_cosine": 0.730853563050429,
+        "intent_accuracy": 0.8166666666666667
+      }
+    },
+    "mismatch_2.0": {
+      "3.0": {
+        "exact": 0.11214285714285716,
+        "semantic_cosine": 0.2671746435187136,
+        "phrase_cosine": 0.4099853235607346,
+        "intent_accuracy": 0.5833333333333334
+      },
+      "6.0": {
+        "exact": 0.2972222222222223,
+        "semantic_cosine": 0.47868687380105257,
+        "phrase_cosine": 0.6235494922846556,
+        "intent_accuracy": 0.6833333333333333
+      },
+      "10.0": {
+        "exact": 0.7738095238095237,
+        "semantic_cosine": 0.8673540035883586,
+        "phrase_cosine": 0.9184517989555995,
+        "intent_accuracy": 0.8333333333333334
+      }
+    }
+  },
+  "blind_sigma_estimate": [
+    {
+      "snr_db": 0.0,
+      "sigma_true": 0.7071067811865476,
+      "mean_rel_err": 0.35363515439788595,
+      "median_rel_err": 0.30109783648892474
+    },
+    {
+      "snr_db": 3.0,
+      "sigma_true": 0.5005932648504534,
+      "mean_rel_err": 0.35122473575383834,
+      "median_rel_err": 0.33394327757704534
+    },
+    {
+      "snr_db": 6.0,
+      "sigma_true": 0.3543928915419707,
+      "mean_rel_err": 0.31154643687040734,
+      "median_rel_err": 0.3171565654858872
+    },
+    {
+      "snr_db": 10.0,
+      "sigma_true": 0.22360679774997896,
+      "mean_rel_err": 0.42604027248627563,
+      "median_rel_err": 0.4230428636870621
+    }
+  ],
+  "runtime_s": 12.911074876785278
+}

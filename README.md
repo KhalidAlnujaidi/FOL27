@@ -6,6 +6,19 @@
 
 **FOL27** stands for the **Flower of Life** and the year **2027**: experiments in placing language on circles.
 
+## Applied R&D — Deferred Collapse hardening
+
+The Phase-2 applied R&D extension lives in [`applied-rnd/`](applied-rnd/): realistic channel impairments (CFO, Rayleigh/Rician fading, PA clipping, burst fades), PAPR-hardened constellations, OOV/negation guardrails, a hybrid split-brain burst frame (exact hard header + semantic payload), a bit-level Polar+CRC8 baseline, fast lattice decoding, and a PCM16 WAV acoustic modem loopback.
+
+Highlights (details and caveats in [`applied-rnd/experiments/phase2_report.md`](applied-rnd/experiments/phase2_report.md)):
+
+- **PAPR:** mean PAPR **3.08 → 0.90 dB** at weight 10k with antipodal margin preserved (~131°).
+- **OOV guardrail:** opposite-polarity snaps on unseen prefix negations **25.9% → 0.0%**; atomic negation tokens cut stress-set negation drops **81.4% → 66.7%** at 6 dB.
+- **Hybrid frame:** exact header **68% at 0 dB, 99.7% at 3 dB, 100% at ≥6 dB**; guard bits + polarity rescoring reduce 6 dB polarity reversal **60.9% → 56.7%**.
+- **Stronger digital baseline:** bit-level Polar N=256 + CRC8 exact packet reaches **100% at 6 dB** (no header), while hybrid wins below ~3 dB via exact header + graceful semantics.
+- **Acoustic WAV loopback:** 20 phrases × 2 trials, **100%** sync+header at waveform SNR 20/12/6 dB, **87.5%** at 0 dB, ±10 Hz CFO 100% header (CFO MAE <0.1 Hz); two-stage sync drops noise-only false alarms **100% → 0/300**.
+- **Open limits:** baseband blind CFO from a 32-symbol preamble fails at 0–6 dB (needs interleaved pilots); phrase-level guard bits cannot catch slot/scope polarity errors (per-slot anchors needed); no physical SDR/speaker/mic validation yet.
+
 The starting point: put every English word at exactly equal spacing around one circle, then ask what that geometry can do. The first result is a text encoding that stores an angle instead of letters, and uses about half the space of ASCII for typical English.
 
 **One-page summary:** [docs/ascii-vs-dictionary-circle.pdf](docs/ascii-vs-dictionary-circle.pdf)
