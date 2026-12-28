@@ -1,5 +1,9 @@
 # FOL27
 
+[![Watch the explainer video (2:38)](docs/video/semantic-link-explainer.jpg)](docs/video/semantic-link-explainer.mp4)
+
+**[Watch the explainer video (2:38)](docs/video/semantic-link-explainer.mp4)**: sending words over a weak radio link so that errors stay close in meaning, with a worked example, simulated results and limits. Full write-up: [Deferred Collapse: Semantic Constellations on the Hypersphere](https://khalidalnujaidi.github.io/essays/hyperspherical-constellations.html).
+
 **FOL27** stands for the **Flower of Life** and the year **2027**: experiments in placing language on circles.
 
 The starting point: put every English word at exactly equal spacing around one circle, then ask what that geometry can do. The first result is a text encoding that stores an angle instead of letters, and uses about half the space of ASCII for typical English.
