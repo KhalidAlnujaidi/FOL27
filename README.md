@@ -1,8 +1,8 @@
 # FOL27
 
-[![Watch the explainer video (2:38)](docs/video/semantic-link-explainer.jpg)](docs/video/semantic-link-explainer.mp4)
+[![Watch the explainer video (2:38)](docs/video/semantic-link-explainer.jpg)](https://cdn.jsdelivr.net/gh/KhalidAlnujaidi/FOL27@1fe0d23/docs/video/semantic-link-explainer.mp4)
 
-**[Watch the explainer video (2:38)](docs/video/semantic-link-explainer.mp4)**: sending words over a weak radio link so that errors stay close in meaning, with a worked example, simulated results and limits. Full write-up: [Deferred Collapse: Semantic Constellations on the Hypersphere](https://khalidalnujaidi.github.io/essays/hyperspherical-constellations.html).
+**[Watch the explainer video (2:38)](https://cdn.jsdelivr.net/gh/KhalidAlnujaidi/FOL27@1fe0d23/docs/video/semantic-link-explainer.mp4)**: sending words over a weak radio link so that errors stay close in meaning, with a worked example, simulated results and limits. Full write-up: [Deferred Collapse: Semantic Constellations on the Hypersphere](https://khalidalnujaidi.github.io/essays/hyperspherical-constellations.html).
 
 **FOL27** stands for the **Flower of Life** and the year **2027**: experiments in placing language on circles.
 
