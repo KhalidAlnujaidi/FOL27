@@ -33,6 +33,7 @@ plots, trained codebooks, and WAV loopback files.
 
 ```
 README.md                      this file
+HANDOFF.md                     full handover: findings, validity verdicts, next experiments, cautions
 requirements.txt               numpy, scipy, matplotlib, wordfreq, tiktoken, scikit-learn, pytest
 tx_audio.py / rx_audio.py      standalone acoustic transmitter/receiver CLIs (WAV + optional live sounddevice)
 run_letters_prep.py            Phase-5 S7_antonym assets helper
