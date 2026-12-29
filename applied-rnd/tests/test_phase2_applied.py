@@ -213,3 +213,35 @@ def test_hybrid_rf_equalizer_with_oracle_cfo_and_fading():
         lm_weight=2.0, phase_sync=False)
     assert out["header_ok"]
     assert np.array_equal(out["decoded"], ids)
+
+def test_audio_demod_coarse_timing_rejects_late_tail_lag():
+    """Regression: coarse timing must leave room for the full frame.
+
+    Without the full-frame constraint, reverb/noise tail near the end of the
+    capture can win normalized preamble correlation and prevent sync.
+    """
+    from scipy.signal import fftconvolve
+    vocab, cb, lm, _ = load_audio_assets(need_lm=True, need_snapper=False)
+    ids = np.asarray(vocab.indices("medical help needed north ridge now"))
+    payload = make_header_payload(1, 2, 0)
+    frame = build_hybrid_tx(cb, ids, payload)
+    mod = modulate_passband(
+        frame, fs=8000.0, symbol_rate=500.0, center_hz=1500.0,
+        lead_ms=50.0, trail_ms=50.0, peak=0.8)
+    rng = np.random.default_rng(7)
+    n_tail = 1200
+    t = np.arange(n_tail, dtype=np.float64) / 8000.0
+    tail = rng.normal(size=n_tail) * (10.0 ** (-3.0 * t / 0.15))
+    tail *= np.sqrt(0.25 / max(float(np.sum(tail * tail)), 1e-15))
+    rir = np.zeros(100 + n_tail, dtype=np.float64)
+    rir[0] = 1.0
+    rir[100:] = tail
+    audio = fftconvolve(mod["audio"].astype(np.float64), rir, mode="full")
+    pcm = np.round(np.clip(audio, -1.0, 1.0) * 32767.0) / 32767.0
+    dem = demodulate_passband(pcm, PREAMBLE, TOTAL_SYMBOLS)
+    assert dem["synced"]
+    assert dem["sync_half1"] >= 0.50 and dem["sync_half2"] >= 0.50
+    out = decode_hybrid_symbols(
+        dem["frame_symbols"], cb, lm, sigma=dem["sigma_est"])
+    assert out["header_ok"]
+

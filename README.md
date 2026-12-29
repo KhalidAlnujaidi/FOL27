@@ -17,7 +17,8 @@ Highlights (details and caveats in [`applied-rnd/experiments/phase2_report.md`](
 - **Hybrid frame:** exact header **68% at 0 dB, 99.7% at 3 dB, 100% at ≥6 dB**; guard bits + polarity rescoring reduce 6 dB polarity reversal **60.9% → 56.7%**.
 - **Stronger digital baseline:** bit-level Polar N=256 + CRC8 exact packet reaches **100% at 6 dB** (no header), while hybrid wins below ~3 dB via exact header + graceful semantics.
 - **Acoustic WAV loopback:** 20 phrases × 2 trials, **100%** sync+header at waveform SNR 20/12/6 dB, **87.5%** at 0 dB, ±10 Hz CFO 100% header (CFO MAE <0.1 Hz); two-stage sync drops noise-only false alarms **100% → 0/300**.
-- **Open limits:** baseband blind CFO from a 32-symbol preamble fails at 0–6 dB (needs interleaved pilots); phrase-level guard bits cannot catch slot/scope polarity errors (per-slot anchors needed); no physical SDR/speaker/mic validation yet.
+- **Application validity:** acoustic air-gap works through telephone band and mild reverb (95% header in combined room/phone/noise), PAPR `10k` gives 1.69 dB passband waveform PAPR reduction and ~1 dB PA backoff, and emergency dispatch header is 98–100% exact at ≥3 dB; autonomous safety-critical semantics remain unreliable (hazard miss 20% at 6 dB). Full tables in `applied-rnd/experiments/phase2_artifacts/application_validity.md`.
+- **Open limits:** baseband blind CFO from a 32-symbol preamble fails at 0–6 dB (needs interleaved pilots); phrase-level guard bits cannot catch slot/scope polarity errors (per-slot anchors needed); strong reverb/clock drift breaks acoustic semantics; no physical SDR/speaker/mic validation yet.
 
 The starting point: put every English word at exactly equal spacing around one circle, then ask what that geometry can do. The first result is a text encoding that stores an angle instead of letters, and uses about half the space of ASCII for typical English.
 

@@ -353,6 +353,9 @@ From `/Users/khalid/Desktop/repos/FOL27`:
 .venv/bin/python experiments/run_hybrid_rf.py        # hybrid frame under joint RF impairments
 .venv/bin/python experiments/run_audio_sync.py       # two-stage acoustic sync false-alarm test
 
+# Application-validity experiments (acoustic room channels, PAPR waveform, dispatch)
+.venv/bin/python experiments/explore_application_validity.py
+
 # Deep-dives on the biggest wins
 .venv/bin/python experiments/explore_papr_frontier.py
 .venv/bin/python experiments/explore_oov_guard.py
@@ -438,6 +441,9 @@ SDR drop-in boundary: `modulate_baseband(frame_symbols, ...) -> complex64` and `
 | `experiments/phase2_artifacts/hybrid_guard_deep.*` | Deep-dive: presence vs scope/checksum guard designs + beam ablation |
 | `experiments/phase2_artifacts/audio_large.*`, `audio_large.png` | Deep-dive: larger 20-phrase WAV loopback SNR/CFO benchmark |
 | `experiments/explore_papr_frontier.py`, `explore_oov_guard.py`, `explore_hybrid_guard.py`, `explore_audio_large.py` | Deep-dive runners |
+| `experiments/explore_application_validity.py` | Application-validity runner: acoustic room stress, passband PAPR/PA, dispatch safety metrics |
+| `experiments/phase2_artifacts/application_validity.md/.json` | Application-validity tables and detailed metrics |
+| `experiments/phase2_artifacts/application_acoustic_validity.png`, `application_papr_validity.png`, `application_dispatch_validity.png` | Application-validity plots |
 | `tests/test_phase2_applied.py` | Regression/smoke tests for new modules (full suite passes) |
 
 
@@ -652,3 +658,73 @@ The acoustic win holds over a larger phrase set and ±10 Hz oscillator offsets: 
 ## 11. Bottom-line update after deep-dives
 
 The biggest wins hold up: **PAPR regularization (~0.9 dB at w=10k)**, **morphological OOV polarity guardrail (0% opposite snaps on generated prefix negations)**, **two-stage acoustic sync (0 false alarms)**, and the **WAV acoustic modem (100% header down to waveform 0 dB, ±10 Hz CFO)**. The key limits are now sharper: guardrail semantic fidelity on prefix words, phrase-level guard bits cannot solve slot/scope polarity errors, and baseband CFO acquisition needs interleaved pilots/longer preamble. Recommended next build: improve prefix snapping with same-polarity embedding-nearest selection + context/NLI polarity classifier, and add per-slot polarity parity/anchor bits or polarity-aware beam constraints rather than more phrase-level flags.
+
+---
+
+## 12. Application brainstorm and validity experiments
+
+**Runner:** `experiments/explore_application_validity.py`  
+**Artifacts:** `experiments/phase2_artifacts/application_validity.md/.json` and three PNGs.  
+These experiments test whether component gains survive application-level stress. All acoustic channels are synthetic/software-loopback (no speaker/mic hardware); room reverberation uses a synthetic diffuse-tail RIR, not a measured room impulse response.
+
+### 12.1 Candidate applications and current validity verdicts
+
+| Application | Finding leveraged | Validity evidence | Verdict / boundary |
+|---|---|---|---|
+| **Low-SNR emergency dispatch beacon** (exact node/sector/status header + semantic situation phrase) | Hybrid split-brain frame, guard bits, augmented vocabulary | New dispatch test (360 bursts/SNR, 180 stress phrases × 2): action header exact **68.1% at 0 dB, 98.3% at 3 dB, 100% at 6–10 dB**; action-header false-accept given CRC **1.61% at 0 dB, 0% ≥3 dB**. But autonomous semantic safety is weak: safe+actionable only **7.8% / 17.2% / 34.4% / 58.3%** at 0/3/6/10 dB; hazard miss **26.5% / 32.3% / 20.0% / 13.5%** | **Valid as a header/location beacon and human-in-the-loop triage cue; not valid as an autonomous safety-critical semantic command channel.** Needs stronger CRC, ARQ/retry, or per-slot polarity anchors. |
+| **Air-gapped acoustic provisioning / telemetry / offline pairing** (speaker → microphone) | Acoustic modem, two-stage sync, preamble equalization | New acoustic test (40 bursts/condition, PCM16 loopback): telephone band 300–3400 Hz **100% sync+header, phrase cos 1.000**; 6 dB pink noise **100%, 0.934**; T60 0.15 s / DRR −6 dB **92.5% header, 0.820**; T60 0.30 s / DRR −6 dB **97.5%, 0.756**; combined room+telephone+pink6 **95.0% header, 0.664**. Strong reverb (T60 0.30 s, DRR 0 dB): header **50%**, false accept **2.50%**, phrase cos 0.500. Clock drift ±0.10% okay (0.997); +0.30% header 100% but phrase cos 0.584; +0.50% phrase cos 0.158 | **Valid for quiet/line-of-sight or telephone-band air-gap links with mild reverb and ≤0.1% clock mismatch.** Not valid for strongly reverberant rooms or large clock mismatch without timing-drift tracking/equalization. |
+| **Low-power / PA-constrained IoT semantic telemetry** | `papr_10k` PAPR regularization | New passband test (60 frames/codebook, RRC 500 baud/1.5 kHz carrier): word PAPR 3.08→0.90 dB, payload-symbol PAPR 4.59→1.74 dB, **RRC passband waveform PAPR 8.55→6.86 dB (−1.69 dB)**; PA EVM at IBO 2 dB −16.2→−17.0 dB; IBO needed for EVM ≤ −25 dB drops 6.0→5.0 dB. `papr_50k` gives no extra waveform/PA gain (6.80 dB, EVM −17.1 dB) | **Partially validated / practical win:** `papr_10k` buys ~1.7 dB waveform PAPR and ~0.5–1 dB PA backoff headroom. Do not claim the full 2.2 dB symbol PAPR gain reaches the antenna. Real PA hardware not tested. |
+| **Safety-critical human-input preprocessor** (negation/OOV guard for emergency or industrial text) | OOVSnapper polarity guardrail + atomic negation compounds | Existing evidence: unseen prefix-negation OOV opposite snaps **25.9%→0%**, polarity match 3.7%→92.6%; atomic compounds reduce 6 dB stress-set negation drop 81.4%→66.7%. New note: prefix snapping sacrifices GloVe cosine (0.627→0.335), and arbitrary OOV synonyms are mostly neutral/uncaught | **Valid as an ingest guardrail with operator review for known morphology; not a general NLI safety filter.** Unrestricted English needs a context/polarity classifier. |
+| **Offline/edge semantic decoder** | Fast exact-likelihood lattice beam | Existing benchmark: sub-ms decode, 1.51× over reference, 30/30 exact match, ~18 MB working set dominated by 16 MB bigram LM | **Valid for CPU edge devices**; not validated on MCU/quantized neural LM or real low-power hardware. |
+| **Adaptive hybrid/digital mode switch** | Hybrid low-SNR crossover + Polar+CRC8 baseline | Derived from Sections 3.3 and 9.3: hybrid wins below ~3 dB; bit-level Polar exact packet reaches 100% by 6 dB and is preferable when exact text is required | **Plausible receiver policy** using SNR/sync/CRC confidence; not separately benchmarked as a switching controller yet. |
+
+### 12.2 Acoustic validity detail and receiver timing bug found
+
+During the room-channel validity test, a real receiver bug surfaced: `demodulate_passband()` searched course normalized preamble correlation over all lags without requiring space for the full frame after the candidate start. With synthetic reverb, a late tail/noise lag could win, after which stage-2 fine recovery could not recover the burst (sync collapsed to 0–2.5%). Adding pink noise accidentally hid the bug by lowering the late-lag correlation. Fix: restrict coarse lags to `lag + n_symbols <= seq.size`, and require room for the full frame in stage-2 offsets. The fix is in `src/audio_modem.py`, with regression test `test_audio_demod_coarse_timing_rejects_late_tail_lag`.
+
+| Acoustic condition (40 bursts each) | Sync | Sync + header exact | False accept | Phrase cos (accepted) | Exact slot (accepted) |
+|---|---:|---:|---:|---:|---:|
+| clean PCM16 | 100% | 100% | 0% | 1.000 | 100.0% |
+| AWGN 6 dB waveform | 100% | 100% | 0% | 0.882 | 71.2% |
+| pink/ambient 6 dB | 100% | 100% | 0% | 0.934 | 80.0% |
+| telephone band 300–3400 Hz | 100% | 100% | 0% | 1.000 | 100.0% |
+| telephone + AWGN 6 dB | 100% | 97.5% | 0% | 0.936 | 83.8% |
+| reverb T60 0.15 s, DRR −6 dB | 100% | 92.5% | 0% | 0.820 | 59.5% |
+| reverb T60 0.30 s, DRR −6 dB | 100% | 97.5% | 0% | 0.756 | 49.1% |
+| reverb T60 0.30 s, DRR 0 dB | 100% | 50.0% | 2.50% | 0.500 | 23.3% |
+| clock drift +0.10% | 100% | 100% | 0% | 0.997 | 98.3% |
+| clock drift +0.30% | 100% | 100% | 0% | 0.584 | 18.3% |
+| clock drift +0.50% | 100% | 100% | 0% | 0.158 | 0.0% |
+| combined room T60 0.15 s + telephone + pink 6 dB | 100% | 95.0% | 0% | 0.664 | 43.4% |
+
+The header remains remarkably robust to clock drift (Hadamard/QPSK coding gain), but the uncoded semantic lattice degrades once timing drifts more than ~0.1% across the frame. Combined room/telephone/pink noise is still usable for header + coarse semantics; strong reverb requires channel equalization/RAKE-like processing.
+
+### 12.3 PAPR waveform validity detail
+
+| Codebook | Word PAPR (dB) | Payload-symbol PAPR (dB) | RRC passband waveform PAPR (dB) | EVM @ IBO 2 dB | EVM @ IBO 4 dB | IBO for EVM ≤ −25 dB |
+|---|---:|---:|---:|---:|---:|---:|
+| `s7_antonym` | 3.08 | 4.59 | 8.55 | −16.2 dB | −20.6 dB | 6.0 dB |
+| `s7_papr_10k` | 0.90 | 1.74 | 6.86 | −17.0 dB | −21.9 dB | 5.0 dB |
+| `s7_papr_50k` | 0.28 | 0.55 | 6.80 | −17.1 dB | −22.0 dB | 5.0 dB |
+
+The symbol-level 2.2 dB improvement attenuates to **1.69 dB at the pulse-shaped passband waveform** because RRC pulse shaping and constant-modulus preamble/header establish a ~6.8 dB real-passband floor. `papr_10k` captures essentially all of the available waveform/PA benefit; `papr_50k` is not worth its tighter NN geometry for this waveform. Out-of-band power at IBO 2 dB was roughly unchanged (−20.9 dB for all three) under this memoryless real PA model.
+
+### 12.4 Emergency dispatch validity detail
+
+360 bursts per SNR = 180 stress phrases × 2 trials, augmented vocabulary, 20-bit header (12 action bits + 4 guard bits + CRC4), guard-bit rescoring. “Action header exact” requires CRC pass and exact node/sector/status; false action = CRC pass but wrong action bits. Semantic rates condition on an accepted action header.
+
+| SNR | Action header exact | False action given CRC | Intent (accepted) | Hazard miss | False-safe rate | Negation drop | Safe+actionable (all bursts) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 dB | 68.1% | 1.61% | 27.2% | 26.5% | 9.4% | 55.3% | 7.8% |
+| 3 dB | 98.3% | 0.00% | 34.6% | 32.3% | 10.8% | 63.2% | 17.2% |
+| 6 dB | 100.0% | 0.00% | 46.2% | 20.0% | 7.1% | 54.4% | 34.4% |
+| 10 dB | 100.0% | 0.00% | 61.3% | 13.5% | 2.4% | 19.3% | 58.3% |
+
+Definitions: hazard miss = intended phrase contains a negative/hazard token but decoded phrase contains none; false-safe = a hazard miss whose decoded phrase contains a positive token; safe+actionable requires accepted action header + correct intent (non-GENERAL phrases) + no hazard miss + no negation drop + phrase cosine ≥ 0.50. The 4-bit CRC leaves ~1.6% wrong-action accepts among CRC-passing headers at 0 dB, which is too high for unattended dispatch. The honest application conclusion: the hybrid frame is a strong **header beacon** at 0–3 dB, but safety-critical semantic content still needs human review/ARQ or per-slot polarity protection.
+
+### 12.5 Caveats for the application-validity study
+- Acoustic room RIR is synthetic (direct path + exponentially decaying diffuse tail), not measured; 40 bursts/condition; no speaker/mic, acoustic echo cancellation, AGC, or hardware clock.
+- PAPR/PA uses a memoryless real passband Rapp model with p=3; no measured PA, filter, or thermal/memory effects.
+- Dispatch experiment uses the synthetic 180-phrase stress set and curated polarity/hazard lexicon; 360 bursts/SNR = 2 trials; confidence intervals are several percentage points. Generalization to real messages needs a natural-language corpus and NLI/context polarity labels.
+- Application list is a brainstorm, not a claim of product readiness; most hardware-dependent paths remain untested.
+

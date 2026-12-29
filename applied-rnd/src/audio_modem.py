@@ -232,6 +232,14 @@ def demodulate_passband(
         win_energy = csum[P:] - csum[:-P]
         denom = np.sqrt(np.maximum(win_energy, 1e-30) * max(pre_energy, 1e-30))
         rho = np.abs(corr) / denom
+        # A valid burst start must leave room for the full frame, not just
+        # the preamble.  Without this restriction, reverb/noise tails near
+        # the end of the capture can produce a spurious late peak that wins
+        # the normalized correlation (then stage 2 cannot recover the frame).
+        max_lag = int(positions.size - int(n_symbols))
+        if max_lag < 0:
+            continue
+        rho = rho[: max_lag + 1]
         lag = int(np.argmax(rho))
         val = float(rho[lag])
         if val > best_coarse["rho"]:
@@ -260,6 +268,9 @@ def demodulate_passband(
         st = coarse_start + float(off)
         positions = st + k * sps
         if positions[0] < 0 or positions[-1] >= n_samples:
+            continue
+        # Also require room for the entire frame from this candidate start.
+        if st + (int(n_symbols) - 1) * sps >= n_samples:
             continue
         seq_p = _interp_samples(positions)
         z = seq_p * np.conj(p)

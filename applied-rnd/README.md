@@ -25,6 +25,9 @@ plots, trained codebooks, and WAV loopback files.
 | Joint RF impairments | Phase/fading/PA/burst without CFO manageable; blind CFO from 32-symbol preamble fails at 0–6 dB baseband SNR (header 33.3% vs 71.7% oracle-CFO at 6 dB) | Needs interleaved pilots, longer/higher-energy preamble, or differential/noncoherent design |
 | Acoustic air-gap loopback | 20 six-word phrases × 2 trials, PCM16 WAV: sync+header **100%** at waveform SNR 20/12/6 dB, **87.5%** at 0 dB; ±10 Hz CFO 100% header, CFO MAE <0.1 Hz | WAV software loopback only; waveform RMS SNR ≠ baseband nominal SNR; no speaker/mic hardware attached |
 | Sync hardening | Noise-only false alarm **100% → 0/300** with two-stage full ≥0.60 + both preamble halves ≥0.50; **100%** detection down to −6 dB waveform SNR | Thresholds should be re-validated on live recordings |
+| Application: acoustic room validity | Telephone band 300–3400 Hz **100%** header/cos 1.0; T60 0.15 s reverb **92.5%** header; combined room+telephone+pink6 **95%** header; ±0.1% clock drift 0.997 cos | Strong reverb (T60 0.3 s, DRR 0) drops header to 50%; +0.3% clock drift keeps header 100% but phrase cos 0.58; synthetic RIR, 40 bursts/condition |
+| Application: passband PAPR/PA | Word PAPR 3.08→0.90 dB; RRC waveform PAPR **8.55→6.86 dB**; PA EVM@IBO2 −16.2→−17.0 dB; IBO for EVM≤−25 dB 6→5 dB | Symbol gain shrinks from 2.2 to 1.69 dB at the passband waveform; `papr_50k` adds no waveform/PA gain; memoryless PA model |
+| Application: emergency dispatch | Action header exact **68% at 0 dB, 98% at 3 dB, 100% ≥6 dB**; false action given CRC 1.6% at 0 dB; safe+actionable 8/17/34/58% at 0/3/6/10 dB | Autonomous safety-critical semantics **not valid** yet: hazard miss 20% at 6 dB, negation drop 54%; CRC4 too weak for unattended dispatch |
 
 ## Layout
 
@@ -36,6 +39,7 @@ run_letters_prep.py            Phase-5 S7_antonym assets helper
 src/                           implementation modules (impairments, hybrid_frame, fast_decoder,
                                audio_modem, polarity_guard, polar_code, hybrid_rf, phase2_ood, ...)
 experiments/                   reproducible runners + phase2_report.md + phase2_artifacts/
+                               (incl. application_validity.md/json and acoustic/PAPR/dispatch plots)
 tests/test_phase2_applied.py   smoke/regression tests for the applied modules
 paper/                         IEEE Communications Letters PDF (Deferred Collapse)
 data/                          prose sample + cached 2k vocab/GloVe subset for offline runs
@@ -59,6 +63,7 @@ python experiments/run_bit_baseline.py
 python experiments/run_hybrid_rf.py
 python experiments/run_audio_sync.py
 python experiments/explore_papr_frontier.py
+python experiments/explore_application_validity.py
 python experiments/explore_oov_guard.py
 python experiments/explore_hybrid_guard.py
 python experiments/explore_audio_large.py
@@ -79,5 +84,8 @@ audio CLIs, and tests are included here. No API keys, `.env`, `.venv`, or large
 GloVe gzip archives are committed. The `explore_oov_guard.py` deep-dive reads
 the full GloVe gzip (`data/cache/glove-wiki-gigaword-50.gz`); if absent, fetch
 it with `from src.embeddings import _download_glove` / the usual embeddings
-loader. The OOV snapper falls back to deterministic character-trigram vectors
+loader. The acoustic receiver now constrains coarse timing candidates to leave room
+for the full frame (fixing a reverb-tail false-lag bug found by the
+application-validity stress test; regression test included). The OOV snapper
+falls back to deterministic character-trigram vectors
 when the gzip is missing, so the guardrail/tests still run offline.
